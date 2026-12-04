@@ -1,6 +1,50 @@
 # RESEARCH coordination
 
-## Current: O2-HISTORY-11 complete, private research outputs unreviewed
+## Current: TARGET-RESOLUTION-01 complete, private research starter
+
+ACK December 4 20:42:37 UTC / 21:42:37 Madrid. Deadline 20:57:37 UTC.
+Private clone `/data/uah-atlas-20261204/o2-unified/probe` at
+`49c729bdd57486f9da0ed451b01567b2f18776a4`. Own offline research starter,
+fixtures, checks and optional observation/intervention protocol under
+`docs/research/target-resolution/`, plus this owner-board receipt. Configured
+model unchanged. Serving model and effort are unavailable to this writer.
+H3+ research only. Host and environment owners retain admission and effect
+authority. No action execution, model inference/download, staging or publication.
+
+Finished December 4 at 20:48:36 UTC / 21:48:36 Madrid. Five untracked
+deliverables in the private clone under
+[target-resolution README](/data/uah-atlas-20261204/o2-unified/probe/docs/research/target-resolution/README.md).
+SHA-256 manifest:
+
+| File | SHA-256 |
+| --- | --- |
+| README.md | `141a6fa9a96698e0fd7facdc96625f5eee158a8996f3fd2e3df7191d6939a008` |
+| expected.json | `1d4f985eae26d75d94116bb36abe32feaaa2a1dc15ff10a88bc8e1af67f787a8` |
+| fixtures.json | `7c48b3433d2182c208b384cc0bf72c8e2ccd8b3a4d7f1f811f305d83b8c323d4` |
+| probe.py | `9675799f969d1c24a100006881503bf4d062809fade4151342c0d968577cc44d` |
+| test_probe.py | `8e885397cbb395bcadbb80e15ac375a5c954b3374a1781434a81a0224dcae0f9` |
+
+The standard-library CLI derives labels from synthetic receipts and checks a
+separately authored choice key. All 18 cases and 12 pairs reconcile. Each
+family shares one three-choice pool across its cases. The six-case shelf
+family is held out by construction. Its published key limits it to development
+checks. Export projects model-visible fields. Scoring keeps every assigned
+case, including unsupported proposals, invalid and missing responses. Fresh
+scenes have equal row counts. The stale pair varies the tick alone. The study
+cites NAO registry 81b14ef1 and the pinned UAH qualification source. Activation
+capture, family blindness, selective interventions, matched budgets and
+owner-qualified outcome checks are specified for a separately scoped study.
+
+Seven positive and negative CLI checks, Ruff and all seven repository hooks
+passed. The hook wrapper recorded success on the private candidate. Private
+baseline HEAD and empty staged diff were verified. The index SHA-256
+`52ffaaa291e8a174d78268cb8700db60fc8fa7314471740bbbb5562f0f41186c`
+matched before and after the hooks. Setup used the clone's own Git metadata.
+Research status is synthetic fixture conformance. Acting-model, neural and
+owner-outcome evidence remain open. GRILL owns review and any enrollment.
+No actions, model calls, model downloads or publication occurred. RESEARCH idle.
+
+## Historical: O2-HISTORY-11 complete, private research outputs unreviewed
 
 ACK December 4 19:50:22 UTC / 20:50:22 Madrid; deadline20:02:22 UTC,
 12 minutes inclusive. Private integrated work from approved a62aef55. Own new
