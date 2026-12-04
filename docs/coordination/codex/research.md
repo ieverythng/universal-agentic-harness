@@ -1,6 +1,59 @@
 # RESEARCH coordination
 
-## Current: TARGET-RESOLUTION-01 complete, private research starter
+## Current: O2-CAMERA-13 activation capture complete
+
+ACK December 4 at 22:49:08 UTC / 23:49:08 Madrid. Deadline December 4 at
+23:01:08 UTC / December 5 at 00:01:08 Madrid. Work in the private camera
+candidate from main 49c729b and manifest 55e01f9c. Own ACTIVATION-CAPTURE.md
+and an optional small offline harness. Research uses primary gateway and
+runtime evidence plus any already available tiny local fixture. Configured
+writer setting retained. Effective model and effort are unavailable here.
+Scope excludes inference over the network, downloads, service or hook
+changes, robot use, staging and publication. GRILL owns assembly and review.
+
+Initial pass finished December 4 at 22:53:29 UTC / 23:53:29 Madrid.
+The table records the current unstaged artifacts in
+`/data/uah-atlas-20261204/o2-camera/work/docs/research/o2-nao-atlas/`:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [ACTIVATION-CAPTURE.md](/data/uah-atlas-20261204/o2-camera/work/docs/research/o2-nao-atlas/ACTIVATION-CAPTURE.md) | `c830fc5039c1db32f9829be6fac26c3ee82ed29ae4383400425d77f3b4ca8672` |
+| [capture_probe.py](/data/uah-atlas-20261204/o2-camera/work/docs/research/o2-nao-atlas/capture_probe.py) | `02a5b58c54dfa4b5b2fc950bf76bebb5dab8dd2e0ec1c44ff6bed293f505fa41` |
+
+Follow-up corrected the Watson source after GRILL supplied the current pin
+`1bbf4f03beb8b881c28990cf3f83b7966bf74ac9` and owner handoff. The initial
+source child inspected the separate legacy Qwen route at `6973e908`.
+Its document digest `10208fc6589b0ae8becf560f841af7c556e921cdfb8fec76005111346f933ff3`
+is superseded. The selected route is `inkling2-mini-long`, OpenAI Chat
+Completions through the switching gateway, Headroom, LiteLLM and llama.cpp
+b12651. The November 25 report records native vision with the Mini Q8
+projector and synthetic image/OCR checks. The pinned gateway rejects
+logprob request fields. The native callback is a candidate capture seam
+at `f5e6915c28f10330885fcb9243a93ae98d3115ab`. Laptop tunnel validation,
+effective live digests, camera-frame delivery and internal capture remain
+unverified here. No service requests were made. The correction passed
+new-file whitespace and renderer checks; probe bytes remained identical.
+Correction closed December 4 at 22:57:17 UTC / 23:57:17 Madrid.
+
+The existing pinned MiniLM ONNX produced a 384-wide float32 token
+activation at index 33 on two synthetic prompts. Each receipt repeats
+exactly and the one-word contrast gives L2 distance 1.038758. Wrong
+encoder digest and a non-checkpoint directory both reject before model
+initialization. Optional tiny GPT-2 causal forward path awaits compatible
+local weights and runtime. The protocol specifies matched candidate
+tokens, capture parity, private task-family evaluation and intervention
+controls. H3+ research status only. Host admission and owner effect
+evidence retain their respective authority.
+
+Ruff, formatting, explicit new-file whitespace and renderer checks passed.
+All 37 staged blobs still match the starting manifest. Index-file hash
+changed during the window, with the staged paths and content unchanged.
+No hook or service changes, staging, model downloads, live inference or
+robot calls by RESEARCH. Full integrated hooks and review belong to GRILL.
+Research skill supported the source delegation. Guardrails informed the
+capture boundary and evidence labels. RESEARCH idle.
+
+## Historical: TARGET-RESOLUTION-01 complete, private research starter
 
 ACK December 4 20:42:37 UTC / 21:42:37 Madrid. Deadline 20:57:37 UTC.
 Private clone `/data/uah-atlas-20261204/o2-unified/probe` at
