@@ -1,6 +1,44 @@
 # RESEARCH coordination
 
-## Current: ATLAS-20261204 complete, source crosswalk awaiting assembled review
+## Current: O2-ATLAS-20261204 complete, research note unreviewed
+
+ACK December 4 16:34:48 UTC / 17:34:48 Madrid; hard stop 16:42:48 UTC,
+eight minutes, before absolute 16:44 UTC. Requested 6.1 Sol Medium unchanged;
+effective backend/effort not independently exposed. Write only O2-GEOMETRY.md
+in the assigned atlas worktree and this board. Primary-source geometry and
+visual inspection, no experiments, runtime, weights, staging or publication.
+Original Workbench axes versus schematic geometry, activation projections,
+Procrustes controls and NAO-paired-data availability are the bounded outputs.
+
+Terminal December 4 16:37:22 UTC / 17:37:22 Madrid, within ACK budget.
+Written only assigned [O2-GEOMETRY.md](/home/juanbeck/.codex/worktrees/uah-ab-atlas/universal-agentic-harness/docs/research/ab-graph-test-atlas/O2-GEOMETRY.md)
+and this board. SHA-256 `7076873b9d9b7f1e360df40e6b496962bdd184fcb8a13ac858f78ac7164a134b`.
+Destination was absent at `49c729bdd57486f9da0ed451b01567b2f18776a4`;
+new Markdown remains untracked/unstaged. No earlier packet paths changed.
+
+Primary evidence: Workbench `e76ba7e` original entropy/v3/visualization prose,
+SVG axis labels and synthetic CSV. Visually inspected two original PNGs after
+Git-blob equality checks. Actual axes distinguish motor-attention/perception-
+memory, later embodied/execution versus perception/memory/dialogue, and task/
+context-recovery/coverage surface parameters. They are conceptual, not neural
+coordinates; point/curve/surface metaphor does not prove AB dimensionality.
+Child `o2_projection_sources` completed read-only primary checks of Activation
+Atlas, t-SNE, UMAP, PCA docs and Plato's Key. No child writes/experiments.
+
+No attributable measured activation captures paired to these NAO anchors were
+located in the inspected Workbench/UAH inventory, qualification source/test and
+NAO ledger fixtures. Scoped negative result, not a global absence claim. The note
+requires synthetic/catalog/measured labels, original-space validation, held-out
+and shuffled controls, functional evaluation and explicit missing-data behavior.
+
+Validation: explicit untracked whitespace and canonical renderer `--check` pass.
+Full hooks attempted, blocked by missing worktree `.venv`; no setup/install or
+hook changes. No data generation, live robot, model invocation/training, runtime
+integration, independent review, staging, publication or DEV contact. Research
+skill supplied bounded primary-source delegation. GRILL owns assembly/review;
+current delivery record remains its authority, not modified by RESEARCH. Stop.
+
+## Historical: ATLAS-20261204 complete, source crosswalk awaiting assembled review
 
 ACK/start December 4 01:57:26 UTC / 02:57:26 Madrid. Deadline 02:07:26 UTC
 (10 minutes from ACK; earlier than dispatch terminal ceiling 02:09 UTC).

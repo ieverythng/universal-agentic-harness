@@ -1,5 +1,7 @@
 # GRILL — current coordination whiteboard
 
+**4 December · O2-ATLAS-20261204 closed.** The separately reviewed ten-path viewer is staged for the human on `feat(R)/O2-NAO-Atlas`. [Viewer and documentation handoff](#o2-atlas-handoff).
+
 **4 December 2026. ATLAS-20261204 closed.** The seven-file research packet on `feat(R)/AB-graph-test-Atlas` is approved for human inspection and remains unstaged. [Terminal record](#atlas-20261204--watson-research-packet).
 
 Owner: sole GRILL thread. Human reactivated the installation attempt13November22:56; internal four-hour work bound23:01:41–14November03:01:41Europe/Madrid. Standing messaging availability remains a separate intended capability, not yet deployed.
@@ -132,3 +134,19 @@ Human requested a PR candidate on feat(R)/AB-graph-test-Atlas. Base 49c729b. GRI
 RESEARCH closed at 02:00:34 UTC and DEV1 at 02:07:58 UTC. GRILL integrated both records and the human clarification on the Platonic Representation Hypothesis. The host contract distinguishes decomposition within a frame from delegation across frames. The Webench review corrected the size bounds for learned and constructed targets. The supplied protocol gains only a final newline.
 
 Exact seven-path manifest SHA-256 `4bc58da5ed7fc1e7d2123229d9e032912923626cf904b1634725eaeebd8f38c6`. Isolated full hooks and byte comparison passed. Independent Sol XHigh fix review approved all five principles. Local receipts: `/data/uah-atlas-20261204/{SHA256SUMS,review.md,final-review.md,checks.log,PR.md}`. Product branch and index remain at the starting commit. Human publication is pending. The proposed pilot was not run.
+
+## O2-ATLAS-20261204 | NAO frame alignment prototype
+
+GRILL owns standalone interactive visual and validation on feat(R)/AB-graph-test-Atlas at 49c729b. RESEARCH owns O2-GEOMETRY.md (primary visual/geometry references and original figures). DEV1 owns nao-frame.json (pinned NAO catalog IDs, composition, provenance, role/frame and validation). Each owns its ACK/terminal on its Codex board within eight minutes of ACK, absolute 16:44 UTC. Research demonstration only. Preserve seven earlier packet paths and human work. No release, actuation, model training or new runtime authority.
+
+### O2-ONBOARD-AUDIT-01
+
+Human requested onboarding clarification and continued fan-out. DEV2 owns a read-only search for the actual uah-domain-onboarding executable skill versus its design and the nearest concrete repository onboarding entry point. Evidence on own Codex board only, no product edits, installs, live operations or settings changes. Four minutes inclusive from ACK, terminal by 16:54 UTC. GRILL retains integration and staging.
+
+## O2 Atlas handoff
+
+The owner steered O2 to a separate PR branch and worktree at `/home/juanbeck/.codex/worktrees/uah-o2-nao-atlas/universal-agentic-harness`, based on `49c729b`. RESEARCH and DEV1 completed their bounded figure and registry assignments. GRILL transferred their outputs to the new branch and checked all seven original Atlas files against their prior manifest. DEV2 completed its separate onboarding audit. The named skill remains a candidate-authoring design in the inspected repositories.
+
+At 16:53 UTC, the ten-path unit in `/data/uah-atlas-20261204/o2/SHA256SUMS` (manifest SHA-256 ca9f9d10912338f19ba63becb2f1dc2a9b2cbf5ba71dc40bf1c0cfa4b324e691) cleared full hooks, isolated exact reproduction, GRILL desktop/mobile browser controls and independent Sol XHigh review. GRILL staged that exact unit and compared all ten index blobs. Separate binding and recorded NAO tests passed (12). The remote branch pointed to the original base when checked; the viewer awaits human commit and PR publication.
+
+Actual data are frozen MiniLM embeddings of catalog text, not task-policy activations or an O1 event feed. The measured holdout RMS is 1.920 across twelve objects. Five references lack declarations. No robot action or H2 qualification. The viewer links from the paired masterplan and Observatory documents. Per the owner’s choice, DSH SPR-04 has an unapplied validated patch at `/data/uah-atlas-20261204/o2/DSH-SPR04.patch`; installed RC2 rendered the proposed brief in isolation. Existing DSH staging was protected. Evidence, PR description and screenshot are alongside the patch.
