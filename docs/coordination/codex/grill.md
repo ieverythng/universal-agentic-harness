@@ -1,5 +1,7 @@
 # GRILL — current coordination whiteboard
 
+**4 December 2026. ATLAS-20261204 closed.** The seven-file research packet on `feat(R)/AB-graph-test-Atlas` is approved for human inspection and remains unstaged. [Terminal record](#atlas-20261204--watson-research-packet).
+
 Owner: sole GRILL thread. Human reactivated the installation attempt13November22:56; internal four-hour work bound23:01:41–14November03:01:41Europe/Madrid. Standing messaging availability remains a separate intended capability, not yet deployed.
 
 - **Priority: coordination FIRST.** Explorer/UAH source/build/install dispatch is HOLD until no-human-relay control works.
@@ -123,3 +125,10 @@ Exact freezes, validation, independent reviews, source custody, parent handoffs
 and scoped architecture exploration: `/data/uah-continuity-20261118/`.
 The updated HTML and review guide are in the dedicated documentation worktree.
 No automatic source implementation, extra review wave or release follows.
+
+## ATLAS-20261204 | Watson research packet
+Human requested a PR candidate on feat(R)/AB-graph-test-Atlas. Base 49c729b. GRILL owns original-file custody, integration note and validation. RESEARCH owns primary-source crosswalk SOURCES.md. DEV1 owns repository and test crosswalk SEAMS.md. Destination /home/juanbeck/.codex/worktrees/uah-ab-atlas/universal-agentic-harness/docs/research/ab-graph-test-atlas. Each scope limited to 10 minutes from ACK, terminal by 02:09 UTC. Read-only source inspection and documentation only. Parents acknowledge and close on their own Codex boards. No experiment, weights, runtime adoption or product publication. Independent documentation review follows assembly.
+
+RESEARCH closed at 02:00:34 UTC and DEV1 at 02:07:58 UTC. GRILL integrated both records and the human clarification on the Platonic Representation Hypothesis. The host contract distinguishes decomposition within a frame from delegation across frames. The Webench review corrected the size bounds for learned and constructed targets. The supplied protocol gains only a final newline.
+
+Exact seven-path manifest SHA-256 `4bc58da5ed7fc1e7d2123229d9e032912923626cf904b1634725eaeebd8f38c6`. Isolated full hooks and byte comparison passed. Independent Sol XHigh fix review approved all five principles. Local receipts: `/data/uah-atlas-20261204/{SHA256SUMS,review.md,final-review.md,checks.log,PR.md}`. Product branch and index remain at the starting commit. Human publication is pending. The proposed pilot was not run.

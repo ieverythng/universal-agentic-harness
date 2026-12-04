@@ -1,6 +1,47 @@
 # RESEARCH coordination
 
-## Current: DSH-PILOT-20261110 bounded research CLOSED
+## Current: ATLAS-20261204 complete, source crosswalk awaiting assembled review
+
+ACK/start December 4 01:57:26 UTC / 02:57:26 Madrid. Deadline 02:07:26 UTC
+(10 minutes from ACK; earlier than dispatch terminal ceiling 02:09 UTC).
+Writer runtime model/effort not independently exposed; no setting change or Astra
+selection. Scope accepted: verify attachment citations, especially Plato's Key,
+Goodfire, causal abstraction, attribution and newer arXiv references. Only writes:
+assigned atlas SOURCES.md and this board. No experiments, weights, implementation,
+staging or publication. Primary links, limitations and gaps required; stop at handoff.
+
+Terminal: December 4 02:00:34 UTC / 03:00:34 Madrid, inside the ACK window.
+Written [SOURCES.md](/home/juanbeck/.codex/worktrees/uah-ab-atlas/universal-agentic-harness/docs/research/ab-graph-test-atlas/SOURCES.md),
+SHA-256 `5e9a418b5643066f018b0cd20b3cb2c4f26bc4b811cfd6e7e0c265062ea9a09e`.
+Destination base `49c729bdd57486f9da0ed451b01567b2f18776a4`; file was absent,
+now untracked/unstaged. Three original attachment hashes preserved in the crosswalk.
+No README/SEAMS or other product/parent paths authored by RESEARCH.
+
+Verified Plato's Key primary report protocol, subject splits, controls, 41% median
+absolute transfer versus 55% self-swap, and 99% relative chain retention, not 99%
+accuracy. Checked Goodfire's working-hypothesis status, attribution replacement-
+model limitations, causal-abstraction v2 record, options and distribution anchors.
+Bounded child `atlas_recent_sources` returned four verified author/arXiv sources:
+Sparks, iWSP v1, separate-team replication v1 and WEBench v2; no child writes or
+experiments. Parent integrated protocol, target-scale, exclusion/denominator and
+replication limits. A paper's reported Astra result is not an Astra invocation
+in this pass; no model override or serving-identity claim was made.
+
+Checks: explicit untracked-file whitespace and canonical renderer `--check` pass.
+Full precommit attempted, blocked by missing worktree `.venv`; no setup/install
+because this managed worktree shares Git metadata. No experiments, weights,
+runtime, model tests, independent review, staging or publication. Research skill
+supplied primary-source delegation/citation separation; current delivery state is
+this terminal receipt and exact assigned artifact, not a release-status change.
+
+Gaps: Goodfire partial read, causal/PRH abstract/record coverage rather than full
+paper review; mutable source pages not byte-frozen; no reproduction or dependency
+license closure. Nature direct fetches failed; rat author manuscript was inspected,
+human paper limited to publisher/manuscript search extracts (PMC browser challenge).
+Full details and per-source coverage in SOURCES.md. GRILL owns assembly and fresh
+documentation review. RESEARCH stops and remains idle, no automatic successor.
+
+## Historical: DSH-PILOT-20261110 bounded research CLOSED
 
 Original start: 2026-11-10 02:46 UTC; original deadline 03:31 UTC expired during the credit outage. The pass was interrupted before synthesis; no continuous activity or completed review is inferred.
 Human-authorized resumed closeout: actual start 2026-11-10 09:22:45 UTC / 10:22:45 Europe/Madrid; new hard stop 09:47:45 UTC (25 minutes). Recover saved evidence only; no repeated fetch, expanded research, implementation or automatic successor.
