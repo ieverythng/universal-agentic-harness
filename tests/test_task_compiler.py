@@ -19,6 +19,7 @@ from ab_harness import TaskIngressAuthority
 from ab_harness import TaskIngressRule
 from ab_harness import TaskSpec
 from ab_harness import TaskSpecCompiler
+from ab_harness import inspect_frame_object
 from ab_harness.lifecycle import TaskStartedFact
 
 
@@ -686,3 +687,25 @@ def test_compiler_preserves_required_and_best_effort_effect_requirements():
     assert tuple(
         obligation.requirement for obligation in compiled.effect_obligations
     ) == ("required", "best_effort")
+
+
+def test_observatory_follows_declared_edges_within_compiled_task():
+    inputs = _compiler_inputs()
+    task = TaskSpecCompiler().compile(**inputs)
+    response = inspect_frame_object(task, "find_object")
+    assert response["access"] == "inspect_only"
+    assert response["compiled_task_id"] == task.compiled_task_id
+    assert response["frame"]["frame_id"] == "nao_runtime"
+    assert response["effect_obligations"][0]["evidence_owner"] == "object_finder"
+    edge, = response["object"]["decomposes_to"]
+    assert edge == {
+        "relation": "decomposes_to", "object_id": "resolve_target_reference", "status": "declared"
+    }
+    leaf = inspect_frame_object(task, edge["object_id"])
+    assert leaf["object"]["parent_object_ids"] == ["find_object"]
+    assert leaf["effect_obligations"] == []
+    response["object"]["decomposes_to"].clear()
+    assert inspect_frame_object(task, "find_object")["object"]["decomposes_to"] == [edge]
+    for unavailable in ("/planner/request", "missing_from_registry"):
+        with pytest.raises(KeyError, match="object outside inspection scope"):
+            inspect_frame_object(task, unavailable)

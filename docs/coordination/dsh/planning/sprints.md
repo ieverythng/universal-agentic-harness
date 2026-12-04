@@ -46,3 +46,9 @@ not an endless retry. No expired checkpoint, branch registration, staged index o
 plan authorizes current implementation. The current human review/Git hold is
 unchanged. Any next scope must name owner, exact main/base and predecessor,
 paths, evidence, independent reviews and stop condition before work starts.
+
+## O2 NAO Atlas research prototype
+
+As of 2026-12-04T16:43:37Z, local `feat(R)/O2-NAO-Atlas` contains the [3D viewer](../../../research/o2-nao-atlas/index.html). The observed unit at this checkpoint was implemented and unstaged; publication, independent acceptance and gate qualification were pending. SPR-04 provides the Observatory boundary, SPR-06 the evaluation context. This prototype has its own research branch.
+
+The December 4 follow-up records the original 47-object frame and two local corrections in the [O2 frame history](../../../research/o2-nao-atlas/frame-history.json). SPR-04 can use per-object history to distinguish a revised declaration from a new measurement. SPR-06 can use the [refinement protocol](../../../research/o2-nao-atlas/ATLAS-FRAME-REFINEMENT.md) to compare trace-only and activation-assisted decisions on held-out tasks. These are research deliverables on the Atlas branch.

@@ -1,0 +1,149 @@
+{
+  "status": "UAH research proposal for offline archive inspection; owner adoption pending",
+  "source_revision": "d610797ba2326244d43d63802f26c2e2b223de63",
+  "objects": [
+    {
+      "object_id": "read_capture_time",
+      "ab_level": 0,
+      "kind": "proposed_archive_facet",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "Source and receive times are listed with their clock domains."
+      ],
+      "observable_success": [
+        "clock_domain",
+        "capture_time",
+        "receive_time"
+      ],
+      "decomposes_to": [],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "read_snapshot_identity",
+      "ab_level": 0,
+      "kind": "proposed_archive_facet",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "The recorded source, reference frame and generation can be inspected."
+      ],
+      "observable_success": [
+        "source_id",
+        "frame_id",
+        "reset_generation"
+      ],
+      "decomposes_to": [],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "read_uncertainty_fields",
+      "ab_level": 0,
+      "kind": "proposed_archive_facet",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "Reported uncertainty and unavailable terms remain distinguishable."
+      ],
+      "observable_success": [
+        "reported_terms",
+        "unknown_terms"
+      ],
+      "decomposes_to": [],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "inspect_capture_provenance",
+      "ab_level": 1,
+      "kind": "proposed_inspection_group",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "A human can inspect the provenance of one archived observation."
+      ],
+      "observable_success": [
+        "snapshot_reference"
+      ],
+      "decomposes_to": [
+        "read_capture_time",
+        "read_snapshot_identity",
+        "read_uncertainty_fields"
+      ],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "read_ack_record",
+      "ab_level": 0,
+      "kind": "proposed_archive_facet",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "An archived acknowledgement can be identified."
+      ],
+      "observable_success": [
+        "ack_reference"
+      ],
+      "decomposes_to": [],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "read_terminal_record",
+      "ab_level": 0,
+      "kind": "proposed_archive_facet",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "Presence or absence of a separate terminal record can be inspected."
+      ],
+      "observable_success": [
+        "terminal_reference_or_unknown"
+      ],
+      "decomposes_to": [],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "inspect_settlement_history",
+      "ab_level": 1,
+      "kind": "proposed_inspection_group",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "A human can compare acknowledged and settled states in one recorded history."
+      ],
+      "observable_success": [
+        "same_operation_reference"
+      ],
+      "decomposes_to": [
+        "read_ack_record",
+        "read_terminal_record"
+      ],
+      "metadata": {
+        "runtime_callable": false
+      }
+    },
+    {
+      "object_id": "review_archived_observation",
+      "ab_level": 2,
+      "kind": "proposed_inspection_group",
+      "category": "offline_archive_review",
+      "expected_effects": [
+        "A reader can inspect observation provenance alongside its recorded event history."
+      ],
+      "observable_success": [
+        "report_sections"
+      ],
+      "decomposes_to": [
+        "inspect_capture_provenance",
+        "inspect_settlement_history"
+      ],
+      "metadata": {
+        "runtime_callable": false
+      }
+    }
+  ]
+}

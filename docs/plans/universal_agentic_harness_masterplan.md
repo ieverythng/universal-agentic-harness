@@ -1810,6 +1810,12 @@ execution or issues evidence. Conceptual and synthetic graphs are labeled and
 cannot masquerade as measured traces. See
 `../architecture/observatory_contract.md`.
 
+The [Observatory O2 Atlas](../research/o2-nao-atlas/index.html) combines frame-relative geometry and MiniLM alignment in a revision-aware NAO viewer. The portable catalog exporter and O1 ledger renderer support inspection of other supplied environments. Agent-facing queries require host-bound scope. SPR-04 owns the advisory Observatory boundary, SPR-06 the controlled comparison, and SPR-07/08 the NAO parity gates. See [coverage and remaining work](../research/o2-nao-atlas/OBSERVATORY-COVERAGE.md) and the [FPV owner intake](../research/o2-nao-atlas/FPV-OBSERVATION-HANDOFF.md).
+
+A recorded two-turn notes actor uses the task declaration and its previous completion event to construct a proposal that survives ledger replay. SPR-04 still needs a real host-bound model session. The [FPV archive catalog](../research/o2-nao-atlas/fpv-archive-preview/index.html) is an offline proposal based on P1b. A behavioral test through an inference gateway and an instrumented acting-checkpoint experiment supply different evidence for SPR-06.
+
+The [NAO frame history](../research/o2-nao-atlas/frame-history.json) preserves the original study and two proposed catalog corrections. O2 associates each residual with its measured revision. For SPR-06, the [Atlas refinement protocol](../research/o2-nao-atlas/ATLAS-FRAME-REFINEMENT.md) proposes a pre-decision activation comparison on owner-labeled target resolution. Test a candidate distinction on an unseen task family, then give it to the trace-only Workbench and repeat the comparison at matched cost. A reusable program in an existing frame and an owner-approved revision of the frame have separate evidence requirements.
+
 The kernel always emits lifecycle events. Agent-visible observability is a
 separate, explicit frame projection and is normally read-only and task-scoped.
 The universal prompt explains evidence and trace semantics without exposing the

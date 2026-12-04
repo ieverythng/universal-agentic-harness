@@ -497,5 +497,14 @@ operation-graph exploration, live streaming, multi-run comparison, interactive
 AB/evidence graphs; Watson/Bonsai overlays; replay controls; counterfactual
 controls; Workbench review queues; promotion/rollback inspection; and
 cross-domain navigation.
+The [Observatory Atlas](../research/o2-nao-atlas/index.html) combines NAO graph alignment and dimensional geometry. The selected catalog revision governs its AB labels and membership geometry. Each measurement retains its source revision. The [trace view](../research/o2-nao-atlas/traces.html) connects to O1 review documents. [Other frames](../research/o2-nao-atlas/frames.html) can load a portable catalog projection with no assumed NAO axes or model measurement. The [coverage record](../research/o2-nao-atlas/OBSERVATORY-COVERAGE.md) lists remaining qualification gates.
+
+For a selected object, O2 can show its [frame revision history](../research/o2-nao-atlas/frame-history.json) alongside the measurement's own source revision. Revising an AB label can change the schematic region while leaving its measured coordinates unchanged. The Atlas history records catalog revisions. The task ledger remains the authority for events and effects in an individual run.
+
+The [frame refinement protocol](../research/o2-nao-atlas/ATLAS-FRAME-REFINEMENT.md) uses owner-labeled decisions to test what a checkpoint represents. Workbench may nominate a distinction that predicts different outcomes inside an existing frame category. Acceptance requires independent evidence on unseen tasks. A subsequent comparison gives the trace-only planner the accepted distinction and measures the incremental value of consulting activations.
+
+The Python query `inspect_frame_object(compiled_task, object_id)` reads the verified task projection. A host supplies the current compiled task. The caller selects an object and can follow its visible parent and child IDs one query at a time. Each result carries the frame, registry version, declared effects, observable success criteria and matching task obligations. The static Atlas uses the full catalog for human exploration and labels unresolved references. Binding resolution and observed effect evidence retain their existing owners. The companion `inspect_actor_task_activity` query reads metadata of events explicitly attributed to the current actor, task, trace and environment from a validated ledger. It checks the recorded compiled task identity. A trusted host binds the task, ledger and actor before exposing this zero-argument tool. Human trace reports expose raw event detail and are unsuitable as a model access boundary. Each host still needs to register and authorize its model tools.
+
+
 Those features must consume the O1 event and graph contracts rather than invent
 a second trace vocabulary.

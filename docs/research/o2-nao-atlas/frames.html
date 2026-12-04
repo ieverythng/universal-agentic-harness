@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame catalogs · Observatory O2</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#101b20;color:#e2edee}body{margin:auto;max-width:65rem;padding:clamp(1rem,4vw,3rem)}header,article,aside{border-bottom:1px solid #374950;padding:1rem 0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(2rem,4vw,3rem);margin:.4rem 0}nav,a{color:#9ae7cf}nav a{margin-right:1rem}button,input{background:#1c3036;color:inherit;font:inherit;padding:.35rem .65rem;border:1px solid #5d797f;border-radius:.35rem}button{cursor:pointer}button:hover,button:focus-visible,button[aria-current=true]{border-color:#a5edd4;color:#a5edd4}code{overflow-wrap:anywhere}li{margin:.4rem 0}.layout{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:2rem}#catalog button{display:block;width:100%;margin:.25rem 0;text-align:left}#catalog{max-height:65vh;overflow:auto}#detail button{margin:.1rem .3rem .1rem 0}#identity{overflow-wrap:anywhere;color:#aac3c6}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19292f;padding:1rem}small{color:#b0c8c6}[hidden]{display:none!important}@media(max-width:620px){.layout{grid-template-columns:1fr;gap:.5rem}#catalog{max-height:12rem}}
+</style>
+<nav id="study-links"><a href="index.html">NAO Atlas</a><a href="traces.html">Traces</a><a href="fpv-archive-preview/index.html">FPV archive draft</a></nav>
+<header><small>Observatory / O2</small><h1>Frame catalogs</h1><p>Inspect an environment’s declared AB levels, composition and expected effects.</p><span id="o1-report" hidden><a href="trace-report.html">Full O1 ledger report</a> · <a href="traces.html">Filter recorded traces by agent</a></span></header>
+<section id="instructions"><p>Export an owner registry with the Atlas checkout’s Python environment. Add <code>--ledger events.jsonl</code> for the complete O1 report from a saved ledger. The supplied frame and ledger have independent identities.</p><pre>python docs/research/o2-nao-atlas/export_frame.py registry.json --frame-id my-frame --out audit</pre></section>
+<label>Open exported frame JSON <input id="file" type="file" accept=".json,application/json"></label>
+<p id="status" role="status"></p><div id="workspace" hidden><p id="identity"></p><div class="layout"><aside><label>Find an object <input type="search" id="search"></label><div id="catalog"></div></aside><article id="detail"></article></div></div>
+<script type="application/json" id="frame-packet">null</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let frame,selected,request=0;
+function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;}
+function link(parent,id){const btn=add(parent,'button',id);btn.type='button';btn.onclick=()=>choose(id);return btn;}
+function choose(id){
+ selected=id;const o=frame.objects[id],d=el('detail');d.replaceChildren();add(d,'small','AB'+o.ab_level+' · '+(o.kind||'kind unspecified'));add(d,'h2',id);
+ for(const [label,items] of [['Declared effects',o.expected_effects],['Observable success',o.observable_success]]){
+ add(d,'h3',label);add(d,'p',items.join(' · ')||'None declared.');
+ }
+ add(d,'h3','Declared children');if(!o.decomposes_to.length)add(d,'p','No declared children.');
+ for(const edge of o.decomposes_to){if(edge.status==='declared')link(d,edge.object_id);else add(d,'p',edge.object_id+' · unresolved');}
+ add(d,'h3','Declared parents');if(!o.parent_object_ids.length)add(d,'p','No declared parents.');for(const key of o.parent_object_ids)link(d,key);
+ add(d,'small','Catalog declaration · '+(o.owner_package||'owner unspecified')+' · runtime callable flag '+String(o.runtime_callable));menu();
+}
+function menu(){const list=el('catalog');list.replaceChildren();const q=el('search').value.toLowerCase();for(const o of Object.values(frame.objects).sort((a,b)=>a.ab_level-b.ab_level||a.object_id.localeCompare(b.object_id))){if(!o.object_id.toLowerCase().includes(q))continue;const btn=link(list,o.object_id);btn.textContent='AB'+o.ab_level+' · '+o.object_id;btn.setAttribute('aria-current',String(o.object_id===selected));}if(!list.children.length)add(list,'p','No matching objects.');}
+function show(packet){
+ if(packet?.schema!=='uah.o2.catalog/v1'||typeof packet.frame_id!=='string'||!packet.frame_id.trim()||!/^sha256:[0-9a-f]{64}$/.test(packet.registry_version)||!packet.objects||Array.isArray(packet.objects)||typeof packet.objects!=='object')throw Error('Expected an exported O2 catalog.');
+ const objects=packet.objects;const known=k=>typeof k==='string'&&Object.hasOwn(objects,k);
+ for(const [k,o] of Object.entries(objects)){
+ if(!k||o?.object_id!==k||o.frame_id!==packet.frame_id||o.registry_version!==packet.registry_version||!Number.isInteger(o.ab_level)||typeof o.runtime_callable!=='boolean'||![o.expected_effects,o.observable_success,o.parent_object_ids].every(a=>Array.isArray(a)&&a.every(s=>typeof s==='string'))||!Array.isArray(o.decomposes_to)||!o.decomposes_to.every(e=>e?.relation==='decomposes_to'&&typeof e.object_id==='string'&&e.status===(known(e.object_id)?'declared':'unresolved'))||!o.parent_object_ids.every(known))throw Error('Invalid catalog object or reference.');
+ }
+ frame=packet;el('workspace').hidden=false;el('instructions').hidden=true;el('search').value='';el('identity').textContent=frame.frame_id+' · '+frame.registry_version;
+ const ids=Object.keys(objects);el('status').textContent=ids.length+' declared objects · source-supplied registry · no encoder measurements in this packet';
+ if(ids.length)choose(ids.sort((a,b)=>objects[a].ab_level-objects[b].ab_level||a.localeCompare(b))[0]);else{el('detail').replaceChildren();menu();}
+}
+el('search').oninput=menu;el('file').onchange=async()=>{const ticket=++request,file=el('file').files[0];if(!file)return;try{const value=JSON.parse(await file.text());if(ticket!==request)return;show(value);el('o1-report').hidden=true;}catch(e){if(ticket===request){el('workspace').hidden=true;el('o1-report').hidden=true;el('status').textContent=e.message;}}};
+const embedded=JSON.parse(el('frame-packet').textContent);if(embedded)show(embedded);
+</script></html>

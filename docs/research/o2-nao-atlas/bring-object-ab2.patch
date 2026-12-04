@@ -1,0 +1,21 @@
+--- a/src/skill_common/skill_common/defaults/ab_registry.json
++++ b/src/skill_common/skill_common/defaults/ab_registry.json
+@@ -1350,15 +1350,15 @@
+         "verify_evidence_payload"
+       ],
+       "object_id": "bring_object",
+-      "ab_level": 1,
++      "ab_level": 2,
+       "kind": "skill",
+       "implementation_status": "fake",
+       "metadata": {
+         "runtime_callable": true,
+         "decomposition": {
+           "max_depth": -1,
+-          "policy": "ab1_composite_skill",
+-          "notes": "Fake bring captures acquisition, navigation, and delivery outcomes as one scenario-controllable AB=1 skill."
++          "policy": "ab2_composite_skill",
++          "notes": "Fake bring captures acquisition, navigation, and delivery outcomes as one scenario-controllable AB=2 skill."
+         },
+         "uncertainty_terms": [
+           "target_availability_uncertainty",

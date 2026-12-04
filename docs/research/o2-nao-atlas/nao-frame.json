@@ -1,0 +1,734 @@
+{
+  "frame": "NAO / Neural Workbench registry frame",
+  "revision": "81b14ef1fa5fc795f46aad90f022e8fbd38e2472",
+  "source_url": "https://github.com/ieverythng/nao-ros4hri-bridge/blob/81b14ef1fa5fc795f46aad90f022e8fbd38e2472/docs/architecture/ab_registry_input.json",
+  "nodes": [
+    {
+      "id": "/planner/request",
+      "label": "/planner/request",
+      "ab": 0,
+      "description": "Registry kind topic; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: planner receives a normalized task request."
+    },
+    {
+      "id": "/intents",
+      "label": "/intents",
+      "ab": 0,
+      "description": "Registry kind topic; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: executor receives a validated planner envelope."
+    },
+    {
+      "id": "/planner/execution_feedback",
+      "label": "/planner/execution_feedback",
+      "ab": 0,
+      "description": "Registry kind topic; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: planner receives lifecycle-aware execution status."
+    },
+    {
+      "id": "/planner/dialogue_act",
+      "label": "/planner/dialogue_act",
+      "ab": 0,
+      "description": "Registry kind topic; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: dialogue layer receives planner communication intent."
+    },
+    {
+      "id": "/scene/summary",
+      "label": "/scene/summary",
+      "ab": 0,
+      "description": "Registry kind topic; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: latest detector-grounded scene summary is observable."
+    },
+    {
+      "id": "query_kb",
+      "label": "query_kb",
+      "ab": 0,
+      "description": "Registry kind service; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: symbolic facts are retrieved through the KB boundary."
+    },
+    {
+      "id": "revise_kb",
+      "label": "revise_kb",
+      "ab": 0,
+      "description": "Registry kind service; implementation_status=bridge_runtime; runtime_callable=false. Declared expected effect: symbolic facts are revised through the KB boundary."
+    },
+    {
+      "id": "wait_for_perception",
+      "label": "wait_for_perception",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: perception pipeline has time to update observable state."
+    },
+    {
+      "id": "read_scene_summary",
+      "label": "read_scene_summary",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: latest scene summary is read into workbench context."
+    },
+    {
+      "id": "verify_evidence_payload",
+      "label": "verify_evidence_payload",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: skill result payload is checked before dialogue or trace use."
+    },
+    {
+      "id": "store_trace",
+      "label": "store_trace",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: execution trace is appended to trace memory."
+    },
+    {
+      "id": "retrieve_memory",
+      "label": "retrieve_memory",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: similar traces are retrieved for candidate scoring."
+    },
+    {
+      "id": "resolve_target_reference",
+      "label": "resolve_target_reference",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: symbolic or linguistic target reference is grounded into a candidate entity or class."
+    },
+    {
+      "id": "confirm_target_visibility",
+      "label": "confirm_target_visibility",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: scene evidence is checked for the requested target."
+    },
+    {
+      "id": "select_scan_pattern",
+      "label": "select_scan_pattern",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: scan policy is selected from target and current uncertainty."
+    },
+    {
+      "id": "dispatch_scan_motion",
+      "label": "dispatch_scan_motion",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=semantic_runtime_grounding; runtime_callable=false. Declared expected effect: scan movement/perception command is dispatched through the orchestrator-owned execution seam."
+    },
+    {
+      "id": "validate_motion_payload",
+      "label": "validate_motion_payload",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: motion request is checked before dispatch."
+    },
+    {
+      "id": "dispatch_motion_control",
+      "label": "dispatch_motion_control",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=semantic_runtime_grounding; runtime_callable=false. Declared expected effect: motion command is dispatched to the appropriate motion/action server through orchestrator control."
+    },
+    {
+      "id": "observe_motion_settled",
+      "label": "observe_motion_settled",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: motion result and feedback indicate the commanded effect settled or failed."
+    },
+    {
+      "id": "resolve_attention_target",
+      "label": "resolve_attention_target",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: attention target is normalized into a frame, reset policy, or 3D point."
+    },
+    {
+      "id": "dispatch_attention_control",
+      "label": "dispatch_attention_control",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=semantic_runtime_grounding; runtime_callable=false. Declared expected effect: attention command is dispatched to the look-at execution seam."
+    },
+    {
+      "id": "observe_attention_settled",
+      "label": "observe_attention_settled",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: attention feedback indicates gaze command completed or failed."
+    },
+    {
+      "id": "resolve_navigation_goal",
+      "label": "resolve_navigation_goal",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: semantic destination is resolved into a navigable goal candidate."
+    },
+    {
+      "id": "validate_navigation_request",
+      "label": "validate_navigation_request",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: navigation request is checked against operator and safety constraints."
+    },
+    {
+      "id": "estimate_navigation_path",
+      "label": "estimate_navigation_path",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: rough path feasibility and blockage risk are estimated."
+    },
+    {
+      "id": "dispatch_navigation_control",
+      "label": "dispatch_navigation_control",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=semantic_runtime_grounding; runtime_callable=false. Declared expected effect: navigation command is dispatched through the orchestrator to the active fake or robot navigation adapter."
+    },
+    {
+      "id": "dispatch_walk_segment",
+      "label": "dispatch_walk_segment",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=semantic_runtime_grounding; runtime_callable=false. Declared expected effect: bounded body-relative walking segment or dry-run validation is dispatched through the active walking seam."
+    },
+    {
+      "id": "prepare_grounded_summary",
+      "label": "prepare_grounded_summary",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: user-facing summary is grounded in result payloads and trace evidence."
+    },
+    {
+      "id": "emit_planner_dialogue_act",
+      "label": "emit_planner_dialogue_act",
+      "ab": 0,
+      "description": "Registry kind primitive; implementation_status=semantic_runtime_grounding; runtime_callable=false. Declared expected effect: planner communication intent is emitted for dialogue_manager/chatbot realization."
+    },
+    {
+      "id": "scan",
+      "label": "scan",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: refreshed scene evidence; typed scan result payload. Planner registry adapter mapping: nao_orchestrator.scan; is_fake=false."
+    },
+    {
+      "id": "find_object",
+      "label": "find_object",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: object or person evidence is returned. Planner registry adapter mapping: fake_skills.find_object; is_fake=true."
+    },
+    {
+      "id": "navigate_to",
+      "label": "navigate_to",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: robot arrives at target location. Planner registry adapter mapping: fake_skills.navigate_to; is_fake=true."
+    },
+    {
+      "id": "walk_to",
+      "label": "walk_to",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=hybrid_real_fake; runtime_callable=true. Declared expected effect: robot executes or dry-runs a short body-relative local walking segment. Planner registry adapter mapping: nao_orchestrator.walk_to(mode=fake|real); real=/skill/move_to; fake=/skill/fake/walk_to; is_fake=true."
+    },
+    {
+      "id": "bring_object",
+      "label": "bring_object",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: object is delivered to recipient or destination. Planner registry adapter mapping: fake_skills.bring_object; is_fake=true."
+    },
+    {
+      "id": "place_object",
+      "label": "place_object",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: object is no longer held; destination support relation is added. Planner registry adapter mapping: fake_skills.place_object; is_fake=true."
+    },
+    {
+      "id": "pick_object",
+      "label": "pick_object",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: robot holds the object; previous support relation is removed or replaced. Planner registry adapter mapping: fake_skills.pick_object; is_fake=true."
+    },
+    {
+      "id": "perform_motion",
+      "label": "perform_motion",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: robot posture or head orientation changes. Planner registry adapter mapping: nao_orchestrator.perform_motion; is_fake=false."
+    },
+    {
+      "id": "look_at",
+      "label": "look_at",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: robot gaze is redirected or reset. Planner registry adapter mapping: nao_orchestrator.look_at; is_fake=false."
+    },
+    {
+      "id": "ask_user",
+      "label": "ask_user",
+      "ab": 1,
+      "description": "Registry kind dialogue_act; implementation_status=first_party; runtime_callable=true. Declared expected effect: the user is asked for the information required to continue. Planner registry adapter mapping: nao_orchestrator.ask_user; is_fake=false."
+    },
+    {
+      "id": "kb_add",
+      "label": "kb_add",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: the requested predicates are added through KnowledgeCore. Planner registry adapter mapping: nao_orchestrator.kb_add; is_fake=false."
+    },
+    {
+      "id": "kb_revise",
+      "label": "kb_revise",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: the requested predicates are revised through KnowledgeCore. Planner registry adapter mapping: nao_orchestrator.kb_revise; is_fake=false."
+    },
+    {
+      "id": "kb_remove",
+      "label": "kb_remove",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: the requested predicates are removed through KnowledgeCore. Planner registry adapter mapping: nao_orchestrator.kb_remove; is_fake=false."
+    },
+    {
+      "id": "report_result",
+      "label": "report_result",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: user receives completion/result summary through robot speech. Planner registry adapter mapping: nao_orchestrator.report_result; is_fake=false."
+    },
+    {
+      "id": "wave_greet",
+      "label": "wave_greet",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=hybrid_real_fake; runtime_callable=true. Declared expected effect: robot performs greeting wave gesture. Planner registry adapter mapping: nao_orchestrator.wave_greet(mode=fake|real); real=/skill/replay_motion:wave; fake=/skill/fake/wave_greet; is_fake=true."
+    },
+    {
+      "id": "inspect_area",
+      "label": "inspect_area",
+      "ab": 1,
+      "description": "Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: scene evidence for target area is returned. Planner registry adapter mapping: fake_skills.inspect_area; is_fake=true."
+    },
+    {
+      "id": "wave_at",
+      "label": "wave_at",
+      "ab": 2,
+      "description": "Registry kind macro_skill; implementation_status=proposal; runtime_callable=false. Declared expected effect: robot attends to target and performs greeting wave."
+    },
+    {
+      "id": "navigate_with_recovery",
+      "label": "navigate_with_recovery",
+      "ab": 2,
+      "description": "Registry kind macro_skill; implementation_status=proposal; runtime_callable=false. Declared expected effect: robot reaches target or asks for route recovery."
+    },
+    {
+      "id": "dispatch_grasp_control",
+      "label": "dispatch_grasp_control",
+      "ab": null,
+      "description": "Unresolved reference in the pinned registry decomposition. No object declaration or native AB level was found in that registry."
+    },
+    {
+      "id": "dispatch_place_control",
+      "label": "dispatch_place_control",
+      "ab": null,
+      "description": "Unresolved reference in the pinned registry decomposition. No object declaration or native AB level was found in that registry."
+    },
+    {
+      "id": "resolve_destination_reference",
+      "label": "resolve_destination_reference",
+      "ab": null,
+      "description": "Unresolved reference in the pinned registry decomposition. No object declaration or native AB level was found in that registry."
+    },
+    {
+      "id": "validate_reachability",
+      "label": "validate_reachability",
+      "ab": null,
+      "description": "Unresolved reference in the pinned registry decomposition. No object declaration or native AB level was found in that registry."
+    },
+    {
+      "id": "verify_object_held",
+      "label": "verify_object_held",
+      "ab": null,
+      "description": "Unresolved reference in the pinned registry decomposition. No object declaration or native AB level was found in that registry."
+    }
+  ],
+  "edges": [
+    {
+      "source": "read_scene_summary",
+      "target": "/scene/summary",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "confirm_target_visibility",
+      "target": "read_scene_summary",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "emit_planner_dialogue_act",
+      "target": "/planner/dialogue_act",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "scan",
+      "target": "select_scan_pattern",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "scan",
+      "target": "dispatch_scan_motion",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "scan",
+      "target": "wait_for_perception",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "scan",
+      "target": "read_scene_summary",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "scan",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "find_object",
+      "target": "resolve_target_reference",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "find_object",
+      "target": "read_scene_summary",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "find_object",
+      "target": "confirm_target_visibility",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "find_object",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_to",
+      "target": "resolve_navigation_goal",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_to",
+      "target": "validate_navigation_request",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_to",
+      "target": "estimate_navigation_path",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_to",
+      "target": "dispatch_navigation_control",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_to",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "walk_to",
+      "target": "validate_navigation_request",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "walk_to",
+      "target": "dispatch_walk_segment",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "walk_to",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "bring_object",
+      "target": "find_object",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "bring_object",
+      "target": "pick_object",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "bring_object",
+      "target": "navigate_to",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "bring_object",
+      "target": "place_object",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "bring_object",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "place_object",
+      "target": "verify_object_held",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "place_object",
+      "target": "resolve_destination_reference",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "place_object",
+      "target": "dispatch_place_control",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "place_object",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "pick_object",
+      "target": "resolve_target_reference",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "pick_object",
+      "target": "validate_reachability",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "pick_object",
+      "target": "dispatch_grasp_control",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "pick_object",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "perform_motion",
+      "target": "validate_motion_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "perform_motion",
+      "target": "dispatch_motion_control",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "perform_motion",
+      "target": "observe_motion_settled",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "perform_motion",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "look_at",
+      "target": "resolve_attention_target",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "look_at",
+      "target": "validate_motion_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "look_at",
+      "target": "dispatch_attention_control",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "look_at",
+      "target": "observe_attention_settled",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "report_result",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "report_result",
+      "target": "prepare_grounded_summary",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "report_result",
+      "target": "emit_planner_dialogue_act",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_greet",
+      "target": "validate_motion_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_greet",
+      "target": "dispatch_motion_control",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_greet",
+      "target": "observe_motion_settled",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_greet",
+      "target": "verify_evidence_payload",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "inspect_area",
+      "target": "resolve_navigation_goal",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "inspect_area",
+      "target": "navigate_to",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "inspect_area",
+      "target": "scan",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "inspect_area",
+      "target": "find_object",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "inspect_area",
+      "target": "report_result",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_at",
+      "target": "resolve_target_reference",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_at",
+      "target": "look_at",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "wave_at",
+      "target": "wave_greet",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_with_recovery",
+      "target": "resolve_navigation_goal",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_with_recovery",
+      "target": "navigate_to",
+      "relation": "declared_decomposes_to"
+    },
+    {
+      "source": "navigate_with_recovery",
+      "target": "report_result",
+      "relation": "declared_decomposes_to"
+    }
+  ],
+  "groups": [
+    {
+      "id": "declared-ab0",
+      "label": "Declared AB0 objects",
+      "members": [
+        "/planner/request",
+        "/intents",
+        "/planner/execution_feedback",
+        "/planner/dialogue_act",
+        "/scene/summary",
+        "query_kb",
+        "revise_kb",
+        "wait_for_perception",
+        "read_scene_summary",
+        "verify_evidence_payload",
+        "store_trace",
+        "retrieve_memory",
+        "resolve_target_reference",
+        "confirm_target_visibility",
+        "select_scan_pattern",
+        "dispatch_scan_motion",
+        "validate_motion_payload",
+        "dispatch_motion_control",
+        "observe_motion_settled",
+        "resolve_attention_target",
+        "dispatch_attention_control",
+        "observe_attention_settled",
+        "resolve_navigation_goal",
+        "validate_navigation_request",
+        "estimate_navigation_path",
+        "dispatch_navigation_control",
+        "dispatch_walk_segment",
+        "prepare_grounded_summary",
+        "emit_planner_dialogue_act"
+      ],
+      "status": "declared; not planner-callable"
+    },
+    {
+      "id": "declared-ab1-first-party",
+      "label": "AB1 first-party declarations",
+      "members": [
+        "scan",
+        "perform_motion",
+        "look_at",
+        "ask_user",
+        "kb_add",
+        "kb_revise",
+        "kb_remove",
+        "report_result"
+      ],
+      "status": "declared callable; live availability unverified"
+    },
+    {
+      "id": "declared-ab1-fake",
+      "label": "AB1 fake skill declarations",
+      "members": [
+        "find_object",
+        "navigate_to",
+        "bring_object",
+        "place_object",
+        "pick_object",
+        "inspect_area"
+      ],
+      "status": "declared callable through fake route; live availability unverified"
+    },
+    {
+      "id": "declared-ab1-hybrid",
+      "label": "AB1 hybrid real/fake declarations",
+      "members": [
+        "walk_to",
+        "wave_greet"
+      ],
+      "status": "declared callable; real route is conditional and unverified"
+    },
+    {
+      "id": "declared-ab2-proposals",
+      "label": "AB2 macro proposals",
+      "members": [
+        "wave_at",
+        "navigate_with_recovery"
+      ],
+      "status": "proposal only; declared non-callable"
+    },
+    {
+      "id": "unresolved-references",
+      "label": "Undeclared decomposition references",
+      "members": [
+        "dispatch_grasp_control",
+        "dispatch_place_control",
+        "resolve_destination_reference",
+        "validate_reachability",
+        "verify_object_held"
+      ],
+      "status": "unresolved references; AB level unknown"
+    },
+    {
+      "id": "demo-wave-at",
+      "label": "Illustrative proposed wave-at grouping",
+      "members": [
+        "wave_at",
+        "resolve_target_reference",
+        "look_at",
+        "wave_greet"
+      ],
+      "status": "illustrative selection of a source-declared proposal; not a runnable path"
+    }
+  ],
+  "notes": [
+    "Frame: a snapshot of the NAO/Workbench catalog, not a global capability score, execution graph, robot state, measured result, or grant of authority.",
+    "Source manifest SHA-256: d281dca5f52c15859622edcffc94e807a489491a1227f46236eaba3ce7430460. The pinned Workbench manifest at https://github.com/juanbendek-aily/Neural-Wokbench/blob/e76ba7eafbd90f9ed239a65f741d2598ecd033cb/src/skill_common/skill_common/defaults/ab_registry.json has identical bytes.",
+    "Planner skill manifest at the NAO revision: https://github.com/ieverythng/nao-ros4hri-bridge/blob/81b14ef1fa5fc795f46aad90f022e8fbd38e2472/src/planner_llm/config/skill_registry.json. Its 16 AB1 IDs, levels, callable flags and decomposition lists match this manifest; adapter mappings and fake flags are reproduced in the node descriptions.",
+    "runtime_callable and implementation_status are registry declarations, not proof that a backend is running or that execution is authorized. Fake skills simulate behavior; hybrid real routes depend on configuration and operator gates. This inspection did not execute software or a robot.",
+    "All 59 edges reproduce source decomposes_to declarations, oriented parent to referenced child. They do not assert order, successful execution, causal effects, delegation across frames, or authority. No edges are invented.",
+    "Two declared AB2 macro objects are proposals and non-callable; no AB3 object occurs in this manifest. The demo-wave-at group is an illustrative selection of source-declared proposal members, not an additional macro, executable sequence, or claim of measured performance.",
+    "Five referenced IDs have no object declaration in this manifest: dispatch_grasp_control, dispatch_place_control, resolve_destination_reference, validate_reachability, verify_object_held. Placeholder nodes retain the declared edges and use null for unknown AB. This snapshot is complete for this manifest only; catalog and runtime completeness outside it are unverified.",
+    "The source contains same-level AB1 compositions (bring_object and inspect_area); preserve their native level instead of promoting them. AB0 descriptions are semantic declarations and are not independently callable merely because they are shown.",
+    "The owner environment decides execution and supplies effect evidence. Workbench candidates and catalog discovery confer no execution authority."
+  ]
+}

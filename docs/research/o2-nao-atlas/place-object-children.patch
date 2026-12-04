@@ -1,0 +1,55 @@
+--- a/src/skill_common/skill_common/defaults/ab_registry.json
++++ b/src/skill_common/skill_common/defaults/ab_registry.json
+@@ -1448,6 +1448,52 @@
+       }
+     },
+     {
++      "object_id": "verify_object_held",
++      "ab_level": 0,
++      "kind": "primitive",
++      "category": "manipulation_validation",
++      "expected_effects": [
++        "the fake placement precondition reports when no object is held"
++      ],
++      "failure_modes": [
++        "no_held_object"
++      ],
++      "implementation_status": "proposal",
++      "metadata": {
++        "runtime_callable": false
++      }
++    },
++    {
++      "object_id": "resolve_destination_reference",
++      "ab_level": 0,
++      "kind": "primitive",
++      "category": "manipulation_grounding",
++      "expected_effects": [
++        "the requested destination is normalized and checked for availability before simulated placement"
++      ],
++      "failure_modes": [
++        "destination_unavailable",
++        "invalid_support"
++      ],
++      "implementation_status": "proposal",
++      "metadata": {
++        "runtime_callable": false
++      }
++    },
++    {
++      "object_id": "dispatch_place_control",
++      "ab_level": 0,
++      "kind": "primitive",
++      "category": "manipulation_dispatch",
++      "expected_effects": [
++        "a placement request is routed to the configured fake place_object action endpoint"
++      ],
++      "implementation_status": "proposal",
++      "metadata": {
++        "runtime_callable": false
++      }
++    },
++    {
+       "category": "manipulation",
+       "aliases": [
+         "pick",
