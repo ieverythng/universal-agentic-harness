@@ -1,6 +1,66 @@
 # RESEARCH coordination
 
-## Current: O2-RESIDUAL-08 complete, private offline reproduction unreviewed
+## Current: O2-HISTORY-11 complete, private research outputs unreviewed
+
+ACK December 4 19:50:22 UTC / 20:50:22 Madrid; deadline20:02:22 UTC,
+12 minutes inclusive. Private integrated work from approved a62aef55. Own new
+ATLAS-FRAME-REFINEMENT.md and bounded offline robustness script/results only,
+plus this board. Existing model setting unchanged; effective backend/effort
+unattested. No index/live upstream writes, training, robot or live model.
+Original-source Simplex/geometry interpretation, bidirectional refinement and
+fixed0.25mix regrouping against newly informed trace-only baseline; no fresh
+external evidence or automatic promotion claim. GRILL owns integration/review.
+
+Terminal December 4 19:56:48 UTC / 20:56:48 Madrid, inside12-minute window.
+Only new assigned private artifacts plus this board authored. Paths under
+`/data/uah-atlas-20261204/o2-revision-history/work/docs/research/o2-nao-atlas/`:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [ATLAS-FRAME-REFINEMENT.md](/data/uah-atlas-20261204/o2-revision-history/work/docs/research/o2-nao-atlas/ATLAS-FRAME-REFINEMENT.md) | `c5ee31a0182d7719225ac6074014b7bc10fc5d4ff5af19de628cb68082b4f431` |
+| [audit_child_mix.py](/data/uah-atlas-20261204/o2-revision-history/work/docs/research/o2-nao-atlas/audit_child_mix.py) | `68ba6e2b8a31531da0d1adebd06056fbf52861e45353ac900ac7f0f321ce38db` |
+| [CHILD-MIX-ROBUSTNESS.json](/data/uah-atlas-20261204/o2-revision-history/work/docs/research/o2-nao-atlas/CHILD-MIX-ROBUSTNESS.json) | `3439413c49ff7aa4178520e512c51de28cdb58043829d5bd68b28d59a5048ca1` |
+
+Fixed0.25 childmix; no coefficient search. Original24/12 reproduced textRMS
+1.919986974 (stored difference7e-8), mix1.812660482. Prespecified leave-one-
+category-out24 folds over same36 descriptions: pooledRMS2.132086→2.021710;
+20/24categories and29/36objects closer. Four worsen: manipulation−22.95%,
+perception_control−6.88%, grounding−5.74%, validation−0.05% relative reduction.
+16 singleton categories; shared training/graph and known data. No i.i.d. CI or
+fresh external/task-family significance claimed. All categories and32 seed41
+within-native-level child-shuffle diagnostics per split retained; no cherry pick.
+
+Used existing pinned offline MiniLM ONNX, not an acting-policy/live service.
+Two36-description encoder passes (72local forwards) total; each analysis reuses
+vectors for850PCA/Procrustes fits. Observed last run encoding0.227s and analysis
+0.892s on Ryzen5600H/12logicalCPU; not full workflow cost. Study/model/tokenizer
+and helper hashes, dependency versions, every split/object and runtimes in JSON.
+Task index remained unstaged (0paths); other parents' ongoing edits not adopted.
+
+Bounded source child `simplex_frame_source` completed original Simplex read,
+no writes/experiments: December2 Michaud/Ray/Chaudhari/Shai count geometry and
+periodic-plane ablations, context/model dependence, controls and unverified
+immutable revision. Note gives MDS vs manifolds, PCA/Procrustes handedness and
+three principles: frame studies model; model nominates consequential refinement;
+compare with newly informed trace-only/cheapest adequate method. H3+WorkBench
+research owner separate from host/environment authority and H2qualification.
+
+Research and guardrail skills shaped primary-source delegation and quarantine.
+Proposed family-heldout/blinded/matched-budget causal E2E records are specified,
+including prompt-vs-internal interventions, counterexamples, immutable history,
+owner review and rollback (not reversal of physical effects). Childmix graph
+input uses target edges and held-out descriptors: transductive display check,
+NOT unseen-edge discovery or acting-model evidence.
+
+Checks: Ruff/explicit new-file whitespace and renderer pass. Full hook command
+showed all7individual hooks Passed, but cache wrapper refused a success receipt
+because repository contents changed during the run (concurrent integration).
+Therefore NO stable full-gate claim; GRILL must validate frozen assembled bytes.
+No install, upstream/index edit, robot, training, acting-model run, publication
+or independent review. Human quick question answered: local encoder inference
+only; category improvement means geometry error, not task success. Stop.
+
+## Historical: O2-RESIDUAL-08 complete, private offline reproduction unreviewed
 
 ACK December 4 17:44:13 UTC / 18:44:13 Madrid; deadline 17:54:13 UTC,
 ten minutes inclusive. Offline frozen 36-pair 24/12 alignment reproduction only.
