@@ -66,3 +66,54 @@ Closest code entrypoints are limited: [RegistrySnapshot.from_json_file](/home/ju
 Atlas assessment: the research packet on branch `feat(R)/AB-graph-test-Atlas` (local and remote refs exist; packet is not on current main) proposes frame-relative graph/trace comparisons, candidate-vs-verified citations, and experimental selection signals; see [README.md](/home/juanbeck/.codex/worktrees/uah-ab-atlas/universal-agentic-harness/docs/research/ab-graph-test-atlas/README.md), especially lines 15-25 and 60-78. It could inform future candidate-surface/frame proposals and evaluation fixtures beyond static templates. It is a research proposal, not an implementation, onboarding skill, validated semantic extractor, or approval path. It cannot replace owner-supplied semantics, deterministic schema/graph checks, sandbox replay, holdouts, or human/domain-owner review; it does not qualify H2 or approve runtime bindings.
 
 No product/runtime files, NAO files, research branch, or other boards were changed. No runtime probes, installs, live calls, reviews, or cross-chat contact were performed. Only this dev2 board received ACK and terminal entries. Writer model/effort: app identity not exposed; no override.
+
+
+## O2-ATLAS-REGIONS-02 DEV2 ACK
+
+Actual start: 2026-12-04 16:55:43 UTC. Twelve-minute owner-clock stop: 2026-12-04 17:07:43 UTC; absolute cap: 2026-12-04 17:09:00 UTC. Scope: own the finite offline real-companion Workbench candidate/verify/select comparison against the frozen incumbent, with a priori gold cases, paraphrase/sham controls, failure/abstain if supported, and per-case evidence. Use only the existing local MiniLM encoder/weights and pinned Workbench e76ba7e. No robot actuation, provider, large weights, training, staging, commit, push, or duplication of sibling scopes. Preserve the approved ten-file index snapshot. ACK follows GRILL’s latest assignment and owner board instructions.
+
+
+#### O2-ATLAS-REGIONS-02 DEV2 terminal | 2026-12-04 17:07 UTC
+
+Offline pilot completed against exact Workbench commit `e76ba7eafbd90f9ed239a65f741d2598ecd033cb`, the existing local MiniLM ONNX/tokenizer, and Atlas frame revision `81b14ef1fa5fc795f46aad90f022e8fbd38e2472`. The CLI accepts `--workbench-repo`, `--model-dir`, `--model`, `--tokenizer`, and `--frame`; it verifies the pinned ONNX/tokenizer hashes and extracts the commit archive with the `data` filter. One pre-generated and pre-verified candidate pool per prompt was reused for incumbent, Atlas-hint, and shuffled-description sham scoring. The client facade matched direct incumbent selection on all 12 cases.
+
+Results: each arm selected the manually assigned gold operator in 8/12 fixture cases, with valid-pool gold coverage 8/12 and zero tied minima. Exact selected program IDs were identical across all arms on all prompts. Verbalization coverage: scan 2/3, find 2/3, navigate 2/2, walk 2/2; the compound and vague prompts had no valid `ask_user` candidate. The vague prompt selected `report_result`; the compound prompt selected `navigate_to`. Thus this fixture shows no incremental hint benefit and exposes candidate coverage and clarification gaps. These are manually labeled offline fixtures, not a robot-task benchmark. Structural verification is not effect evidence. No robot, provider, large weights, training, or runtime execution was used.
+
+Artifacts in the assigned worktree, all left untracked and unstaged:
+- `docs/research/o2-nao-atlas/run_workbench_pilot.py`, SHA-256 `ca57bdaef7c9e220ea8ff89cc385678be400654811fce899d948e6df11c64a28`
+- `docs/research/o2-nao-atlas/workbench-pilot-results.json`, SHA-256 `9b2b7db1ae2f11c146a79dc5ba5deaf5d068e6f278a9d5c49c991c6cf92a5413`
+- `docs/research/o2-nao-atlas/WORKBENCH-PILOT.md`, SHA-256 `ba7f37695f06e0482304c90b425f800ee39340d85b1b2113e8168a2f4b9b1001`
+
+The original ten staged paths remain the same. Other concurrent unstaged/untracked paths were visible in the worktree at closeout and left untouched: `src/ab_harness/__init__.py`, `tests/test_task_compiler.py`, `src/ab_harness/observatory_frame.py`, and `docs/research/o2-nao-atlas/ATLAS-INTEROP.md`. No precommit suite was run after the bounded pilot. No staging, commit, push, publication, or PR action occurred. Actual terminal recording followed the 17:07:43 owner-clock stop by a few seconds; work is closed. Writer model/effort: exact app identifier and effort were not exposed; no override was requested.
+
+
+## O2-FRAMES-09 DEV2 ACK
+
+Actual start: 2026-12-04 17:50:00 UTC. Maximum eight-minute owner-clock stop: 17:58:00 UTC. Scope: read-only independent classification of all 47 frozen NAO declarations using the canonical input/study embedded in `o2-next/combined/index.html`; identify native AB1 parents with at least two declared AB1 members, exact skill membership, separate AB0 obligations, native AB2 controls, and one arity counterexample. Terminal will be recorded here. No product writes, staging, experiment, RESEARCH peer contact, or GUI changes.
+
+#### O2-FRAMES-09 DEV2 terminal | 2026-12-04 17:53 UTC
+
+Read-only cross-check passed: the embedded `combined/index.html` study matches the 47 records from NAO commit `81b14ef1fa5fc795f46aad90f022e8fbd38e2472` by exact ID, AB level, and direct decomposition edges; raw input SHA-256 `d281dca5f52c15859622edcffc94e807a489491a1227f46236eaba3ce7430460`. Counts: 29 AB0, 16 AB1, two AB2, zero AB3; 59 declared links and five unresolved targets.
+
+The only native AB1 parents with at least two direct AB1 members are `bring_object` = {`find_object`, `pick_object`, `navigate_to`, `place_object`} and `inspect_area` = {`navigate_to`, `scan`, `find_object`, `report_result`}. Their separate direct AB0 obligations are `verify_evidence_payload` and `resolve_navigation_goal`, respectively.
+
+Declared AB0 leaves for `bring_object` members: `find_object` {`resolve_target_reference`, `read_scene_summary`, `confirm_target_visibility`, `verify_evidence_payload`}; `pick_object` {`resolve_target_reference`, `verify_evidence_payload`}; `navigate_to` {`resolve_navigation_goal`, `validate_navigation_request`, `estimate_navigation_path`, `dispatch_navigation_control`, `verify_evidence_payload`}; `place_object` {`verify_evidence_payload`}. The two omitted `pick_object` refs and three omitted `place_object` refs are unresolved, not AB0 declarations.
+
+For `inspect_area`, declared AB0 leaves are: `navigate_to` {`resolve_navigation_goal`, `validate_navigation_request`, `estimate_navigation_path`, `dispatch_navigation_control`, `verify_evidence_payload`}; `scan` {`select_scan_pattern`, `dispatch_scan_motion`, `wait_for_perception`, `read_scene_summary`, `verify_evidence_payload`}; `find_object` {`resolve_target_reference`, `read_scene_summary`, `confirm_target_visibility`, `verify_evidence_payload`}; `report_result` {`verify_evidence_payload`, `prepare_grounded_summary`, `emit_planner_dialogue_act`}.
+
+Native AB2 controls: `wave_at` has AB1 members {`look_at`, `wave_greet`} and direct AB0 `resolve_target_reference`; `navigate_with_recovery` has {`navigate_to`, `report_result`} and direct AB0 `resolve_navigation_goal`. Their member AB0 leaves are the sets above plus `look_at` {`resolve_attention_target`, `validate_motion_payload`, `dispatch_attention_control`, `observe_attention_settled`} and `wave_greet` {`validate_motion_payload`, `dispatch_motion_control`, `observe_motion_settled`, `verify_evidence_payload`}; the two controls share 13 distinct member-leaf IDs.
+
+Arity counterexample: `bring_object` has five direct children, four of them AB1 skills, but its pinned native level remains AB1; raw child count cannot determine level. `wave_at` also has three direct children but only two AB1 members because its third child is an AB0 obligation. The classification is declaration-level only; five unresolved references remain unresolved. No product files, staged content, experiments, peers, or UI were touched. Writer model/effort: exact app identifier and effort not exposed; no override.
+
+
+## O2-NAO-FRAME-10 DEV2 ACK
+
+Actual start: 2026-12-04 17:54:51 UTC. Five-minute maximum stop: 17:59:51 UTC. Scope: prepare a portable, guarded bring_object level correction candidate from NAO commit `81b14ef1fa5fc795f46aad90f022e8fbd38e2472`, changing only AB1 to AB2 in a separate `/data/uah-atlas-20261204/o2-next/nao-correction` artifact; verify input/output hashes, exact JSON delta and kernel ingestion if feasible. No write to NAO checkout, no product/worktree update, and no other assignment.
+
+#### O2-NAO-FRAME-10 DEV2 terminal | 2026-12-04 17:58 UTC
+
+Prepared the isolated candidate in `/data/uah-atlas-20261204/o2-next/nao-correction`. The RFC 6902 patch tests ID, old level, `kind`, adapter mapping, and the full dependency list, then replaces only `/objects/33/ab_level` from 1 to 2. Application verified exact pinned input SHA-256 `d281dca5f52c15859622edcffc94e807a489491a1227f46236eaba3ce7430460` to candidate SHA-256 `90ed59ef28c4a0ebf95ba5c329dd3b8a5369807b6c33d3f61d8a896f0c209531`; 47 IDs/order and every other field remain unchanged.
+
+UAH `RegistrySnapshot.from_json_file` ingested the candidate (47 records; `bring_object`: AB2, kind skill, five original children, callable). This is an ingestion smoke check only. The source metadata policy and note still describe an AB1 composite; preserved by scope and explicitly flagged for GRILL review. See `README.md` and `receipt.json` in the artifact directory for exact application and hashes. The NAO checkout and other worktrees were not written; no staging, experiment, publication, or broader test suite ran. Scope closed within the five-minute window. Writer model/effort: app identifier and effort not exposed; no override.
+
+Post-terminal artifact inventory at 17:59:25 UTC showed an additional `bring-object-ab2.patch` in the shared `/data/uah-atlas-20261204/o2-next/nao-correction` directory. It was not created, opened, overwritten, or otherwise touched in this scope; all DEV2 outputs remain the named `.patch.json`, applier, candidate, README, and receipt.

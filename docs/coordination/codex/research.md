@@ -1,6 +1,102 @@
 # RESEARCH coordination
 
-## Current: O2-ATLAS-20261204 complete, research note unreviewed
+## Current: O2-RESIDUAL-08 complete, private offline reproduction unreviewed
+
+ACK December 4 17:44:13 UTC / 18:44:13 Madrid; deadline 17:54:13 UTC,
+ten minutes inclusive. Offline frozen 36-pair 24/12 alignment reproduction only.
+Write scope: /data/uah-atlas-20261204/o2-next/residual and this board. Requested
+model setting unchanged; actual serving model/effort not independently exposed.
+Proper SO(3) versus O(3), RMS/centroid-normalized deviations, seeded null,
+stored-value and synthetic shape checks. No model training/performance/causal
+claim, product/index writes or publication. GRILL owns enrollment/review.
+
+Terminal December 4 17:49:44 UTC / 18:49:44 Madrid, inside ten-minute window.
+Private outputs only, all under `/data/uah-atlas-20261204/o2-next/residual/`:
+
+| Output | SHA-256 |
+| --- | --- |
+| [check_alignment.py](/data/uah-atlas-20261204/o2-next/residual/check_alignment.py) | `81e3fcf4f618374791202086390ca8564171c28e1a256a9869be5b4c62f1950e` |
+| [RESIDUALS.md](/data/uah-atlas-20261204/o2-next/residual/RESIDUALS.md) | `2a9bd8e18dccfb3ec72bff7e1cc3bab5ae65bf8bf94784a91df3aefca91c02cf` |
+| [results.json](/data/uah-atlas-20261204/o2-next/residual/results.json) | `4efeb8d08991a9911c5a02d4563259dd107f354bd5e2f5247ff4a88cc33e4e7c` |
+
+Python+NumPy CLI uses supplied independent env (NumPy2.5.5). Inert HTML study
+SHA256 `d6e25d46ee2c9b94784f4e45793e1cb8aedbd5ec0d55bdc6865ee462a40c79c7`
+unchanged. Pinned Workbench e76ba7e registry bytes hash-enforced; all54 directed
+edges match, component36 matches. Graph MDS distances reproduce within9.4e-7.
+No HTML/JS execution, encoder/PCA refitting or model calls. results.json keeps
+exact transforms/null/per-object values as machine custody; script+Markdown are
+portable candidates for GRILL's independent enrollment review, not transferred.
+
+O(3) and SO(3) both det+1 here: scale2.836494; fitRMS1.868147;
+testRMS1.919987 graph-layout units, centroid2.071812, relative0.926719
+(7.328% RMS reduction). Seed41/256 corrupted-training-anchor fits: O3 nullmedian
+2.107383, SO3 2.102597; both rank1/257, plus-one tail0.003891. This is a
+diagnostic alignment-destruction fraction, NOT calibrated permutation significance.
+Per-object e/B uses one common held-out-centroid-RMS denominator; all36 rows
+reported, split labels explicit. No choosing a winner by held-out outcomes.
+
+Stored predictions/residuals/nulls reproduce at embedded six/four-digit precision;
+maxpredictiondifference2.31e-6, maxresidualdifference4.90e-5, maxsummarydelta
+5.20e-7. Known proper/reflection synthetic controls pass: reflected O3 ~2e-15,
+SO3 error4.050538. Flipping one real source axis leaves O3 predictions identical
+but changes SO3 testRMS to2.155058, illustrating arbitrary basis handedness.
+Source/prediction pairwise similarity identity passes. Source/target pairwise
+shape stress0.553443 fit/0.662619 heldout (overlapping pairs, no independent-pair
+inference). Graph shortest-path versus3Dlayout stress0.211134;12 negative
+eigenvalues with12.515% absolute spectral mass, top3 retain69.740% positive mass.
+Native directed topology, display geometry and neural-causal claims stay separate.
+
+Checks: CLI synthetic/shape/split/catalog guards, Ruff and whitespace pass;
+exact rerun reproduced Markdown+JSON hashes. Supplied env lacked Ruff module;
+existing system-resolved Ruff passed without installation. Formula-check child
+returned read-only caveats only (not independent review), all incorporated.
+No product/index/other-board writes, new dependencies, training or publication.
+Retrospective known split and rounded PCs, not new confirmatory/model/robot
+evidence. Full integration hooks and independent review remain GRILL-owned.
+RESEARCH stops; no automatic successor.
+
+## Historical: O2-ATLAS-REGIONS-02 complete, interoperability note unreviewed
+
+ACK December 4 16:55:16 UTC / 17:55:16 Madrid. Deadline 17:07:16 UTC,
+12 minutes inclusive, before absolute 17:09 UTC. Existing requested Sol Medium
+unchanged; effective backend/effort not independently attested. Write only
+ATLAS-INTEROP.md in the assigned O2 worktree and this board. Verify three public
+reference units, versions/licensing, hooks, data requirements and actual NAO-run
+feasibility. No shipped-JS REA duplication (GRILL owns it), large downloads,
+experiments, implementation, staging, commits, publication or DEV messaging.
+
+Terminal December 4 17:04:57 UTC / 18:04:57 Madrid, within ACK budget.
+Wrote only assigned [ATLAS-INTEROP.md](/home/juanbeck/.codex/worktrees/uah-o2-nao-atlas/universal-agentic-harness/docs/research/o2-nao-atlas/ATLAS-INTEROP.md)
+and this board. SHA-256 `60bc9b2e8b1c9c306d343db0912d0b425d3166ed1c62369853381fed3cc29225`.
+Assigned file was absent at base49c729b, remains untracked/unstaged. No ten-file
+approved snapshot path or index authored by RESEARCH; DEV1/DEV2 concurrent
+outputs and GRILL's shipped-JS REA remain separately owned.
+
+Both bounded children returned source/metadata evidence with no writes or
+downloads: `interop_neuron_source` and `interop_neuronlens_data`. Exact three
+URLs, licenses, units/hooks, public examples, model/data/lens pins and metadata
+download sizes are in the note. Current Neuron Lens source00189abd, catalog
+0eba64fb, card lens41a0bc5f (resolved fullSHA); source HEAD's v3 defaults differ
+from archived lens target semantics. Exact original Qwen3-8B checkpoint remains
+unresolved. Explorer source7ec363d2 and R/J++releasec1b9747f explicitly bind
+Qwen3.5-4B851bf6e8; this is not either other atlas's model. Goodfire's November10
+paper is Qwen3.6-35B-A3B; its routed neuron-pole units and conditional reported
+scores are not head/NAO-skill identities. Original checkpoint/license/full-data
+size gaps remain. Capped75,791byte Goodfire shell response hashed, no JS REA.
+
+Host read-only snapshot:7.2GiB RAM/approximately1.4GiB available, no nvidia-smi,
+50GiB free/data. No full-weight reproduction fit established; current8B/35B
+parameter footprints exceed that RAM. Small selected catalog tables are feasible
+reference inputs, not proof of an atlas-guided policy run. Proposed path records
+hook/tensor/task pairing, held-out/shuffled/random controls, identity fallback,
+matched budgets and owner evidence; no experiment was executed.
+
+Checks: explicit new-file whitespace and canonical renderer pass. Full hooks
+attempted, blocked by missing worktree.venv; no install/hook mutation. No models,
+weights, large data, runtime, robot/training, independent review, staging,
+commit/push or external publication. GRILL owns final assembly/review. Stop.
+
+## Historical: O2-ATLAS-20261204 complete, research note unreviewed
 
 ACK December 4 16:34:48 UTC / 17:34:48 Madrid; hard stop 16:42:48 UTC,
 eight minutes, before absolute 16:44 UTC. Requested 6.1 Sol Medium unchanged;

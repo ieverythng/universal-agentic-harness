@@ -150,3 +150,49 @@ The owner steered O2 to a separate PR branch and worktree at `/home/juanbeck/.co
 At 16:53 UTC, the ten-path unit in `/data/uah-atlas-20261204/o2/SHA256SUMS` (manifest SHA-256 ca9f9d10912338f19ba63becb2f1dc2a9b2cbf5ba71dc40bf1c0cfa4b324e691) cleared full hooks, isolated exact reproduction, GRILL desktop/mobile browser controls and independent Sol XHigh review. GRILL staged that exact unit and compared all ten index blobs. Separate binding and recorded NAO tests passed (12). The remote branch pointed to the original base when checked; the viewer awaits human commit and PR publication.
 
 Actual data are frozen MiniLM embeddings of catalog text, not task-policy activations or an O1 event feed. The measured holdout RMS is 1.920 across twelve objects. Five references lack declarations. No robot action or H2 qualification. The viewer links from the paired masterplan and Observatory documents. Per the owner’s choice, DSH SPR-04 has an unapplied validated patch at `/data/uah-atlas-20261204/o2/DSH-SPR04.patch`; installed RC2 rendered the proposed brief in isolation. Existing DSH staging was protected. Evidence, PR description and screenshot are alongside the patch.
+
+## O2-ATLAS-REGIONS-02 | Cross-atlas readout
+
+The human requested all three parents, a clearer AB region/effect view, the three exact public references and an Atlas-assisted Workbench feasibility assessment. The ten-file staged O2 snapshot is the input; verify collisions and preserve the index pending independent review. DEV1 owns only index.html, inspecting Neuron Explorer source and adding usable native AB2 object neighborhoods, 2D/3D, searchable linked inspector, separation from proposed AB3, effect/status evidence. RESEARCH owns only ATLAS-INTEROP.md covering the three named references with primary-source units, checkpoint/hook/availability and applicability. DEV2 owns only the reproducible offline Workbench comparison, bounded frozen candidates, evidence and controls. GRILL owns shipped-artifact REA inspection, integration, testing, staging and handoff. All on feat(R)/O2-NAO-Atlas. Each parent ACKs on own board and hands off within 12 min of ACK, absolute 17:09 UTC. No robot, large weights/provider/training or automatic staging by parents.
+
+### O2-LEVELS-03 | Native and planner composition
+
+The human's screenshot identifies bring_object as a proposed planner composition. DEV1 owns the level palette, map filters, composite marker and family sketch in the existing viewer. GRILL owns the deterministic crosswalk, documentation and integrated review. The native NAO level, revision and binding semantics remain authoritative for the kernel. Out of 47 catalog declarations, four parents have at least two declared AB1 children. Their displayed member centroids use reference graph coordinates. No sprint code, runtime registration or cross-model transfer is implied.
+
+### O2-DIMENSIONAL-04 | Geometric interpretation
+
+The human requested the original point/curve/surface/volume analogy as a separate switchable view. GRILL owns the derived schematic dataset and docs. A bounded child owns only dimensional-view.js. The two pinned native AB2 proposals each have two declared AB1 members, with 13 distinct AB0 curve members overall. Positions encode catalog slot, member lane and macro lane; shared primitive IDs have one coordinate. The optional higher-order envelope is an undeclared policy illustration. A measured traversal would need a time-ordered trace.
+
+DEV1 and RESEARCH delivered their viewer and three-reference notes; DEV2 delivered the pinned offline Workbench selector comparison. Twelve fixture goals yielded eight gold-operator matches for each of the incumbent, MiniLM and sham arms. Per-case pools covered eight expected operators. Functional Atlas transfer remains open. The previous 18-file freeze 4958f9de577acec57e3400bb4f35965e186b0e534142d0e2c215b5c328e02254 received independent APPROVE. Its sole copy nit, the obsolete circle wording, is corrected in the dimensional candidate.
+
+The selected find_object now has a source-backed 2D fake-server lifecycle as well as clickable declarative decomposition. GRILL checked the source roster of ten fixed fake skills at NAO 81b14ef1; the fake server paths and outcome checks are cited by the inspector. Model-facing queries still require a compiled task supplied by the host. The dimensional implementation passed desktop/mobile navigation, layer, orbit and focus checks; source-only direct AB0 children remain inspectable without invented positions.
+
+### O2-OVERLAY-05 | Whole-frame and camera controls
+
+The human asked for axis labels, gentler gestures, and a combined frame/encoder view covering the entire catalog. The current dimensional candidate stays frozen pending acceptance. A bounded visual child and DEV1 work on private dimensional and primary-view files respectively. GRILL owns the coordinate provenance, supplemental layout, documentation and integrated verification. Preserve 36 calibrated graph/encoder correspondences. Place the remaining 11 definitions and five unresolved references in a clearly labeled display-only band. No invented embeddings, traces or dimensional authority.
+
+### O2-COMBINED-06 | Inline frame and encoder neighborhoods
+
+The human requested the geometry on the primary Atlas surface, with mouse zoom and selection legibility informed by the Qwen viewers. GRILL owns inline navigation, study data and discussion of graph distances and manifold assumptions. A bounded UI child reuses the existing dimensional renderer, distinguishes selected geometry and its boundaries, and preserves source facets and frame identity. The exploratory grouping rule uses reciprocal top-three neighbors at cosine >= 0.50 in the original text-embedding space. Six non-singleton components connect 25 of 36 measured descriptions with 22 links. This comparison nominates questions and confers no AB policy or runtime authority.
+
+### O2-REGIONS-07 | Native AB2 surfaces and policy sketch visibility
+
+DEV1 owns the marked Planner composition canvas in a private index.html based on the O2-COMBINED-06 freeze. Show both native AB2 proposals as filled surfaces bounded by AB1 paths through AB0 primitives. Preserve separately labeled proposed planner groupings. GRILL owns the independent AB3 opacity change, integration, final tests and staging on approval. Product publication stays with the human.
+
+### O2-RESIDUAL-08 | Held-out orthogonal alignment check
+
+RESEARCH owns a bounded offline residual analysis of the 36 paired text-PC and native composition-graph coordinates, using the fixed 24/12 split. Compare a proper rotation and a reflection-permitted similarity with baselines, quantify relative held-out deviations and retain transform convention, null controls and limitations. Single source of fitted numbers; enroll only reviewed study code and results in O2. DEV1 continues independently on the marked planner view.
+
+### O2-FRAMES-09 | Frame-relative interpretations in the combined inspector
+
+Human marked bring_object. GRILL integrates a distinct planner AB2 display region and labels in the selected native object inspector. DEV2 owns a read-only eight-minute maximum classification audit of declared AB1 members for all 47 native declarations, reporting qualified examples and counterexamples. Preserve pinned levels, membership and separate AB0 obligations.
+
+### O2-NAO-FRAME-10 | One-object correction candidate
+
+The human selects bring_object as canonical AB2 for the next NAO frame revision and requests the correction staged within this UAH research branch. DEV2 owns a bounded pinned NAO patch and verification. GRILL owns the revision-aware combined inspector, ascending inspect order and staged integration. Published NAO source and frozen encoder study retain their pins.
+
+### O2 consolidated handoff | 2026-12-04
+
+DEV1 completed the native AB2 region pass. RESEARCH reproduced the original 24/12 Procrustes comparison. DEV2 classified the 47 declarations and prepared a guarded one-digit NAO candidate. GRILL traced the canonical registry to the mounted Workbench checkout and reconciled the level, policy label and note for the same bring_object record. The upstream owner patch and NAO-generated views passed an isolated before/after sync check and UAH ingestion. No live owner registry was edited. The frozen MiniLM study retains its initial frame revision.
+
+The exact 23 paths on feat(R)/O2-NAO-Atlas passed normal gates, independent browser/numerical probes and final APPROVE. Manifest a62aef555b2bdd202266536ddf12cc7c09954db6e4b16ded2b27283cb31255a1 is staged in the assigned worktree. A prior candidate failed on an obsolete planner path helper; the final native macro switch passed. Public artifacts include shared 2D decomposition/lifecycle inspection, sorted levels and revision-aware 3D geometry, the residual check and the exploratory child-conditioned comparison (held-out RMS 1.920 to 1.813). The separate offline Workbench selection pilot remained 8/12 across arms. Product publication remains with the human. Private handoff and exact release review: /data/uah-atlas-20261204/o2-next/regions/{atlas-handoff,final-review}.md. DSH receives its validated owner patch only.
