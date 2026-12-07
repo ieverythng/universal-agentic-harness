@@ -1,5 +1,67 @@
 # RESEARCH coordination
 
+## Current: O2-CLOSE-14 complete, integration gate open
+
+ACK 7 December 2026 at 20:59:54 UTC / 21:59:54 Madrid. Inclusive
+deadline 21:17:54 UTC. Writer gpt-6.1-sol; effort not exposed.
+Private candidate /data/uah-work/o2-close-20261207/work at aad155a.
+Own only new Workbench diagnostic script/test/result and WORKBENCH-PILOT.md.
+Use pinned 12 fixtures and three unchanged scoring arms, actual generation
+and verification, preserve historical outputs. H3+ Workbench research only.
+No providers, upstream writes, staging or publication. GRILL owns integration
+and independent review. Human owns publication.
+
+Terminal 7 December at 21:04:04 UTC / 22:04:04 Madrid, before deadline.
+Only four owned product paths changed, all unstaged, under
+`/data/uah-work/o2-close-20261207/work/docs/research/o2-nao-atlas/`:
+
+| Path | SHA-256 |
+| --- | --- |
+| WORKBENCH-PILOT.md | `be65b27f2fde21bced149f1b48dc98229ac99fdeb289f08034c8d58d8702cdc8` |
+| diagnose_workbench_pilot.py | `a7016e07d8fe5cb4c01a6dcc1e3694c66900f2df702731cc3376229ec41e4f67` |
+| test_workbench_generation_diagnostic.py | `7aa6dbd25d003c41d004176816ce96d73f17e8b509f6ee9d204086bf068589ad` |
+| workbench-generation-diagnostic.json | `485bae28f4722d1c6546d5fe851b49edc2a60b286fab71639adfa6ae49c1c150` |
+
+Replayed actual pinned e76ba7e Workbench generation, verifier, unchanged
+scorers and selector on all 12 original fixtures and three arms. Entire parsed
+historical result equals replay. Separate-process replay avoids cached imports
+from removed temporary source archives. Independent raw generation verifies
+pool hashes, full programs, errors and warnings. Every arm has 8 selected,
+4 never_generated, 0 rejected and 0 misranked expected operators. All 16
+generated programs pass structural verification. Eight fixtures have one
+candidate; four have two. No live provider or environment execution.
+
+Full mapping and source explanation are in WORKBENCH-PILOT.md and result.
+Misses scan-03/find-03 use report_result fallback; compound-01 selects
+navigate_to via table trigger; clarify-01 uses report_result fallback.
+Pinned generator never emits ask_user. Three fallback sentences request
+clarification in prose, but fail the unchanged explicit-operator metric.
+This is manual development-label agreement, not outcome success. Neither
+semantic adequacy nor safe execution follows from structural acceptance.
+
+Four compact unittest checks PASS with zero skips using
+`/data/uah-atlas-20261204/o2/.venv/bin/python`. They include complete
+pipeline reproduction, independently enumerated mapping for all arms, all
+stage-classification branches, and real verifier rejection after removing a
+generated find program's target. Synthetic rejection/misranking controls are
+not extra pilot fixtures. Model/tokenizer hashes checked. Historical
+workbench-pilot-results.json (9b2b7db1…), runner (d755c7c9…) and nao-frame.json
+(1e717f7c…) match HEAD bytes unchanged.
+
+Ruff check/format, renderer --check and whitespace PASS. Integrated
+run_precommit.sh FAILED: source suite 1,130 passed / 1 failed, at
+tests/test_markdown_renderer.py::test_masterplan_has_pr_cards_ten_sprints_crosswalk_and_scoped_assets.
+The expected tracker list begins PR #1 but the concurrent current masterplan
+begins O2 Atlas and contains three additional cards. GRILL owns this
+tracker/test reconciliation. Other six hooks passed; concurrent bytes and
+hook modification warning prevent a frozen integrated-success claim.
+No unrelated files repaired, upstream edits, staging or publication.
+
+Guardrails preserved H3+ candidate-only status and structural/effect distinction.
+Next discriminating study needs outcome-labeled competing eligible candidates,
+separate coverage/verification/selection/effect metrics and private holdouts.
+GRILL owns independent review and exact integration. RESEARCH idle.
+
 ## Current: O2-CAMERA-13 activation capture complete
 
 ACK December 4 at 22:49:08 UTC / 23:49:08 Madrid. Deadline December 4 at
