@@ -230,6 +230,25 @@ atomically, while an outstanding invocation blocks termination. Model capacity r
 preserves the agent-run identity. Durable conversation/context state and dynamic
 replacement remain open.
 
+### Task history
+
+A task-scoped selection manifest explaining which retained originals are selected,
+omitted, or unavailable at one complete causal prefix. It is not an original store
+or a source of execution authority.
+_Avoid_: Conversation store; summary evidence
+
+### Context artifact
+
+A derived presentation of permitted task originals, distinct from the originals
+and from owner-issued effect evidence.
+_Avoid_: Original authority; evidence summary
+
+### Prepared context
+
+One coherent use value joining a task-history selection, its derived context,
+and the corresponding model-facing presentation.
+_Avoid_: New attempt; restored permission
+
 ### Agent standby
 
 The state of an active agent run that remains attached to its environment and

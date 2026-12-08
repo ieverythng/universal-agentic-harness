@@ -1,17 +1,18 @@
 {
-  "sprint": "SPR-02",
+  "sprint": "SPR-03",
   "repository": "uah",
   "repository_url": "https://github.com/ieverythng/universal-agentic-harness.git",
-  "branch": "codex/sprint-02-contract-budgets",
-  "path": "/home/juanbeck/.codex/worktrees/sprint-02-contract-budgets/universal-agentic-harness",
+  "branch": "codex/sprint-03-task-history",
+  "path": "/home/juanbeck/.codex/worktrees/sprint-03-task-history/universal-agentic-harness",
   "base_revision": "eddfa6d28ebcc6f2967c0568a6ed2d29eccf665e",
   "destination_branch": "main",
-  "created_utc": "2026-10-17T03:55:24.231458+00:00",
+  "created_utc": "2026-10-17T03:55:24.255221+00:00",
   "status": "planning_only_blocked_predecessors",
   "implementation_authorized": false,
   "staged": false,
   "dependencies": [
-    "SPR-01"
+    "SPR-01",
+    "SPR-02"
   ],
   "global_prerequisites": [
     "Independently approved and human-merged PR1 and PR2 on actual UAH main",
@@ -19,23 +20,104 @@
     "Reverified remote destination pin and absent/clean worktree path",
     "Finite GRILL DEV dispatch; predecessor completion is not dispatch"
   ],
-  "reviewed_source": "/home/juanbeck/universal-agentic-harness/docs/plans/pr-sprints/SPR-02-contract-and-budget-coverage.md",
-  "reviewed_source_sha256": "451299fdf546a482be35e200304bd00bc113d9ff5fd3c53a2b9a57940394e3c0",
-  "implementation_sha256": "6e70c95a220ed5d26a9f62d0da0a1b50ef1e6969bf93a6ae58565b6f1021d593",
+  "reviewed_source": "/home/juanbeck/universal-agentic-harness/docs/plans/pr-sprints/SPR-03-task-history-and-compiler-context.md",
+  "reviewed_source_sha256": "bde2b7d1ace6c99848dba77c9978b894e3077960ee49a46f6381abd7c9b29858",
+  "implementation_sha256": "0328476ba98605ee3a8c00f599b23b6873acbb70308e35113e97cd1cea714d4c",
   "relocated_citations": [
-    {
-      "from": "../../artifacts/research/2026-10-09_uah_historical_replay_and_resume_notify_seam_briefs.md",
-      "to": "/home/juanbeck/universal-agentic-harness/docs/artifacts/research/2026-10-09_uah_historical_replay_and_resume_notify_seam_briefs.md"
-    },
-    {
-      "from": "../../artifacts/decisions/2026-10-11_uah_mechanical_seam_design.md",
-      "to": "/home/juanbeck/universal-agentic-harness/docs/artifacts/decisions/2026-10-11_uah_mechanical_seam_design.md"
-    },
     {
       "from": "../../artifacts/research/2026-10-17_uah_history_recovery_workbench_evaluation_and_nao_seams.md",
       "to": "/home/juanbeck/universal-agentic-harness/docs/artifacts/research/2026-10-17_uah_history_recovery_workbench_evaluation_and_nao_seams.md"
+    },
+    {
+      "from": "../../architecture/universal_agentic_harness_foundation.md",
+      "to": "/home/juanbeck/universal-agentic-harness/docs/architecture/universal_agentic_harness_foundation.md"
+    },
+    {
+      "from": "../../architecture/observatory_contract.md",
+      "to": "/home/juanbeck/universal-agentic-harness/docs/architecture/observatory_contract.md"
     }
   ],
   "cold_review_receipt": "/home/juanbeck/universal-agentic-harness/docs/artifacts/reviews/evidence/2026-10-17_seam-sprints-02/cold-review.md",
-  "cold_review_sha256": "2dab932ecd0e30930470c7b9e28d873fd088f01c4827130e231a0d3495715d34"
+  "cold_review_sha256": "2dab932ecd0e30930470c7b9e28d873fd088f01c4827130e231a0d3495715d34",
+  "conflict_resolution": {
+    "recorded_utc": "2026-12-07",
+    "destination": "SPR-03 archive at /home/juanbeck/uah-experiments/night-20261111/sprints/SPR-03",
+    "selection_rule": "Select stage 3 for this SPR-03 destination; retain stage 2 as the distinct SPR-02 upstream lineage and stage 1 as the shared SPR-01-era ancestor.",
+    "stages": {
+      "CAMPAIGN-ENTRY.md": {
+        "1": {
+          "git_blob": "f4e4f54015a31b3bf1c24cca0fa9733f683f2d57",
+          "sha256": "dbe3459287f3ee9905b0a7d43575c48d371b83300f8120ac1bd3a711b79b7d5d",
+          "bytes": 2853
+        },
+        "2": {
+          "git_blob": "775cd80ea92921cf563ef911d751280c96a8d580",
+          "sha256": "94834aed0509ff2cdc26083e36d82532817b55314110a9d0412b22072248ec44",
+          "bytes": 2754
+        },
+        "3": {
+          "git_blob": "d66655e71305faf33be03d9299f938a315840d94",
+          "sha256": "8203c368a0e516cb6c5491a30871d92989383939d67af3dbc817178a3190fcf2",
+          "bytes": 2750
+        }
+      },
+      "IMPLEMENTATION.md": {
+        "1": {
+          "git_blob": "3cc97746a03efb7e6520e03f673db8e9afcd6009",
+          "sha256": "7a07368429a4988b8caaa2fa588e270c4f72aea8705a4a5ab0d4237d34994931",
+          "bytes": 9156
+        },
+        "2": {
+          "git_blob": "27784a3d498b475c6216660980911fbece09ad6f",
+          "sha256": "6e70c95a220ed5d26a9f62d0da0a1b50ef1e6969bf93a6ae58565b6f1021d593",
+          "bytes": 9856
+        },
+        "3": {
+          "git_blob": "f03adfeafa3e86238e5a5e6616d3eaa87171c492",
+          "sha256": "0328476ba98605ee3a8c00f599b23b6873acbb70308e35113e97cd1cea714d4c",
+          "bytes": 9150
+        }
+      },
+      "PLANNING-RECEIPT.json": {
+        "1": {
+          "git_blob": "8792431b116741294b00eaa130081e3348ddb564",
+          "sha256": "167d602dcf2c2a27062ae1d6356816bb43965bde28e583226faa1324ba45b588",
+          "bytes": 2228
+        },
+        "2": {
+          "git_blob": "263bb4410f821e8226d14c6ce3e775a29c4c6d2b",
+          "sha256": "d03bcb4ca26f1eaca7e9c1f310514475fca69d7cb37c82919a8ce79cafe4a096",
+          "bytes": 2247
+        },
+        "3": {
+          "git_blob": "ad532f929dc4a2f57e74e213e662c17b82bca3b2",
+          "sha256": "f55fde50ebdb7d6cb8fe59f4810c03903e9348487fb2508f376f48bd47ee9858",
+          "bytes": 2146
+        }
+      }
+    },
+    "private_backup": "/data/uah-work/o2-close-20261207/spr03-conflict-backup-20261207T2100Z-n1gwti93",
+    "governance_sources": [
+      "/home/juanbeck/universal-agentic-harness/docs/coordination/dsh/planning/sprints.md",
+      "/home/juanbeck/universal-agentic-harness/docs/coordination/dsh/METHODOLOGY.md"
+    ],
+    "reviewed_implementation_sha256_unchanged": "0328476ba98605ee3a8c00f599b23b6873acbb70308e35113e97cd1cea714d4c",
+    "historical_reference_links": [
+      {
+        "target": "/home/juanbeck/universal-agentic-harness/docs/plans/pr-sprints/SPR-03-task-history-and-compiler-context.md",
+        "status": "Original target absent; exact reviewed copy is preserved at .planning/SPR-03.reviewed.md in this destination and in legacy-preservation-001/restoration-check/sprint-03-task-history/.planning/SPR-03.reviewed.md",
+        "sha256": "bde2b7d1ace6c99848dba77c9978b894e3077960ee49a46f6381abd7c9b29858"
+      },
+      {
+        "target": "/home/juanbeck/universal-agentic-harness/docs/artifacts/research/2026-10-17_uah_history_recovery_workbench_evaluation_and_nao_seams.md",
+        "status": "Historical citation target absent from current tree; no replacement verified in this scope",
+        "sha256": "71507e55c42f045fa50dcc35f6318c42e864a19f18fc7e23590b369b616cf796"
+      }
+    ],
+    "preserved_stage3_implementation_sha256": "0328476ba98605ee3a8c00f599b23b6873acbb70308e35113e97cd1cea714d4c",
+    "resolved_worktree_hashes": {
+      "CAMPAIGN-ENTRY.md": "53508cf34b1f7acf5d1eeef75bf54930d437cdd6a764512ac7fa0eb41e785d59",
+      "IMPLEMENTATION.md": "0328476ba98605ee3a8c00f599b23b6873acbb70308e35113e97cd1cea714d4c"
+    }
+  }
 }

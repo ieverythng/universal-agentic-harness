@@ -6,7 +6,12 @@ from dataclasses import asdict, dataclass, field, fields, is_dataclass
 import hashlib
 import json
 from types import MappingProxyType
-from typing import Mapping
+from typing import Mapping, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ab_harness.lifecycle import LifecycleLedger
+    from ab_harness.model_allocator import ModelLease
+    from ab_harness.task_context import ContextPolicy, TaskHistory, ContextArtifact, PreparedContext
 
 from ab_harness.agent_configuration import AgentRoleConfiguration
 from ab_harness.agent_identity import AgentManifest
@@ -224,6 +229,7 @@ class CompiledPrompt:
     messages: tuple[PromptMessage, ...]
     output_schema_json: str
     source_contracts: tuple[tuple[str, str, str], ...]
+    context_ids: tuple[str, ...] = ()
     compiled_prompt_id: str = field(init=False)
 
     def __post_init__(self) -> None:
@@ -282,11 +288,20 @@ class CompiledPrompt:
         if len(contracts) != len({item[0] for item in contracts}):
             raise ValueError("compiled prompt source objects must be unique")
         object.__setattr__(self, "source_contracts", tuple(sorted(contracts)))
+        if type(self.context_ids) not in (tuple, list):
+            raise TypeError("compiled context identities must be concrete data")
+        context_ids = tuple(self.context_ids)
+        if context_ids and (len(context_ids) != 2 or any(type(ref) is not str for ref in context_ids)
+                            or not context_ids[0].startswith("task-history:sha256:")
+                            or not context_ids[1].startswith("context-artifact:sha256:")):
+            raise ValueError("invalid compiled context identities")
+        object.__setattr__(self, "context_ids", context_ids)
         object.__setattr__(self, "compiled_prompt_id", self._content_id())
 
     def _identity_payload(self) -> dict[str, object]:
         return {
-            "schema_version": "uah.compiled_prompt/v1",
+            "schema_version": "uah.compiled_prompt/v2" if self.context_ids else "uah.compiled_prompt/v1",
+            **({"context_ids": self.context_ids} if self.context_ids else {}),
             "compiled_task_id": self.compiled_task_id,
             "environment_run_id": self.environment_run_id,
             "task_id": self.task_id,
@@ -383,6 +398,7 @@ class CompiledPrompt:
             messages=tuple(messages),
             output_schema_json=values["output_schema_json"],
             source_contracts=tuple(contracts),
+            context_ids=values.get("context_ids", ()),
         )
         if snapshot.compiled_prompt_id != values["compiled_prompt_id"]:
             raise ValueError("compiled prompt identity does not match content")
@@ -411,13 +427,17 @@ class CompiledPrompt:
                 "messages",
                 "output_schema_json",
                 "source_contracts",
+                *({"context_ids"} if payload.get("schema_version") == "uah.compiled_prompt/v2" else set()),
             },
             "compiled prompt",
         )
         data = dict(payload)
         identity = data.pop("compiled_prompt_id")
-        if data.pop("schema_version") != "uah.compiled_prompt/v1":
+        version = data.pop("schema_version")
+        if version not in {"uah.compiled_prompt/v1", "uah.compiled_prompt/v2"}:
             raise ValueError("unsupported compiled prompt schema")
+        if version == "uah.compiled_prompt/v2" and not data.get("context_ids"):
+            raise ValueError("context prompt v2 requires context identities")
         if not isinstance(data["messages"], (tuple, list)):
             raise ValueError("invalid compiled prompt messages")
         for message in data["messages"]:
@@ -810,7 +830,8 @@ class ConfiguredPromptSourceOwner:
     """Resolve exact sources from one frame's trusted runtime configuration."""
 
     def __init__(
-        self, sources: tuple[PromptSourceSet, ...], *, frame_id: str | None = None
+        self, sources: tuple[PromptSourceSet, ...], *, frame_id: str | None = None,
+        context_configuration: tuple[tuple[tuple[str, str, str], ContextPolicy | None], ...] = (),
     ) -> None:
         if type(sources) is not tuple or any(type(item) is not PromptSourceSet for item in sources):
             raise TypeError("prompt source configuration must be a tuple of source sets")
@@ -830,6 +851,52 @@ class ConfiguredPromptSourceOwner:
                 raise ValueError("duplicate configured prompt source set")
             by_key[source.key] = source
         self._sources: Mapping[tuple[str, str, str], PromptSourceSet] = MappingProxyType(by_key)
+        from ab_harness.task_context import _policy_json, TaskContextError
+
+        if type(context_configuration) is not tuple:
+            raise TaskContextError("context configuration must be an immutable tuple")
+        configured = {}
+        for entry in context_configuration:
+            if type(entry) is not tuple or len(entry) != 2:
+                raise TaskContextError("context configuration requires exact source key and policy")
+            key, policy = entry
+            if type(key) is not tuple or key not in by_key or key in configured:
+                raise TaskContextError("context configuration requires unique configured source keys")
+            configured[key] = None if policy is None else _policy_json(policy)
+        self.__context_configuration = MappingProxyType(configured)
+
+    @property
+    def _context_configuration(self) -> Mapping[tuple[str, str, str], str | None]:
+        return self.__context_configuration
+
+    def prepare_context(
+        self, ledger: LifecycleLedger, lease: ModelLease, *, compiled_task_id: str
+    ) -> PreparedContext:
+        """Prepare a coherent current-task derivative without writing or dispatching."""
+        from ab_harness.lifecycle import LifecycleLedger
+        from ab_harness.task_context import _build
+
+        return _build(self, LifecycleLedger.validated_events(ledger), lease, compiled_task_id)
+
+    def restore_context(
+        self, ledger: LifecycleLedger, lease: ModelLease, *,
+        manifest: TaskHistory, artifact: ContextArtifact,
+    ) -> PreparedContext:
+        """Verify a retained complete prefix, then reproduce its exact derivative."""
+        from ab_harness.lifecycle import LifecycleLedger
+        from ab_harness.task_context import (
+            TaskHistory, ContextArtifact, _copy_artifact, _build, TaskContextError,
+        )
+
+        manifest = _copy_artifact(manifest, TaskHistory, "task_history_id")
+        artifact = _copy_artifact(artifact, ContextArtifact, "context_artifact_id")
+        data = json.loads(manifest.payload_json)
+        events = LifecycleLedger.validated_events(ledger)
+        sequence = data["watermark"]["sequence"]
+        prepared = _build(self, events[:sequence], lease, data["scope"]["compiled_task_id"])
+        if prepared.manifest != manifest or prepared.artifact != artifact:
+            raise TaskContextError("retained context does not match originals/policy")
+        return prepared
 
     def resolve(
         self, compiled_task_id: str, agent_id: str, frame_id: str
