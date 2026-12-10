@@ -260,7 +260,7 @@ def test_invocation_start_cannot_charge_another_invocation_budget():
         ModelInvocationStarted(request, budget)
 
 
-def _invocation_fixture(tmp_path, *, model_calls=2, return_compiled=False):
+def _invocation_fixture(tmp_path, *, model_calls=2, return_compiled=False, return_runtime=False):
     from ab_harness.agent_configuration import (
         AgentRoleConfiguration,
         AgentRoleConfigurationRegistry,
@@ -418,11 +418,12 @@ def _invocation_fixture(tmp_path, *, model_calls=2, return_compiled=False):
         environment_run_id=environment.environment_run_id,
         agent_handle_id=handle,
     )
-    ingress = TaskIngressAuthority(
+    ingress_authority = TaskIngressAuthority(
         environment_profile_id=profile.environment_profile_id,
         domain_contract_pack=domain,
         lifecycle_ledger=ledger,
-    ).admit(
+    )
+    ingress = ingress_authority.admit(
         environment,
         EnvironmentIngress(
             "ingress:notes",
@@ -536,6 +537,8 @@ def _invocation_fixture(tmp_path, *, model_calls=2, return_compiled=False):
     )
     result = ledger, allocator, lease, prompt
     ledger._test_prompt_source_owner = source_owner
+    if return_runtime:
+        return (*result, source_owner, environment, domain)
     return (*result, compiled) if return_compiled else result
 
 

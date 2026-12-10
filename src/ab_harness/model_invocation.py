@@ -15,6 +15,7 @@ from ab_harness.prompt_compiler import CompiledPrompt, ConfiguredPromptSourceOwn
 if TYPE_CHECKING:
     from ab_harness.lifecycle import LifecycleLedger
     from ab_harness.runtime_controls import BudgetDecision
+    from ab_harness.task_context import PreparedContext
 
 
 def _canonical_json(value: object) -> str:
@@ -100,7 +101,8 @@ class ModelInvocationRequest:
 
     def _payload(self) -> dict[str, object]:
         payload = {
-            "schema_version": "uah.model_invocation_request/v1",
+            "schema_version": ("uah.model_invocation_request/v2" if self.compiled_prompt.context_ids
+                               else "uah.model_invocation_request/v1"),
             "invocation_id": self.invocation_id,
             "lease": self.lease.to_dict(),
             "compiled_prompt": self.compiled_prompt.to_dict(),
@@ -124,8 +126,12 @@ class ModelInvocationRequest:
     def from_dict(cls, payload: dict[str, object]) -> ModelInvocationRequest:
         data = dict(payload)
         identity = data.pop("request_id")
-        if data.pop("schema_version") != "uah.model_invocation_request/v1":
+        version = data.pop("schema_version")
+        if version not in {"uah.model_invocation_request/v1", "uah.model_invocation_request/v2"}:
             raise ValueError("unsupported model invocation request schema")
+        prompt_version = data.get("compiled_prompt", {}).get("schema_version")
+        if (version == "uah.model_invocation_request/v2") != (prompt_version == "uah.compiled_prompt/v2"):
+            raise ValueError("request and context prompt versions differ")
         data["lease"] = ModelLease.from_dict(data["lease"])
         data["compiled_prompt"] = CompiledPrompt.from_dict(data["compiled_prompt"])
         if "source_references" in data:
@@ -317,9 +323,11 @@ class _ModelInvocationStartCommand:
 
     authority: ModelInvocationAuthority
     capability: object
-    started: ModelInvocationStarted
+    started: ModelInvocationStarted | BudgetDecision
+    context: object = None
+    request: ModelInvocationRequest | None = None
 
-    def require_fact(self, ledger: LifecycleLedger) -> ModelInvocationStarted:
+    def require_fact(self, ledger: LifecycleLedger, events: tuple) -> ModelInvocationStarted | BudgetDecision:
         authority = self.authority
         if (
             type(authority) is not ModelInvocationAuthority
@@ -327,8 +335,32 @@ class _ModelInvocationStartCommand:
             or self.capability is not authority._start_capability
         ):
             raise ValueError("invalid authority-bound model-invocation command")
+        from ab_harness.task_context import _verify_use, TaskContextError
+
+        request = self.started.request if type(self.started) is ModelInvocationStarted else self.request
+        if request is None:
+            raise ValueError("model command requires exact request")
+        if self.context is not None:
+            prepared = _verify_use(authority.prompt_source_owner, events, request.lease, self.context)
+            if prepared.compiled_prompt != request.compiled_prompt:
+                raise TaskContextError("context does not match invocation prompt")
+            source = authority.prompt_source_owner.resolve(
+                request.compiled_task_id, request.lease.agent_id, request.compiled_prompt.frame_id
+            )
+            if request.source_references != source.references(request.compiled_prompt) + request.compiled_prompt.context_ids:
+                raise TaskContextError("context invocation references differ")
+            if type(self.started) is ModelInvocationStarted:
+                self.started.validate()
+            else:
+                self.started.verify_identity()
+                if (self.started.outcome != "exhausted" or self.started.resource != "model_call"
+                        or self.started.subject_id != request.invocation_id
+                        or self.started.trace_id != request.trace_id):
+                    raise TaskContextError("context exhausted decision differs from request")
+            return self.started
+        if request.compiled_prompt.context_ids:
+            raise TaskContextError("context prompt requires prepared context")
         self.started.validate()
-        request = self.started.request
         sources = authority.prompt_source_owner.resolve(
             request.compiled_task_id,
             request.lease.agent_id,
@@ -404,7 +436,8 @@ class ModelInvocationAuthority:
         self.clock = clock or (lambda: datetime.now(timezone.utc).isoformat())
 
     def invoke(
-        self, lease: ModelLease, compiled_prompt: CompiledPrompt, *, invocation_id: str
+        self, lease: ModelLease, compiled_prompt: CompiledPrompt, *, invocation_id: str,
+        context: PreparedContext | None = None,
     ) -> RawModelOutput | ModelInvocationFailure:
         from ab_harness.lifecycle import LifecycleSequenceConflict
         from ab_harness.runtime_controls import (
@@ -502,7 +535,20 @@ class ModelInvocationAuthority:
                 or sources.runtime_mode != compiled_prompt.runtime_mode
             ):
                 raise ValueError("prompt sources do not match admitted task and actor")
-            owner_prompt = sources.compile()
+            from ab_harness.task_context import _verify_use, TaskContextError
+
+            requires_context = sources.key in self.prompt_source_owner._context_configuration
+            if requires_context and context is None:
+                raise TaskContextError("history-enabled key requires prepared context")
+            if context is not None:
+                if not requires_context:
+                    raise TaskContextError("static key is not configured for history")
+                context = _verify_use(self.prompt_source_owner, events, lease, context)
+                owner_prompt = context.compiled_prompt
+            else:
+                if compiled_prompt.context_ids:
+                    raise TaskContextError("context prompt requires prepared context")
+                owner_prompt = sources.compile()
             if owner_prompt != compiled_prompt:
                 raise ValueError("compiled prompt does not match trusted source revisions")
             compiled_prompt = owner_prompt
@@ -513,7 +559,7 @@ class ModelInvocationAuthority:
                 self.clock(),
                 compiled_prompt.task_id,
                 compiled_prompt.trace_id,
-                sources.references(compiled_prompt),
+                sources.references(compiled_prompt) + compiled_prompt.context_ids,
             )
             assessment = TaskBudgetAuthority(self.ledger).assess(
                 trace_id=request.trace_id,
@@ -529,7 +575,9 @@ class ModelInvocationAuthority:
             try:
                 if assessment.decision.outcome == "exhausted":
                     self.ledger.record(
-                        assessment.decision,
+                        (_ModelInvocationStartCommand(
+                            self, self._start_capability, assessment.decision, context, request
+                        ) if context is not None else assessment.decision),
                         expected_sequence=assessment.expected_sequence,
                     )
                     raise BudgetExhaustedError("model_call budget exhausted")
@@ -538,12 +586,13 @@ class ModelInvocationAuthority:
                         self,
                         self._start_capability,
                         ModelInvocationStarted(request, assessment.decision),
+                        context,
                     ),
                     expected_sequence=assessment.expected_sequence,
                 )
                 break
             except LifecycleSequenceConflict:
-                if attempt:
+                if context is not None or attempt:
                     raise
         try:
             provider_request = ModelInvocationRequest.from_dict(request.to_dict())

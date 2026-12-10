@@ -653,7 +653,7 @@ class LifecycleLedger:
                 if isinstance(admitted_fact, TaskStartedFact):
                     specs[0]["data"]["task_start_authority"] = TASK_START_AUTHORITY
             elif type(fact) is _ModelInvocationStartCommand:
-                specs = _event_specs(fact.require_fact(self))
+                specs = _event_specs(fact.require_fact(self, tuple(replace(event) for event in self._events)))
             elif isinstance(fact, ModelInvocationStarted):
                 raise ValueError(
                     "new model invocation starts require an authority-bound command"
