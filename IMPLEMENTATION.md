@@ -1,134 +1,127 @@
 <!-- Local planning scaffold; not a published product change. -->
 
-Planning checkout: `codex/sprint-02-contract-budgets` at `eddfa6d28ebcc6f2967c0568a6ed2d29eccf665e` (main).
+Planning checkout: `codex/sprint-03-task-history` at `eddfa6d28ebcc6f2967c0568a6ed2d29eccf665e` (main).
 Predecessors must be reviewed, human-merged and this branch rebased/refrozen
 before implementation. This checkout does not contain unmerged PR1 source.
-Reviewed brief: [SPR-02](/home/juanbeck/universal-agentic-harness/docs/plans/pr-sprints/SPR-02-contract-and-budget-coverage.md); documentation approval and exact
+Reviewed brief: [SPR-03](/home/juanbeck/universal-agentic-harness/docs/plans/pr-sprints/SPR-03-task-history-and-compiler-context.md); documentation approval and exact
 source identity are recorded in `PLANNING-RECEIPT.json`.
 
-# SPR-02: canonical contract and exact-budget coverage
+# SPR-03: task-local originals and compiler-owned context
 
 Status: `planning-only`; readiness: `blocked_predecessors`.
 Target repository: Universal Agentic Harness (UAH).
-Proposed branch: `codex/sprint-02-contract-budgets`.
-Future worktree key: `sprint-02-contract-budgets`.
-Gate: H0 contract coverage and H1 budget controls. H0 target v0.2; H1/O1
-v0.3-v0.4; complete Python H2 v0.5; native H2.1 v0.6; H3 spans v0.7-v1.0.
-Controlling D-20261017-07 targets H4 v1.5; H5+ versions remain unassigned.
-These human-approved targets are not achieved gates or repository tags.
+Proposed branch: `codex/sprint-03-task-history`.
+Future worktree key: `sprint-03-task-history`.
+Gate: H1 durable task-context mechanics supporting H2 and later H3 retrieval.
+Delivery crosswalk: H2 v0.5 is complete Python planner parity; native H2.1 v0.6;
+H3 increments v0.7 through full Workbench integration at v1.0; H4 v1.5;
+H5+ versions unassigned. Targets do not establish completed gates or tags.
 
-## Entry and owners
+## Entry and custody
 
-PR1 must be independently approved and human-merged into verified main; PR2
-documentation must exist on actual main, without requiring dirty source.
-SPR-01 must also be approved and human-merged before this sprint starts.
-The parent provisions the future worktree from verified main and freezes its
-revision. Do not implement from this selected-dirty planning snapshot or treat
-PR1's open three-bug/resumed predecessor repair as completed here.
-DEV owns implementation/reviews; GRILL owns unresolved contract policy.
-TaskBudgetAuthority owns call debit semantics; existing artifact owners own
-canonical serialization; environment owners retain effect truth. Human staging,
-commits and pushes are separate authority, not granted by this plan.
+Blocked on independently approved, human-merged PR1 and PR2, then SPR-01 and
+SPR-02. Provision only from verified actual main after predecessor merges;
+record its revision and rebase/review changed source closure before work.
+The selected dirty planning snapshot is not an accepted implementation base.
+DEV owns this one compiler-context PR and independent-review coordination.
+GRILL receives new decisions through the branch parent. The human retains
+staging, commit and push authority; this brief grants none.
 
-## Evidence and exact inspected references
+Runtime ownership remains with `ConfiguredPromptSourceOwner` and
+`PromptCompiler` for eligible inputs and derived context, and `LifecycleLedger`
+for causal facts and references. Observatory supplies read-only projections.
+No second history authority, writable task registry or generic memory runtime.
 
-HEAD: `0fd09174e95c536b44bcc22bace8f462cf5b58de` plus selected dirty bytes.
-Reuse [October 9 exact-unit brief](/home/juanbeck/universal-agentic-harness/docs/artifacts/research/2026-10-09_uah_historical_replay_and_resume_notify_seam_briefs.md)
-(`ba9cd1e6e2c762034d1b72a2f59a040d489a82e83ca6987051887b5ab4445e91`),
-[October 11 seam design](/home/juanbeck/universal-agentic-harness/docs/artifacts/decisions/2026-10-11_uah_mechanical_seam_design.md)
-(`582d4bf854ed4924bafc49a97789135782634c5b590eec190a8d13bdf319abf1`)
-and [approved October 17 dossier](/home/juanbeck/universal-agentic-harness/docs/artifacts/research/2026-10-17_uah_history_recovery_workbench_evaluation_and_nao_seams.md)
-(`71507e55c42f045fa50dcc35f6318c42e864a19f18fc7e23590b369b616cf796`).
-The last dossier pins governing dirty documents and settled SOURCE-PACK-01;
-neither prompt issuance nor source retention is reopened by this sprint.
+## Frozen evidence and inspected bytes
+
+UAH inspected HEAD: `0fd09174e95c536b44bcc22bace8f462cf5b58de` plus selected
+dirty bytes. The [approved October 17 dossier](/home/juanbeck/universal-agentic-harness/docs/artifacts/research/2026-10-17_uah_history_recovery_workbench_evaluation_and_nao_seams.md)
+has SHA-256 `71507e55c42f045fa50dcc35f6318c42e864a19f18fc7e23590b369b616cf796`.
+Its task-local originals section and selected-byte manifest are the baseline,
+not its superseded delivery-version map. Governing direction is in the
+[foundation](/home/juanbeck/universal-agentic-harness/docs/architecture/universal_agentic_harness_foundation.md),
+[O1 contract](/home/juanbeck/universal-agentic-harness/docs/architecture/observatory_contract.md) and `CONTEXT.md`.
 
 | Source path / owner | Inspected SHA-256 |
 | --- | --- |
-| `src/ab_harness/runtime_controls.py`, budget authority | `ddf5a85a0722606ddb1e6622f74dbfbaba7eea112f74322600be4c797fea6aa7` |
-| `src/ab_harness/task_compiler.py`, TaskSpec/CompiledTask | `b11625e4cb5a64f74327e2112a6e182b48e45ce9821135a5af39a9f36f92e9bf` |
-| `src/ab_harness/contracts.py`, portable values | `bacb7c0098851ffd4235000005a86dc3d519cf099ee9f9e86633f29e0419047d` |
-| `src/ab_harness/domain_contracts.py`, domain pack | `b47e522c1184786170df1d9f3bbbfb7398c340e44a7b44a514312a8da17baf1c` |
-| `src/ab_harness/environment_profiles.py`, profile owner | `9f63227dbe37c0421e3d76bd8581d245e89176dbcbb1fa68e1841eb053784584` |
-| `src/ab_harness/schema_validation.py`, argument validator (selected dirty) | `6512a14cf5b203b6b39b5b624ef9e76ebd87944af1c3ff354be7fa352d4bc292` |
-| `src/ab_harness/environment.py`, lease-only result/evidence owner | `9fd718a1d663dcc2bfe844a4b289f4191aaa90f520fe36215df5331e52047248` |
+| `src/ab_harness/prompt_compiler.py`, compiler/source owner | `3332f685d50cc29b49a8584257904b5a066b6a579f5002ed84b6c0da98f4df2a` |
+| `src/ab_harness/model_invocation.py`, invocation owner | `b1d357b5a1126b80f3614e37f139e0ccdcc85b5d912fa2c5ef48034135490f02` |
+| `src/ab_harness/lifecycle.py`, ledger/reducer | `c6876a51762a194c7cdc69b223a5cc57e8e2ca014f7601817749c90860b62b97` |
+| `src/ab_harness/observatory.py`, read-only projector | `d63bcd3dd465019f04cc19ef0a8a84101e747491211426a6a159e484ad5ab13d` |
 
-## Bounded guided TODOs
+Current exact source issuance and completed-invocation replay already exist.
+Dynamic working-history selection and a complete local artifact subsystem do
+not. `RawModelOutput` retains canonical finite JSON, not raw HTTP fidelity.
+Reverify bytes on actual main; do not repair settled source issuance again.
 
-1. Record a compact owner/contract coverage table against verified main before
-   edits. Mark implemented, tested, proposed and unknown separately. Cover
-   HarnessSpec, TaskSpec/CompiledTask, ModelProfile/ModelConfiguration,
-   EnvironmentProfile/run/ingress, AB views/bindings, proposal/admission,
-   execution receipt/evidence and trace schemas. Do not equate target grammar
-   with an implemented serializer or conflate ModelProfile with configuration.
-2. For implemented contracts, map exact schema constants, canonical encoding,
-   exporter/loader, identity verifier, compatibility policy and every consumer.
-   Add missing public round-trip/version/tamper controls in existing tests.
-   Preserve historical v1 identity and SPR-01's strict fresh-use distinction.
-   Unsupported versions reject; no `latest`, coerced defaults or generic codec.
-3. First reproduce `True == 1 == 1.0` reuse through public budget interfaces.
-   Validate `type(units) is int` and `units > 0` at `assess()` entry, before
-   ledger lookup, existing-subject equality or arithmetic. `consume()` retains
-   delegation. Preserve `ValueError`, exact-request identity and debit policy.
-4. Trace TaskBudgets fields and budget decision quantities through compilation,
-   persistence, replay and consumers. Quantities remain exact integers;
-   wall time is positive, model/tool/retry limits are nonnegative. Decision
-   units are positive; limit and consumption are nonnegative. Do not change
-   limits or invent token/cost accounting to fill absent fields.
-5. Add bounded controls at existing input-schema, owner-result/evidence and
-   acceptance interfaces. Record output-schema resolution/validation coverage
-   explicitly. An output schema reference alone is not validation, and valid
-   output is not effect evidence. Unknown freshness/output semantics require
-   an owner decision before new enforcement, not a broad inferred validator.
-6. Change only the demonstrated budget entry defect and minimal missing
-   existing-contract checks supported by frozen policy. If another row needs
-   a new serializer, version, evidence policy or abstraction, report a separate
-   owner-scoped follow-up rather than expanding this PR.
+## Interface and finite TODOs
+
+1. Freeze one public task scenario spanning admitted ingress, retained source
+   observations, read-only current-task projection, compiler and fake invocation.
+   Reuse existing public fixtures rather than adding helper-level test matrices.
+2. Deepen the existing compiler/source-owner seam with a minimal immutable
+   selection manifest and derived context artifact. Keep selection internals
+   private; no new general-purpose Adapter is justified by this one consumer.
+3. Bind environment/task/trace, explicit actor/frame/role eligibility, exact
+   original hashes and causal references, code/schema/configuration closure,
+   policy revision and a complete-commit sequence plus event/commit watermark.
+   Record selected, omitted and unavailable sources, pending call/result groups,
+   negative observations and mandatory-context overflow outcomes explicitly.
+4. Retain task-local request/response/tool originals independently of transformed
+   context under the accepted retention/source policy. Use ledger-owned causal
+   references; do not turn an artifact index into a second lifecycle journal.
+   New storage or retention policy is not authorized by this brief.
+5. Compile and verify a new immutable context artifact from eligible originals.
+   Fence publication against newer accepted inputs: preserve the suffix or
+   deterministically recompile. Never let a stale summary erase cancellation,
+   an unresolved call, revoked eligibility or negative owner observations.
+6. Restore by verifying originals, manifest, watermark and exact policy, then
+   recompiling. Refuse missing mandatory sources, broken identities, split
+   commits and insufficient mandatory capacity before any provider dispatch.
+7. Preserve completed-ID replay before current source resolution and outstanding
+   invocation fencing. Context reconstruction cannot silently create an attempt,
+   reset budgets or widen the frozen task's admitted object projection.
 
 ## Public end-to-end red, control and restart cases
 
 | Case | Expected outcome |
 | --- | --- |
-| `assess` and `consume`, model/tool resources, fresh and existing subjects, `True`/`1.0` | `ValueError` before lookup/reuse; ledger bytes, events and debit unchanged. |
-| Exact `units=1` reuse after file-ledger reopen | Same decision ID; no extra grant/debit. |
-| Existing subject changes to `2`; `0`, `-1`; fresh positive integers at limit and over limit | Existing immutability/positivity errors; valid grant then exhaustion, no over-limit debit. |
-| Two competing valid consumers for one subject | One grant identity/event; no double debit; reopen preserves consumption. |
-| Admitted-operation tool fixture and ready-actor fake invocation | Atomic call accounting before dispatch; rejected quantity makes zero handler/provider calls. |
-| Implemented contract export/load/export and identity check | Same canonical content/identity after restart; unsupported version, mutation and nonfinite values reject where contract requires. |
-| Public semantic admission with invalid input schema, absent resolver or mismatched binding revision | Fail closed without lease/execution; stable rejection evidence. |
-| Owner receipt/evidence mismatch, foreign owner/binding/result or model success text without owner evidence | No accepted effect or required-obligation closure; replay retains rejection. |
-| Matching owner evidence; required missing effect versus best-effort deficit | Valid control accepted; missing required effect does not pass; allowed best-effort deficit retained. |
-| Declared output-schema row lacking executable validation | Coverage remains explicitly open; no false H0-complete label. |
+| Two interleaved tasks under one environment; request task A context | Only A-eligible originals enter model context; B content and references are absent. Ledger retains both tasks unchanged. |
+| No compaction control versus deterministic derived context | Original hashes and ledger prefix are identical; manifest explains every omission; mandatory inputs remain available. No model-quality claim follows. |
+| Pending tool call, then result or cancellation arrives during selection | Older candidate cannot replace the newer suffix. Recompile or refuse publication; pending/result association survives. |
+| Identical proposal/task/evidence with opposite advisory summaries | Deterministic admission and acceptance outcomes remain identical. Summary cannot create execution or success authority. |
+| Watermark bisects an atomic commit; timestamp-only cutoff | Reject selection, no context publication and zero provider calls. |
+| Missing/modified original or wrong policy/source revision | Verification fails before invocation start/debit/dispatch; no invented recall or fallback to latest. |
+| Mandatory context exceeds configured capacity | Explicit overflow/refusal, zero provider calls; no silent deletion of obligations or negative evidence. |
+| Close/reopen ledger and reconstruct from pinned originals | Same canonical manifest/context identity for the same prefix and policy; no new invocation or effect. |
+| Reopen completed invocation with sources unavailable | Existing recorded result replays under its original identity; provider call count unchanged. Outstanding invocation remains fenced. |
 
-Use existing public tests, not source-text assertions or a second fixture
-framework. The recorded numeric defect demonstrated reuse, not extra debit;
-retain that evidence's narrow classification rather than claim escalation.
+As-of inspection is read-only. A future prefix-only evaluation fork needs fresh
+lineage and fake state; retained later context is retrospective, not leakage-free
+replay. Neither operation rolls back a real environment.
 
-## Acceptance and one-PR stop
+## Acceptance, checks and stop condition
 
-Allowlist implementation starts with `runtime_controls.py` and existing
-`tests/test_runtime_budget_contracts.py` / `tests/test_lifecycle_ledger.py`.
-Coverage controls may extend existing core/compiler/argument-schema,
-two-stage-admission and task-acceptance tests. Other owner source changes
-require a reproducible frozen-policy gap and explicit path-manifest review.
-Run red cases on verified base, then focused tests for affected owners,
-content-identity compatibility, package boundaries, renderer `--check`,
-`git diff --check` and `./scripts/run_precommit.sh` in isolated setup.
-Fresh independent review follows `REVIEW.md`, including a second different-model
-reviewer for budget/validation gates. Bind exact path hashes and check inputs.
-Stop at one reviewed PR with exact-unit repair and truthful contract coverage;
-the table may retain blocked rows. Do not advertise completion of all H0 schemas.
+One PR contains the owner-local artifact/context mechanism and required public
+tests/docs. Expected paths: `prompt_compiler.py`, narrowly `model_invocation.py`
+and `lifecycle.py` only for necessary recorded references, existing
+`tests/test_prompt_compiler.py`, `tests/test_model_invocation.py` and one coherent
+integration scenario. Any artifact module must own real validation, not aliases.
+Run public red/control/restart cases, focused compiler/invocation/ledger tests,
+package-boundary tests, renderer `--check`, `git diff --check` and isolated
+`./scripts/run_precommit.sh`. Preserve source-issuance and authority negatives.
+Independent review follows `REVIEW.md`; authority-sensitive changes require the
+applicable second different-model review. Retain exact source/patch hashes,
+validation and review receipts. Stop after one approved unit, not H1/H2 closure.
 
-## Decisions, exclusions and rollback
+## Unknowns, exclusions and rollback
 
-Owner decisions remain for unimplemented output/freshness contracts, missing
-serializer/version policies and complete token/USD/descendant envelopes.
-Do not reset budgets on restart, standby, resume or lease release. O1 reads
-accounting; it cannot enforce a missing spend contract or write lifecycle facts.
-Preserve all eight H1 families: success, invalid proposal, unavailable tool,
-timeout, cancellation, retry exhaustion, stale evidence and false completion.
-No weaker CLI milestone substitutes for Python H2 or native H2.1 integration.
-No generic numeric refactor, new resource enum, ledger/store, runtime rewrite,
-live provider/robot calls, H3 crystallization or entropy search is included.
-Rollback withdraws the candidate or uses a human-authorized exact-path revert;
-never alter historical ledger identities, restore missing policy as defaults,
-or reset shared work. Preserve receipts and route new decisions upward.
+Exact serialization and local resolver mechanics need a minimal implementation
+design under settled ownership. If they require a new retention, disclosure or
+source-authority decision, stop and return it upward; do not reopen policy here.
+No cross-task model retrieval, vector database, learned summarizer, live model,
+raw transport attestation, checkpoint adoption, entropy search, crystallization,
+new writable store or performance claim. H3 BASE excludes entropy search and
+crystallization. Rollback withdraws the derived-context feature or human-reverts
+the exact reviewed unit, preserving originals, ledger bytes, strict replay and
+the prior static compiler path. Never rewrite historical context as owner truth.
