@@ -15,6 +15,10 @@ path, and H2 planner parity remain incomplete.
 
 ## Current state
 
+### 7 December 2026 · Observatory O2
+
+Commit `aad155a` publishes the NAO Atlas on its research branch. The validated O1 snapshot supplies both the original human report and the O2 trace filters. The [masterplan](universal_agentic_harness_masterplan.md) records the deployment test for scoped agent access.
+
 ### 2026-10-28 12:13 UTC: PR1 merged; PR2 candidate re-frozen on main
 
 PR1 is [merged into `main`](https://github.com/ieverythng/universal-agentic-harness/pull/1)

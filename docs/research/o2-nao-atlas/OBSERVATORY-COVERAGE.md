@@ -31,3 +31,30 @@ A deterministic two-call integration test uses the production model invocation a
 Run `python -m pytest -q tests/test_observatory.py -k recorded_actor_uses` from the checkout. To check an owner-verified local Watson tunnel independently, run `python docs/research/o2-nao-atlas/watson_smoke.py` from the process that has the tunnel and privately provisioned inference credential. It expects the documented unauthenticated challenge, authenticated model listing and one exact Chat Completions reply. It makes at most one chat request. A successful transport check would establish neither an actor trace nor an activation capture. Consult the [Watson terminal selector](https://github.com/ieverythng/zerotier-llm-proxy/blob/1bbf4f03beb8b881c28990cf3f83b7966bf74ac9/docs/local-model-launcher-tui.md) and [gateway routes](https://github.com/ieverythng/zerotier-llm-proxy/blob/1bbf4f03beb8b881c28990cf3f83b7966bf74ac9/local_stack/gateway.py).
 
 Once the tunnel and private token are ready, the optional `python docs/research/o2-nao-atlas/watson_history_trial.py` runs the smoke check and then at most two further chat requests. It gives Inkling a synthetic task-visible object, handles only an exact `my_activity` query, and checks whether the next answer names the correct recorded completion. The UAH ledger contains the synthetic seed invocation. The live requests are external behavioral observations and are not recorded as kernel-issued leases or model invocations. A production session still needs the trusted host registration. The trial uses the developer checkout and its existing fixture.
+
+## Promotion and host acceptance
+
+SPR-12 delivers a read-only exporter callable from an installed UAH wheel after
+the offline Atlas merges. Its inputs are an explicit frame ID and revision, a
+validated owner registry snapshot, and an optional independently validated O1
+ledger snapshot. An unmeasured frame still gets composition and declared effects,
+with coordinates marked unavailable. Run from outside the checkout with two frames that reuse an
+object ID, the recorded no-effect O1 trace, and a malformed catalog control.
+Check frame identity, O1 status, rejection of contradictory catalog links, and
+unchanged source bytes. The export must work with networking disabled and
+without research dependencies.
+
+Qualify live host registration separately. A trusted host binds the compiled
+task, authorized actor, and ledger before giving the model its zero-argument
+`my_activity` tool. Bind object inspection to the same compiled task. Use two actors on synthetic
+tasks in different frames. Give the same object ID different declared effects
+in each frame, and use distinct completion IDs. Give each actor a prompt that requires the newest completion without
+including its ID in the prompt. Capture the tool request and response, the
+subsequent proposal, and ledger replay. Pass only when both actors request the
+tool, receive only their own scoped events, see the correct declaration through object
+inspection, choose the right completion, and produce the same proposal on replay. Reject a caller-supplied actor or task argument,
+deny foreign task and frame access, and reject a foreign completion. Record the deployed host version, model revision,
+frame and registry versions, and the non-secret trace and invocation IDs. Check
+that no operation dispatches. A transport smoke test and the direct Watson
+behavioral script are controls ahead of this run. The deployed two-actor test
+still needs a host-side runner and authorized endpoint.

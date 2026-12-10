@@ -196,7 +196,7 @@
   <main class="doc">
 
 <h1>Observatory Contract</h1>
-<p><strong>Status:</strong> O1 environment/task/trace index and explicit actor rendering implemented; complete configuration comparison and O2 deferred <strong>Date:</strong> 2026-10-11 <strong>Applies to:</strong> UAH H0-H6 and NeuralWorkbench H3+</p>
+<p><strong>Status:</strong> O1 recorded trace projection and O2 offline Atlas implemented on the O2 branch. Live session registration and configuration comparison remain open. <strong>Date:</strong> 2026-10-11 <strong>Applies to:</strong> UAH H0-H6 and NeuralWorkbench H3+</p>
 <h2>1. Decision</h2>
 <p>The product-facing trace surface is called <strong>Observatory</strong>.</p>
 <p>O1 is a small, read-only API with a static HTML renderer. It is required for H1 lifecycle debugging and H2 NAO parity. O2 is the proper interactive implementation and may evolve through H4 before H5 product polish.</p>
@@ -488,7 +488,7 @@ parent_event_id, artifact_refs, data_json</code></pre>
 <li>model-free replay comparison;</li>
 <li>optional H3 shadow candidate lineage without granting it authority.</li>
 </ul>
-<h2>8. O2 Deferred Scope</h2>
+<h2>8. O2 Atlas and live integration</h2>
 <p>O2 may add a domain index above the O1 environment-run hierarchy, actor-run and operation-graph exploration, live streaming, multi-run comparison, interactive AB/evidence graphs; Watson/Bonsai overlays; replay controls; counterfactual controls; Workbench review queues; promotion/rollback inspection; and cross-domain navigation. The <a href="../research/o2-nao-atlas/index.html">Observatory Atlas</a> combines NAO graph alignment and dimensional geometry. The selected catalog revision governs its AB labels and membership geometry. Each measurement retains its source revision. The <a href="../research/o2-nao-atlas/traces.html">trace view</a> connects to O1 review documents. <a href="../research/o2-nao-atlas/frames.html">Other frames</a> can load a portable catalog projection with no assumed NAO axes or model measurement. The <a href="../research/o2-nao-atlas/OBSERVATORY-COVERAGE.md">coverage record</a> lists remaining qualification gates.</p>
 <p>For a selected object, O2 can show its <a href="../research/o2-nao-atlas/frame-history.json">frame revision history</a> alongside the measurement&#x27;s own source revision. Revising an AB label can change the schematic region while leaving its measured coordinates unchanged. The Atlas history records catalog revisions. The task ledger remains the authority for events and effects in an individual run.</p>
 <p>The <a href="../research/o2-nao-atlas/ATLAS-FRAME-REFINEMENT.md">frame refinement protocol</a> uses owner-labeled decisions to test what a checkpoint represents. Workbench may nominate a distinction that predicts different outcomes inside an existing frame category. Acceptance requires independent evidence on unseen tasks. A subsequent comparison gives the trace-only planner the accepted distinction and measures the incremental value of consulting activations.</p>

@@ -9,6 +9,7 @@
 <section id="instructions"><p>Export an owner registry with the Atlas checkout’s Python environment. Add <code>--ledger events.jsonl</code> for the complete O1 report from a saved ledger. The supplied frame and ledger have independent identities.</p><pre>python docs/research/o2-nao-atlas/export_frame.py registry.json --frame-id my-frame --out audit</pre></section>
 <label>Open exported frame JSON <input id="file" type="file" accept=".json,application/json"></label>
 <p id="status" role="status"></p><div id="workspace" hidden><p id="identity"></p><div class="layout"><aside><label>Find an object <input type="search" id="search"></label><div id="catalog"></div></aside><article id="detail"></article></div></div>
+<script src="catalog-packet.js"></script>
 <script type="application/json" id="frame-packet">null</script>
 <script>
 'use strict';
@@ -28,11 +29,8 @@ function choose(id){
 }
 function menu(){const list=el('catalog');list.replaceChildren();const q=el('search').value.toLowerCase();for(const o of Object.values(frame.objects).sort((a,b)=>a.ab_level-b.ab_level||a.object_id.localeCompare(b.object_id))){if(!o.object_id.toLowerCase().includes(q))continue;const btn=link(list,o.object_id);btn.textContent='AB'+o.ab_level+' · '+o.object_id;btn.setAttribute('aria-current',String(o.object_id===selected));}if(!list.children.length)add(list,'p','No matching objects.');}
 function show(packet){
- if(packet?.schema!=='uah.o2.catalog/v1'||typeof packet.frame_id!=='string'||!packet.frame_id.trim()||!/^sha256:[0-9a-f]{64}$/.test(packet.registry_version)||!packet.objects||Array.isArray(packet.objects)||typeof packet.objects!=='object')throw Error('Expected an exported O2 catalog.');
- const objects=packet.objects;const known=k=>typeof k==='string'&&Object.hasOwn(objects,k);
- for(const [k,o] of Object.entries(objects)){
- if(!k||o?.object_id!==k||o.frame_id!==packet.frame_id||o.registry_version!==packet.registry_version||!Number.isInteger(o.ab_level)||typeof o.runtime_callable!=='boolean'||![o.expected_effects,o.observable_success,o.parent_object_ids].every(a=>Array.isArray(a)&&a.every(s=>typeof s==='string'))||!Array.isArray(o.decomposes_to)||!o.decomposes_to.every(e=>e?.relation==='decomposes_to'&&typeof e.object_id==='string'&&e.status===(known(e.object_id)?'declared':'unresolved'))||!o.parent_object_ids.every(known))throw Error('Invalid catalog object or reference.');
- }
+ validateCatalog(packet);
+ const objects=packet.objects;
  frame=packet;el('workspace').hidden=false;el('instructions').hidden=true;el('search').value='';el('identity').textContent=frame.frame_id+' · '+frame.registry_version;
  const ids=Object.keys(objects);el('status').textContent=ids.length+' declared objects · source-supplied registry · no encoder measurements in this packet';
  if(ids.length)choose(ids.sort((a,b)=>objects[a].ab_level-objects[b].ab_level||a.localeCompare(b))[0]);else{el('detail').replaceChildren();menu();}

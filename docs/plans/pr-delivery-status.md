@@ -1,6 +1,16 @@
 # PR delivery status
 
-**Current snapshot:** 2026-11-03 15:00 UTC, at the start of the private viewer run. This records publication and readiness states; it is not a release qualification or milestone closure.
+## 11 December 2026
+
+[SPR03](https://github.com/ieverythng/universal-agentic-harness/pull/7) merged into `main` at `93e5cd0`. The O2 branch includes
+that main at `ff8fd1f`. The offline Atlas has no GitHub pull request at this
+observation. Its live host test remains an open Observatory gate.
+
+## 7 December 2026
+
+The [O2 Atlas branch](https://github.com/ieverythng/universal-agentic-harness/commit/aad155aeab4830daadc0d33ba0362933dae6d44a) was pushed at `aad155a`. GitHub listed six merged PRs, including [SPR01](https://github.com/ieverythng/universal-agentic-harness/pull/5) and [SPR02](https://github.com/ieverythng/universal-agentic-harness/pull/6). O2 had no published PR at this check. See the [delivery board](universal_agentic_harness_masterplan.html) for the sprint mapping.
+
+**Historical snapshot:** 2026-11-03 15:00 UTC, at the start of the private viewer run. This records publication and readiness states; it is not a release qualification or milestone closure.
 
 ## PR1: merged baseline
 

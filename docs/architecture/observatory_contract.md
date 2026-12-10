@@ -1,7 +1,6 @@
 # Observatory Contract
 
-**Status:** O1 environment/task/trace index and explicit actor rendering implemented;
-complete configuration comparison and O2 deferred
+**Status:** O1 recorded trace projection and O2 offline Atlas implemented on the O2 branch. Live session registration and configuration comparison remain open.
 **Date:** 2026-10-11
 **Applies to:** UAH H0-H6 and NeuralWorkbench H3+
 
@@ -490,7 +489,7 @@ planner parity run can be rendered with:
 - model-free replay comparison;
 - optional H3 shadow candidate lineage without granting it authority.
 
-## 8. O2 Deferred Scope
+## 8. O2 Atlas and live integration
 
 O2 may add a domain index above the O1 environment-run hierarchy, actor-run and
 operation-graph exploration, live streaming, multi-run comparison, interactive

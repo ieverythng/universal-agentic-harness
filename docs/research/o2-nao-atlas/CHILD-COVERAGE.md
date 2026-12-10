@@ -29,7 +29,19 @@ These are candidate catalog descriptions, not an owner registry release or evide
 
 The existing Atlas study (`study_sha256: 30247904305d2d2b6e5df12a1f82de410f55410fdf4f5923ae00f054e84b6f6d`) pairs exact IDs. Both parents occur in its 36 measured object records. `place_object` has one measured child out of four references (`verify_evidence_payload`, 1/4); none of its three missing child IDs has a stored embedding. `navigate_to` has five measured children out of five references (5/5). These are coverage counts for the frozen text study, not execution or effect evidence.
 
-The three proposed AB0 records have no MiniLM vectors, coordinates, or pair scores. The patch does not regenerate the study or change `index.html`, `nao-frame.json`, or `frame-history.json`. Any updated embedding coverage requires a separately versioned study with new inputs and calibration.
+The original study includes no vectors for the three proposed AB0 records. The separate revision run below projects their new text vectors on the original axes and retains the original reference graph.
+
+## Repeating the comparison with all four placement children
+
+The [revision encodings](revision-encodings.json) include all three proposed child descriptions. The [comparison](check_placement_mix.py) keeps the original 36 graph sites and holds out each category in turn. Both columns use the same 25% child contribution and refit the alignment on each fold's calibration objects.
+
+| Error in original graph units | Previously available children | Including the three proposals |
+| --- | ---: | ---: |
+| `place_object` in the held-out manipulation fold | 0.711 | 0.396 |
+| Manipulation RMS (3 objects) | 0.656 | 0.561 |
+| Pooled RMS (36 objects) | 2.022 | 2.038 |
+
+Text alone scored 0.534 on manipulation. Completing placement's child descriptions recovered much of the initial loss. In other folds the changed parent can enter calibration and move the fitted map, which explains how pooled error can rise while placement improves. The new primitives contribute descriptions only. Their graph positions in the separately recomputed proposal layout use a different coordinate basis. A residual for a new primitive requires a common fitted basis and an explicit evaluation split. Run `python check_placement_mix.py` in the same environment as the child-mix audit.
 
 ## Qualification boundary and application
 
@@ -38,7 +50,7 @@ The pinned `place_object` owner record is `implementation_status: fake`, `is_fak
 To reproduce in a disposable copy of the Workbench registry, first apply `bring-object-ab2.patch`, then `inspect-area-ab2.patch`, verify v1.2 SHA-256 above, and apply the candidate patch from the Workbench repository root:
 
 ```sh
-patch_file=/data/uah-atlas-20261204/o2-camera/work/docs/research/o2-nao-atlas/place-object-children.patch
+patch_file=/absolute/path/to/o2-nao-atlas/place-object-children.patch
 patch -p1 --dry-run -i "$patch_file"
 patch -p1 -i "$patch_file"
 ```

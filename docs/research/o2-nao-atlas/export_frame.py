@@ -50,6 +50,9 @@ def export_frame(registry, frame_id, ledger, output):
                          'id="frame-packet">' + payload.replace("<", "\\u003c") + "</script>")
     if html == shell:
         raise ValueError("Frame template has no empty packet slot.")
+    # Keep exported catalog pages self-contained when opened from disk.
+    validator = Path(__file__).with_name("catalog-packet.js").read_text(encoding="utf-8")
+    html = html.replace('<script src="catalog-packet.js"></script>', f'<script>{validator}</script>')
     html = html.replace('<nav id="study-links">', '<nav id="study-links" hidden>')
     if report is not None:
         html = html.replace('id="o1-report" hidden', 'id="o1-report"')

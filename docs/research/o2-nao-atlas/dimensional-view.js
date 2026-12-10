@@ -4,6 +4,9 @@
   const layers = ['AB0 points', 'AB1 paths', 'AB2 surfaces', 'AB3 envelope'];
   const family = 'Illustrative AB3 envelope';
   const svgNS = 'http://www.w3.org/2000/svg';
+  // BEGIN GENERATED REVISION ENCODINGS
+  const revisionEncodings={"schema":"uah.o2.revision-text-encoding.v1","study_sha256":"30247904305d2d2b6e5df12a1f82de410f55410fdf4f5923ae00f054e84b6f6d","history_sha256":"eb8bd00c4faee7a49d32fae471bebf3403169ef6a690fbe1fc8ee86843f6b91a","owner_registry_source":{"repository":"nao-ros4hri-bridge","revision":"81b14ef1fa5fc795f46aad90f022e8fbd38e2472","path":"docs/architecture/ab_registry_input.json"},"model":{"name":"Xenova/all-MiniLM-L6-v2","revision":"751bff37182d3f1213fa05d7196b954e230abad9","model_sha256":"afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1","tokenizer_sha256":"da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0","numpy":"2.5.5","onnxruntime":"1.32.0","tokenizers":"0.23.3","pooling":"masked mean; L2 normalized","provider":"CPUExecutionProvider","threads":1},"projection":{"method":"original 24-anchor PCA and O(3) similarity fit; no refit for proposals","calibration_ids":["/planner/dialogue_act","bring_object","dispatch_attention_control","dispatch_motion_control","dispatch_navigation_control","dispatch_walk_segment","estimate_navigation_path","inspect_area","look_at","observe_attention_settled","observe_motion_settled","perform_motion","place_object","prepare_grounded_summary","read_scene_summary","resolve_attention_target","resolve_navigation_goal","resolve_target_reference","scan","select_scan_pattern","validate_motion_payload","validate_navigation_request","walk_to","wave_at"],"holdout_ids":["/scene/summary","confirm_target_visibility","dispatch_scan_motion","emit_planner_dialogue_act","find_object","navigate_to","navigate_with_recovery","pick_object","report_result","verify_evidence_payload","wait_for_perception","wave_greet"],"original_pc_max_abs_error":4.88529403173954e-07,"original_aligned_max_abs_error":4.968612625777524e-07},"revisions":[{"id":"ab_nao_frame_v1.0","registry_sha256":"d281dca5f52c15859622edcffc94e807a489491a1227f46236eaba3ce7430460","patch":null,"patch_sha256":null,"declared_objects":47,"measured_original_texts":36,"changed_original_text_ids":[],"max_vector_l2_delta_vs_rerun_v1_0":0.0,"new_text_ids":[]},{"id":"ab_nao_frame_v1.1","registry_sha256":"640fb85861f9e03eb2e52d7d94bda9580641fa3a3b65498c975d452597f1c2fa","patch":"bring-object-ab2.patch","patch_sha256":"97fd4d738ada09655256f87a7dcded05a21a6d1dffb255de50c2337f033af3fa","declared_objects":47,"measured_original_texts":36,"changed_original_text_ids":[],"max_vector_l2_delta_vs_rerun_v1_0":0.0,"new_text_ids":[]},{"id":"ab_nao_frame_v1.2","registry_sha256":"0b0ae7d06defb869e5a2e1795e85b4e0008e2e4834655443fe68b6b9d48846df","patch":"inspect-area-ab2.patch","patch_sha256":"81a54fcd3bf68cce4eed98309802132d8a4be53486ff7362a2e512d60964e7bb","declared_objects":47,"measured_original_texts":36,"changed_original_text_ids":[],"max_vector_l2_delta_vs_rerun_v1_0":0.0,"new_text_ids":[]},{"id":"ab_nao_frame_v1.2+placement-proposal","registry_sha256":"5f9804a2eedeb3a8f2ca3b0a74d773cfbdbdc837adc538476d2163484c9373e1","patch":"place-object-children.patch","patch_sha256":"c1aabc1884a654774cec90eceaccac52df76156adf268d9485dafc384d89b94a","declared_objects":50,"measured_original_texts":36,"changed_original_text_ids":[],"max_vector_l2_delta_vs_rerun_v1_0":0.0,"new_text_ids":["verify_object_held","resolve_destination_reference","dispatch_place_control"]}],"placement_proposals":[{"id":"verify_object_held","text":"verify object held. the fake placement precondition reports when no object is held","text_sha256":"50c509c95da7a75d498436175388f598c39ab7e2c92fc55adfc8f2c87a90c3d2","pc":[-0.057799,0.160751,-0.021153],"aligned":[-0.141358,-0.041858,0.010533],"neighbors":[{"id":"place_object","cosine":0.45927},{"id":"validate_motion_payload","cosine":0.35429},{"id":"find_object","cosine":0.34963}],"kind":"primitive","effects":["the fake placement precondition reports when no object is held"],"proposal_graph_coordinate":[-0.96607,-0.527461,-2.116923]},{"id":"resolve_destination_reference","text":"resolve destination reference. the requested destination is normalized and checked for availability before simulated placement","text_sha256":"9fd4d9cb16f0b09201a229062de34191e56995b326832d38024af7482cc616f9","pc":[-0.229126,0.293936,0.186653],"aligned":[-0.620851,-0.575116,0.471018],"neighbors":[{"id":"place_object","cosine":0.51211},{"id":"bring_object","cosine":0.42505},{"id":"resolve_navigation_goal","cosine":0.42192}],"kind":"primitive","effects":["the requested destination is normalized and checked for availability before simulated placement"],"proposal_graph_coordinate":[-0.96607,-0.527461,-2.116923]},{"id":"dispatch_place_control","text":"dispatch place control. a placement request is routed to the configured fake place_object action endpoint","text_sha256":"6b279180f1dc2d7dd4880b67bd9e176fcc13d6a29804cb253a229a4edd169615","pc":[-0.170912,0.072748,0.053961],"aligned":[-0.124667,-0.490451,-0.085033],"neighbors":[{"id":"place_object","cosine":0.47865},{"id":"dispatch_motion_control","cosine":0.41822},{"id":"validate_motion_payload","cosine":0.41112}],"kind":"primitive","effects":["a placement request is routed to the configured fake place_object action endpoint"],"proposal_graph_coordinate":[-0.96607,-0.527461,-2.116923]}]};
+  // END GENERATED REVISION ENCODINGS
 
   function make(tag, text, parent) {
     const node = document.createElement(tag);
@@ -138,6 +141,21 @@
     if (!host) return;
     const data = JSON.parse(document.getElementById('study').textContent);
     const frameHistory=await loadFrameHistory(data);
+    const historyElement=document.getElementById('frame-history');
+    let historyDigest='';
+    if(globalThis.crypto?.subtle && historyElement) {
+      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(historyElement.textContent));
+      historyDigest=Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('');
+    }
+    const revisionRecords=revisionEncodings.revisions || [];
+    const encodingCompatible=frameHistory.verified && historyDigest===revisionEncodings.history_sha256 && frameHistory.study_sha256===revisionEncodings.study_sha256 &&
+      frameHistory.revisions.length===3 && frameHistory.revisions.every((entry,i)=>
+        revisionRecords[i]?.id===entry.id && revisionRecords[i]?.registry_sha256===entry.registry_sha256) &&
+      Array.isArray(revisionEncodings.placement_proposals) && revisionEncodings.placement_proposals.length===3 &&
+      revisionEncodings.placement_proposals.every(entry=>
+        ['pc','aligned'].every(key=>Array.isArray(entry[key]) && entry[key].length===3 && entry[key].every(Number.isFinite)));
+    const proposalById=new Map((encodingCompatible?revisionEncodings.placement_proposals:[]).map(entry=>[entry.id,entry]));
+    let showProposal=false;
     document.getElementById('atlas-loading')?.remove();
     const sheet = make('style', `
       #dimensional-atlas{color:#edf4f1;background:#142125;border:1px solid #536c72;border-radius:12px;width:100%;padding:clamp(12px,1.5vw,18px)}
@@ -236,6 +254,7 @@
     }
     function displayLevel(id) {
       if(id===family)return 3;
+      if(proposalVisible() && proposalById.has(id))return 0;
       return selectedRevision().levels[id];
     }
     revision.onchange=()=>refreshMenu();
@@ -295,6 +314,23 @@
     const neighborhood=overlayToggle('neighbors','Encoder neighbors','#f5e66c');
     const groupToggle=overlayToggle('groups','Encoder groups','#f0aff1');
     const unknown=overlayToggle('unknown','Unknown level','#d4dce1');
+    const proposalButton=make('button','Placement text proposal',controls);
+    proposalButton.type='button';proposalButton.style.setProperty('--dv-color','#ffdd91');
+    proposalButton.setAttribute('aria-pressed','false');
+    proposalButton.onclick=()=>{showProposal=!showProposal;refreshMenu()};
+    function proposalVisible() {
+      return encodingCompatible && showProposal && revision.value==='ab_nao_frame_v1.2' &&
+        region.value==='full' && system.value!=='sheet';
+    }
+    const encodingStatus=make('p','',dialog);
+    encodingStatus.setAttribute('role','status');
+    encodingStatus.setAttribute('aria-label','Revision text encoding provenance');
+    const encodingProvenance=make('details',undefined,dialog);
+    make('summary','Text encoding provenance and limits',encodingProvenance);
+    make('p','Frozen encoder: Xenova/all-MiniLM-L6-v2 revision 751bff37182d3f1213fa05d7196b954e230abad9; quantized ONNX on CPU, masked mean pooling and L2 normalization. Model SHA-256 '+revisionEncodings.model.model_sha256+'; tokenizer SHA-256 '+revisionEncodings.model.tokenizer_sha256+'.',encodingProvenance);
+    make('p','The 24 calibration texts determine PCA and the O(3) similarity alignment. Rerun pinned coordinates reproduce the stored 3-D values to rounding precision; the original full vectors were not retained. New proposal texts use those fixed transforms. Text similarity and projected encoder positions are descriptive, not graph positions or acting-model activations.',encodingProvenance);
+    const recordsLink=make('a','Revision vectors, hashes and coverage',encodingProvenance);recordsLink.href='revision-encodings.json';
+    const generatorLink=make('a',' · Reproduction generator',encodingProvenance);generatorLink.href='generate_revision_encodings.py';
     const previewLegend=make('div',undefined,heading);previewLegend.className='dv-preview-legend';previewLegend.setAttribute('role','group');previewLegend.setAttribute('aria-label','Visible corrected AB2 previews');
     const grid = make('div',undefined,dialog);
     grid.className = 'dv-grid';
@@ -394,6 +430,15 @@
       toggles[3].title=envelope.ok?'Illustrative convex hull of visible AB2 surfaces.':envelope.reason;
       envelopeStatus.textContent=envelope.ok?'AB3 envelope: '+envelope.members.length+' visible AB2 surfaces; convex hull only, not a policy or neural boundary.':'AB3 envelope unavailable: '+envelope.reason;
       revision.disabled=false;
+      proposalButton.disabled=!encodingCompatible || revision.value!=='ab_nao_frame_v1.2' || !full || system.value==='sheet';
+      proposalButton.setAttribute('aria-pressed',String(proposalVisible()));
+      proposalButton.title=proposalButton.disabled?'Available for the verified v1.2 full-frame graph or PC view.':'Show separately encoded AB0 placement proposals.';
+      const encoding=revisionRecords.find(entry=>entry.id===revision.value);
+      encodingStatus.textContent=encodingCompatible && encoding
+        ? 'Text encoding · '+encoding.id+': '+encoding.measured_original_texts+'/'+encoding.declared_objects+' declared objects measured; '+encoding.changed_original_text_ids.length+' of 36 measured input texts changed and maximum re-encoded vector difference '+Number(encoding.max_vector_l2_delta_vs_rerun_v1_0).toPrecision(2)+' against a fresh v1.0 re-encoding. '+
+          (proposalVisible()?'Placement proposal: 39/50 texts measured; three added AB0 text vectors. Its 39-node graph was recomputed in a separate MDS frame. ':'')+
+          'Original 24-anchor PCA and alignment are reused; preview records confer no runtime authority.'
+        : 'Revision encoding comparison unavailable: the frozen study or revision lineage does not match its recorded inputs.';
       region.disabled=raw;
       neighborhood.disabled=!reg || !overlay.encoder || !measured.has(object.value) || !enabled[displayLevel(object.value)];
       toggles.forEach((button,i)=>button.textContent=raw?['AB0 points','AB1 points','AB2 points','AB3 envelope'][i]:reg?['AB0 primitives','AB1 skills & paths','AB2 macros & surfaces','AB3 envelope'][i]:layers[i]);
@@ -408,9 +453,11 @@
       if(activePreviews.length){make('span','Visible corrected AB2 previews:',previewLegend);for(const id of activePreviews){const button=make('button',id,previewLegend);button.type='button';button.onclick=()=>pick(id)}}
       if(reg || raw) {
         const ids=current().ids, paired=ids.filter(id=>measured.has(id)).length;
-        const declared=ids.filter(id=>Object.hasOwn(catalog,id)).length;
+        const proposalCount=proposalVisible()?proposalById.size:0;
+        const textCount=paired+proposalCount;
+        const declared=ids.filter(id=>Object.hasOwn(catalog,id)).length+proposalCount;
         const drawable=Object.keys(registryRails).filter(id=>displayLevel(id)===1&&registryRails[id].length).length;
-        contextTitle.textContent=raw?paired+' measured text points · '+(ids.length-paired)+' objects without a plotted PC point. Revision and inspection remain available.':declared+' objects · '+(ids.length-declared)+' unresolved · '+paired+' measured text pairs · '+drawable+' drawable AB1 paths. Undrawable objects remain inspectable; surfaces are schematic.';
+        contextTitle.textContent=raw?textCount+' measured text points · '+(ids.length-textCount)+' objects without a plotted PC point. Revision and inspection remain available.':declared+' objects · '+(ids.length-declared)+' unresolved · '+paired+' frozen graph/text pairs'+(proposalCount?' · '+proposalCount+' additional measured text points':'')+' · '+drawable+' drawable AB1 paths. Undrawable objects remain inspectable; surfaces are schematic.';
       } else contextTitle.textContent='Primitives anchor skill paths. Pairs of paths span macro surfaces. The AB3 convex hull is an illustrative geometric envelope.';
       axisKey.textContent=raw?'PC1, PC2 and PC3 are unaligned text-encoder components. Only measured texts have points; graph paths and alignment residuals are not drawn here.':reg
         ? 'G1, G2 and G3 are graph-layout coordinates. Diamonds mark measured text encodings after alignment. Dashes join measured pairs. Open outlines in the outer layout mark unpaired objects; × marks an unresolved reference.'
@@ -425,10 +472,10 @@
       const sortedIds=[...inspectIds].sort((a,b)=>
         (displayLevel(a) ?? Infinity) - (displayLevel(b) ?? Infinity) || a.localeCompare(b,'en'));
       for (const id of sortedIds) {
-        const item=catalog[id], text=[id,...(item?.expected_effects||[])].join(' ').toLowerCase();
+        const item=catalog[id], proposed=proposalVisible()?proposalById.get(id):null, text=[id,...(item?.expected_effects||[]),...(proposed?.effects||[])].join(' ').toLowerCase();
         if(query && !text.includes(query))continue;
         const level=displayLevel(id);
-        object.add(new Option((level===undefined?'Unknown':'AB'+level)+' · '+id+(isCorrected(id)?' (correction)':''),id));
+        object.add(new Option((level===undefined?'Unknown':'AB'+level)+' · '+id+(proposed?' (placement proposal)':isCorrected(id)?' (correction)':''),id));
       }
       const contains=id=>Array.from(object.options).some(o=>o.value===id);
       if(contains(selected))object.value=selected;
@@ -483,8 +530,9 @@
       make('p','Inherited source config: frame '+(obj.frame_id||'unspecified')+'; kind '+(obj.kind||'unspecified')+'; owner '+(obj.owner_package||'unspecified')+'; runtime callable '+String(obj.runtime_callable)+'.',panel);
       make('small','Only the level changes recorded above are applied in this preview. Direct composition, effect declarations and source configuration are inherited from the frozen catalog; preview patch contents and runtime effects are not revalidated here.',panel);
       const sample=measured.get(id);
+      if(sample?.text)make('p','Frozen encoder input: '+sample.text,panel);
       const knownStudy=frameHistory.study_sha256==='30247904305d2d2b6e5df12a1f82de410f55410fdf4f5923ae00f054e84b6f6d';
-      make('p','Frozen v1.0 text study'+(knownStudy?', recorded 2026-12-04 UTC':'; date not verified from this history record')+'. Stored vectors, graph layout and alignment are inherited for every revision; no remeasurement is performed.',panel);
+      make('p','Frozen v1.0 text study'+(knownStudy?', recorded 2026-12-04 UTC':'; date not verified from this history record')+'. Stored graph layout and alignment are inherited for every revision. '+(encodingCompatible?'The text encoder was rerun on the pinned and preview records; the 36 input texts and vectors match the fresh v1.0 rerun. The original 384-D vectors were not retained in the embedded study.':'Revision re-encoding is unavailable for this history.'),panel);
       const calibration=data.nodes.filter(node=>node.anchor).length,holdout=data.nodes.length-calibration;
       make('small',(knownStudy?'Frozen config: quantized Xenova/all-MiniLM-L6-v2 at revision 751bff37182d3f1213fa05d7196b954e230abad9; masked mean pooling and L2 normalization; graph MDS and fitted similarity alignment. ':'Study configuration is not established by this history record. ')+'Calibration '+calibration+'; held out '+holdout+'.',panel);
       if(!sample || !Array.isArray(sample.graph) || !Array.isArray(sample.aligned)){
@@ -507,6 +555,20 @@
         make('p','Convex hull of the currently displayed eligible AB2 surfaces. It encloses their geometry, including any visible corrected previews.',detail);
         make('p','This geometric construction does not establish an active policy, a neural boundary, or a declared AB3 object.',detail);
         renderHistory(id);return;
+      }
+      const proposed=proposalVisible()?proposalById.get(id):null;
+      if(proposed) {
+        make('h3',id+' · proposed AB0',detail);
+        make('p',proposed.effects.join(' · '),detail);
+        make('p','Placement child proposal, not an owner registry release; runtime callable: false. Its measured text vector uses the frozen MiniLM model and tokenizer.',detail);
+        make('p','Encoded text: '+proposed.text,detail);
+        make('p','Frozen-frame PC: ('+proposed.pc.join(', ')+'); aligned text projection: ('+proposed.aligned.join(', ')+'). The original 24-anchor PCA and alignment were reused without refitting.',detail);
+        make('p','No paired graph position or residual exists in the frozen graph frame. The separately recomputed 39-node proposal graph gives ('+proposed.proposal_graph_coordinate.join(', ')+') in its own MDS frame; those coordinates cannot be directly compared with the frozen graph or text projection.',detail);
+        make('p','Text and graph coordinates are not evidence of execution, an effect, or a neural policy.',detail);
+        make('p','Nearest original catalog texts (384-D cosine): '+proposed.neighbors.map(row=>row.id+' '+row.cosine.toFixed(3)).join('; ')+'.',detail);
+        const child=make('button','Inspect place_object',detail);child.type='button';child.onclick=()=>pick('place_object');
+        const link=make('a',' Proposed owner patch',detail);link.href='place-object-children.patch';
+        return;
       }
       const obj=catalog[id];
       if(!obj) {
@@ -541,8 +603,12 @@
       const sample=measured.get(id);
       make('p',Number.isFinite(sample?.shamMedian)?'Frozen v1.0 per-object shuffled-fit median: '+sample.shamMedian.toFixed(3)+' graph-layout units. This is a comparison distribution, not observed effect evidence.':'No per-object shuffled-fit median is available.',facets);
       make('h3','Object diagram',detail);
+      if(id==='place_object' && proposalVisible())make('small','The three added AB0 children are proposal records; pinned v1.0 declarations remain unchanged.',detail);
       detail.append(memberDiagram);
       const revisionCatalog=Object.fromEntries(Object.entries(catalog).map(([key,value])=>[key,{...value,ab_level:displayLevel(key)}]));
+      if(proposalVisible())for(const proposal of proposalById.values())revisionCatalog[proposal.id]={
+        ab_level:0,kind:'primitive',decomposes_to:[],parent_object_ids:['place_object']
+      };
       window.renderObjectDiagram(memberDiagram,{id},revisionCatalog,'Composition');
       if(isRegistry()) {
         const observed=measured.get(id);
@@ -552,6 +618,7 @@
         const declared=children.filter(child=>Object.hasOwn(catalog,child)).length;
         const paired=children.filter(child=>measured.has(child)).length;
         make('p','Pinned direct children: '+declared+'/'+children.length+' declared; '+paired+'/'+children.length+' have measured text vectors. Missing declarations are not measured geometry.',detail);
+        if(id==='place_object' && proposalVisible())make('p','With the separate placement proposal: 4/4 direct children declared and 4/4 text vectors measured. The three new records remain non-callable proposals; none has a graph pair or residual.',detail);
       }
       if(!isRegistry() && obj.ab_level===0 && !Object.hasOwn(points,id)) make('p','This direct primitive has no position on the displayed skill paths.',detail);
       if(obj.parent_object_ids?.length) make('p','Declared parents: '+obj.parent_object_ids.join(', ')+'.',detail);
@@ -615,10 +682,11 @@
       const paths=reg?all.paths:curves,rails=reg?registryRails:sheetRails;
       const surfaces=id=>zones[id].map(key=>rails[key]);
       const hasSurface=id=>surfaces(id).length===2 && surfaces(id).every(rail=>rail?.length);
-      const positioned=(reg||raw?ids:atoms).filter(id=>Object.hasOwn(coordsById,id));
+      const positioned=(reg||raw?ids:atoms).filter(id=>Object.hasOwn(coordsById,id) && !(proposalVisible() && proposalById.has(id)));
       if(!positioned.length) return;
       const sceneCoords=positioned.map(id=>coordsById[id]);
       if(reg && overlay.encoder) for(const id of ids) if(measured.has(id))sceneCoords.push(measured.get(id).aligned);
+      if(proposalVisible() && enabled[0] && (raw || overlay.encoder))for(const item of proposalById.values())sceneCoords.push(raw?item.pc:item.aligned);
       let coords=sceneCoords;
       const focusKey=overlay.focus ? [system.value,region.value,object.value].join('/') : '';
       if(focusKey!==lastFocusKey) { panX=panY=targetPanX=targetPanY=0; lastFocusKey=focusKey; }
@@ -638,6 +706,7 @@
         }
         const support=[...local].filter(id=>positioned.includes(id)).map(id=>coordsById[id]);
         if(reg && overlay.encoder && measured.has(key)) support.push(measured.get(key).aligned);
+        if(proposalVisible() && proposalById.has(key) && (raw || overlay.encoder))support.push(raw?proposalById.get(key).pc:proposalById.get(key).aligned);
         if(support.length) coords=support;
       }
       const mins=[0,1,2].map(k=>Math.min(...coords.map(p=>p[k])));
@@ -771,6 +840,12 @@
         else vector('circle',{cx:x,cy:y,r,...attrs},svg);
         if(active)labelAt(id,[x,y],color);
       }
+      if(proposalVisible() && enabled[0] && (raw || overlay.encoder))for(const item of proposalById.values()) {
+        const [x,y]=project(raw?item.pc:item.aligned),r=item.id===object.value?6:4;
+        vector('polygon',{points:`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`,
+          fill:'#ffe19c',stroke:'#7e5c25','stroke-width':1.5,'data-object':item.id,'data-mark':'proposal-text'},svg);
+        if(item.id===object.value)labelAt(item.id+' · proposed text',[x,y],'#ffe19c');
+      }
       const showGroups=reg && overlay.encoder && overlay.groups && groups;
       if(showGroups) {
         const local=new Set(positioned);
@@ -830,7 +905,8 @@
         vector('circle',{cx,cy,r:8,fill:'none',stroke:'#0a1518','stroke-width':5},foreground);
         vector('circle',{cx,cy,r:8,fill:'none',stroke:'#fff1a9','stroke-width':2.5},foreground);
       }
-      if(level!==undefined && enabled[level] && coordsById[selected])ring(coordsById[selected]);
+      if(proposalVisible() && proposalById.has(selected) && enabled[0] && (raw || overlay.encoder))ring(raw?proposalById.get(selected).pc:proposalById.get(selected).aligned);
+      else if(level!==undefined && enabled[level] && coordsById[selected] && !(proposalVisible() && proposalById.has(selected)))ring(coordsById[selected]);
       const geometryVisible=!raw && (!reg || overlay.geometry);
       if(level===1 && enabled[1] && geometryVisible && rails[selected]?.length) {
         const ids=paths[selected];highlight(ids.map(key=>coordsById[key]));

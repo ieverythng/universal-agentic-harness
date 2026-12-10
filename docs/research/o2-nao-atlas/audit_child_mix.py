@@ -11,7 +11,6 @@ import time
 
 import numpy as np
 
-from build_nao_view import checked, encode
 from check_alignment import fit_similarity, rms
 
 
@@ -111,6 +110,8 @@ def audit(study, vectors, null_count):
 
 
 def main():
+    from build_nao_view import checked, encode
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("html", type=Path)
     parser.add_argument("model", type=Path)
