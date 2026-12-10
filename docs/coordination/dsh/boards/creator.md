@@ -2,6 +2,8 @@
 
 ## Current pointer · 2026-11-26
 
+**DEC10-CANCEL · 2026-12-10 22:40–22:44 UTC — terminal, proposal only.** Inert investigation on private committed SPR03 `c72acb1` copy. Actual public pre-dispatch cancellation retained zero handler calls; the barrier-held active request still fails and records no acknowledgement. Standalone proposal: 20 tests pass, 272 total in the focused admission/budget run. Exact patch SHA-256 `45542b795f90605a582de38f046895e75a771c1305ed8b4c2903719937adb24a`; all 232 committed files unchanged. Native owner proof, real ledger arbitration, and restart remain open; no product integration, physical effects, retry or successor.
+
 **Settled:** NOV26-CATALOG5 updated the modular working record: PR #5 merged, SPR‑02 now first for human review, SPR‑04 still held. Installed record validation and official local gate passed. No plugin restart, index change or provider call.
 
 Canonical ownerboard: this path on `feat/base-implementation-H0`; see [board location rule](<README.md#canonical-location--2026-11-26>). The current round is the dated 26 November record below; older readiness/scope headings are retained history, not a new dispatch. Future owner updates go only to H0, not the main/review copy.

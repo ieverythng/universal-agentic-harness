@@ -49,3 +49,8 @@ changes, Git actions, goal changes or sprint/visual acceptance claims.
 
 - ACK (03:20:21 UTC): three-minute inspection of the paired recorded/fake-owner O1 artifacts and contract; propose a read-only comparison and counterexample. Exact VISUALS preflight confirmed; Cordis, gpt-6.2-sol / medium (named selection only). No product, Explorer, provider or publication work.
 - Terminal: inspected all six rendered traces and their ledgers. Proposed a read-only checkpoint comparison that separates receipt-only normalization refusal, open-at-evidence failure, and explicit terminal acceptance. Native feedback was not captured and latency was not measured. Before/after diagram and counterexample delivered privately; no execution, product writes or jobs.
+
+## 2026-12-10 · DEC10-VIEW
+
+- ACK: bounded Standards/UI review of frozen staged Atlas against main `49c729b`; offline only, private evidence, no candidate or human-worktree writes.
+- Terminal: CHANGES on the Standards/UI axis. Both browser and CLI accept a frame packet that contradicts its own declared parent/child relations. Keyboard focus loss is a separate nit. Offline O1, model-scope and cross-frame controls passed; no production readiness claim. All private browser jobs collected.

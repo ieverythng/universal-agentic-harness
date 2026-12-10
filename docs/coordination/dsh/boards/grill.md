@@ -1,6 +1,16 @@
 # GRILL — DSH ownerboard
 
-## Current pointer · 2026-11-27
+## Current · 2026-12-10
+
+PR #6 landed; [SPR03 #7](https://github.com/ieverythng/universal-agentic-harness/pull/7) is open on `c8c217a` for the owner to merge. The owner explicitly authorized a message-only rewrite on the same branch, including a one-shot pre-push exception. Verified unchanged parent and product tree `40547359`, exact remote message, separate PR title, and successful hosted checks on the new head. The exception does not grant standing permission to bypass hooks. The owner authorizes waking the existing configured project parents for preflight without asking each time; verify live binding before assigning. No change to publication or hardware permissions.
+
+**Atlas:** frozen staged `29010754` and SPR03 merge cleanly in either order; combined source suite 1,170 passed. Standards/UI found divergent forward and inverse catalog declarations; science/spec found unsupported publication citations. Private optional patch fixes both and refreshes the shipped standalone preview. Distinguish offline frame inspection from live host registration, acting-model activations and causal qualification. No edits to the human Atlas checkout.
+
+**SPR04:** private candidate against committed SPR03 now includes two durable public regressions (both red on E, green after fix) and valid control. Actual gate and checked-tree passed at `a7b8022b`; product staging remains held, including the +397 vs +300 production budget. Atlas/SPR04 rehearsal exposed one append-only test conflict; preserving both sets gave 90 passing tests. No product or planning changes on SPR04.
+
+**NAO and P1b:** isolated lease-before-send evidence now includes a durable real ROS goal UUID, feedback, and raw fake result before conversion. Success without a required observable correctly did not close UAH; replay did not dispatch again. No inference/robot/flight or live cancellation claim. Native-plan policy crosswalk remains a fail-closed study. The inert cancellation prototype separates request, acknowledgement and verified settlement; production ledger arbitration, restart and successor qualification remain open. See dated parent receipts; no automatic successor.
+
+## Prior checkpoint · 2026-11-27
 
 **Current:** [SPR‑02 PR #6](https://github.com/ieverythng/universal-agentic-harness/pull/6) is open for human review; its exact pushed head `74f00fe` passed the local gate and the three hosted CI jobs. Flagged the additional lockfile change (`>=3.12` vs package `>=3.10`); do not merge until the owner reviews. SPR‑03 stays untouched until the actual merge.
 

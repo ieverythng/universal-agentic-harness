@@ -42,3 +42,8 @@ was performed. Await a new finite GRILL scope; channel availability grants none.
 
 - ACK 2026-11-26T23:22:30.687Z: scoped read-only FPV P1B cancellation and handoff audit; stop 2026-11-26T23:26:30.687Z. Non-flight contract and test proposal only; no hardware, network, models, repo changes or readiness claim.
 - TERMINAL 2026-11-26T23:24:49.870Z: FPV P1b handoff and exact source pin located. Current pinned UAH owner/reducer reject post-start cancellation; NAO timeout cancellation is a separate transport observation, not settlement. Windows staged state unverified from Linux. Hold until synthetic start/interrupt/acknowledgement/terminal evidence and replay are verified through a reviewed public interface. Private report SHA-256 1fa468e70314dacd088c4efd9442eac68230e0c0a142ff2def0d5382db560458; task 24 completed, no workers or jobs started, no execution or stage. No successor.
+
+## 2026-12-10 · DEC10-ATLAS
+
+- ACK: native steer sent at start of eight-minute window. Science/spec review of frozen tree 29010754 against 49c729b; no source edits, live provider, downloads or publication.
+- TERMINAL 2026-12-10T22:45:43.780Z: DEC10-ATLAS science/spec recommends **CHANGES** at exact 29010754 (62/62 snapshot blobs matched). Current SPR01/02 publication assertions cite historical staging-only evidence; fix the citations, then obtain fresh independent review. Offline controls passed (87 candidate/84 base Python, 3 Node, 3 NumPy plus frozen alignment replay); no live, model, FPV or production qualification. Private report SHA-256 18f701ae91457d8094b4e3ed963e76137d28165f48b7196aab042621c6a75115. Prior RESEARCH author overlap disclosed. Native crosschecks completed; zero jobs; no successor.
