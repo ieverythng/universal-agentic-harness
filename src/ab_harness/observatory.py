@@ -10,6 +10,8 @@ import html
 import json
 from typing import Iterable
 
+from ab_harness.environment import ExecutionReceipt
+from ab_harness.lifecycle import _artifact_id
 from ab_harness.lifecycle import LifecycleLedger
 from ab_harness.lifecycle import TraceEvent
 from ab_harness.operation_edges import OperationEdge
@@ -38,6 +40,19 @@ class ObservatoryTraceStatus(str, Enum):
 
 
 @dataclass(frozen=True)
+class EvidenceView:
+    """Detached owner evidence or refusal facts for one trace."""
+
+    source_event_ids: tuple[str, ...]
+    artifact_refs: tuple[str, ...]
+    payload_json: str
+
+    @property
+    def data(self) -> dict[str, object]:
+        return json.loads(self.payload_json)
+
+
+@dataclass(frozen=True)
 class ObservatoryTraceProjection:
     """One immutable trace view over ordered ledger events."""
 
@@ -52,6 +67,10 @@ class ObservatoryTraceProjection:
     @property
     def failure_stage(self) -> str | None:
         return self.failure_stages[-1] if self.failure_stages else None
+
+    @property
+    def evidence_views(self) -> tuple[EvidenceView, ...]:
+        return _evidence_views(self.events, self.data_label)
 
 
 @dataclass(frozen=True)
@@ -336,6 +355,190 @@ def _project_trace(
         ),
         events=events,
     )
+
+
+def _nonempty_string(value: object) -> bool:
+    return type(value) is str and bool(value.strip())
+
+
+def _same_lineage(left: TraceEvent, right: TraceEvent) -> bool:
+    return all(
+        _nonempty_string(getattr(left, name))
+        and getattr(left, name) == getattr(right, name)
+        for name in ("environment_run_id", "task_id", "trace_id", "operation_id")
+    )
+
+
+def _linked_events(left: TraceEvent, right: TraceEvent) -> bool:
+    if left.event_type != "execution_completed" or right.event_type not in {
+        "evidence_issued", "evidence_rejected"
+    } or left.sequence >= right.sequence or not _same_lineage(left, right):
+        return False
+    first, second = left.data, right.data
+    keys = ("execution_result_id", "execution_lease_id", "object_id", "binding_id", "owner")
+    if any(
+        not _nonempty_string(first.get(key))
+        or first.get(key) != second.get(key)
+        for key in keys
+    ):
+        return False
+    result_id, lease_id = first["execution_result_id"], first["execution_lease_id"]
+    ref_key = "evidence_artifact_id" if right.event_type == "evidence_issued" else "rejection_id"
+    owner_ref = second.get(ref_key)
+    return (
+        result_id in left.artifact_refs
+        and result_id in right.artifact_refs
+        and lease_id in left.artifact_refs
+        and _nonempty_string(owner_ref)
+        and owner_ref in right.artifact_refs
+    )
+
+
+def _receipt_matches(
+    completion: TraceEvent,
+    owner: TraceEvent,
+    receipt: object,
+    version: object,
+    events: tuple[TraceEvent, ...],
+) -> bool:
+    if type(receipt) is not dict or not _nonempty_string(version):
+        return False
+    if receipt.get("schema_version") != version or owner.data.get("receipt_projection_version") != version:
+        return False
+    try:
+        verified = ExecutionReceipt.from_dict(receipt)
+    except (TypeError, ValueError):
+        return False
+    data = completion.data
+    event_identity = ("environment_run_id", "task_id", "trace_id", "operation_id")
+    for key in event_identity:
+        value = getattr(completion, key)
+        if getattr(verified, key) != value or (key in data and data[key] != value):
+            return False
+    if any(
+        getattr(verified, key) != data.get(key)
+        for key in ("execution_result_id", "execution_lease_id", "admission_id")
+    ):
+        return False
+    starts = tuple(
+        event for event in events
+        if event.event_type == "execution_started" and _same_lineage(completion, event)
+    )
+    if len(starts) != 1:
+        return False
+    start = starts[0]
+    if (
+        start.sequence >= completion.sequence
+        or start.data.get("receipt_projection_version") != version
+        or start.data.get("execution_lease_id") != verified.execution_lease_id
+        or verified.execution_lease_id not in start.artifact_refs
+        or "execution_receipt" in start.data
+        or "execution_receipt" in owner.data
+    ):
+        return False
+    evidence, native = verified.evidence, verified.owner_result
+    data = owner.data
+    evidence_id = data.get("evidence_artifact_id")
+    native_ref = data.get("native_evidence_ref")
+    if (
+        not _nonempty_string(evidence_id)
+        or evidence_id not in owner.artifact_refs
+        or evidence_id != _artifact_id("effect-evidence", evidence)
+        or not _nonempty_string(native_ref)
+        or native_ref != native.evidence_ref
+        or native_ref != evidence.evidence_ref
+    ):
+        return False
+    if any(
+        not _nonempty_string(completion.data.get(key))
+        or data.get(key) != completion.data.get(key)
+        or getattr(evidence, key) != completion.data.get(key)
+        for key in ("object_id", "binding_id", "owner")
+    ):
+        return False
+    values = (completion.data.get("succeeded"), data.get("succeeded"), native.succeeded, evidence.succeeded)
+    effects = data.get("observed_effects")
+    return (
+        all(type(value) is bool for value in values)
+        and len(set(values)) == 1
+        and type(effects) is list
+        and all(type(effect) is str for effect in effects)
+        and tuple(effects) == native.observed_effects == evidence.observed_effects
+    )
+
+
+def _has_receipt_marker(completion: TraceEvent, events: tuple[TraceEvent, ...]) -> bool:
+    family = {"execution_started", "execution_completed", "evidence_issued", "evidence_rejected"}
+    return any(
+        event.event_type in family
+        and _same_lineage(completion, event)
+        and ("receipt_projection_version" in event.data or "execution_receipt" in event.data)
+        for event in events
+    )
+
+
+def _evidence_views(
+    events: tuple[TraceEvent, ...], label: ObservatoryDataLabel
+) -> tuple[EvidenceView, ...]:
+    completed = tuple(event for event in events if event.event_type == "execution_completed")
+    owners = tuple(event for event in events if event.event_type in {"evidence_issued", "evidence_rejected"})
+    records, paired = [], set()
+    for done in completed:
+        matches = tuple(event for event in owners if _linked_events(done, event))
+        owner = matches[0] if len(matches) == 1 and sum(_linked_events(other, matches[0]) for other in completed) == 1 else None
+        if owner:
+            paired.add(owner.event_id)
+        records.append((done, owner))
+    records.extend((None, owner) for owner in owners if owner.event_id not in paired)
+    views = []
+    for done, owner in records:
+        completion = done.data if done else {}
+        owner_data = owner.data if owner else {}
+        receipt = completion.get("execution_receipt")
+        version = completion.get("receipt_projection_version")
+        issued = bool(
+            done and owner and owner.event_type == "evidence_issued"
+            and _receipt_matches(done, owner, receipt, version, events)
+        )
+        legacy = bool(
+            done and owner and owner.event_type == "evidence_issued"
+            and "execution_receipt" not in completion
+            and "receipt_projection_version" not in completion
+            and not _has_receipt_marker(done, events)
+        )
+        reasons = owner_data.get("reason_codes")
+        refused = bool(
+            done and owner and owner.event_type == "evidence_rejected"
+            and not any(
+                "execution_receipt" in event.data
+                for event in events
+                if _same_lineage(done, event)
+                and event.event_type in {
+                    "execution_started", "execution_completed", "evidence_issued", "evidence_rejected"
+                }
+            )
+            and "receipt_projection_version" not in completion
+            and "receipt_projection_version" not in owner_data
+            and type(owner_data.get("native_evidence_ref")) is str
+            and type(reasons) is list and reasons
+            and all(type(reason) is str for reason in reasons)
+        )
+        status = "refused" if refused else "issued" if issued or legacy else "incomplete"
+        payload = {
+            "data_label": label.value,
+            "status": status,
+            "native_owner_result": receipt.get("owner_result") if issued else "UNAVAILABLE",
+            "normalized_evidence": receipt.get("evidence") if issued else "UNAVAILABLE",
+            "refusal_facts": owner_data if refused else "UNAVAILABLE",
+            "freshness": {"policy_ref": "UNAVAILABLE", "decision_ref": "UNAVAILABLE"},
+        }
+        sources = tuple(event for event in (done, owner) if event is not None)
+        views.append(EvidenceView(
+            tuple(dict.fromkeys(event.event_id for event in sources)),
+            tuple(dict.fromkeys(ref for event in sources for ref in event.artifact_refs)),
+            json.dumps(payload, allow_nan=False, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
+        ))
+    return tuple(views)
 
 
 def _failure_stage(event: TraceEvent) -> str | None:
@@ -638,12 +841,14 @@ def _render_trace(trace: ObservatoryTraceProjection) -> str:
         else ""
     )
     operation_graph = _render_operation_graph(trace.events)
+    evidence = _render_evidence(trace.evidence_views)
     return """<article class="trace" id="trace-{anchor}" data-status="{status}" data-event-types="{event_types}"
       data-searchable="{searchable}">
       <header><h2>{trace_id}</h2><span class="badge {status}">{status}</span>
         <span class="badge open">{label}</span></header>
       <p>Task <code>{task_id}</code> · Environment <code>{environment_run_id}</code>{failure}</p>
 {operation_graph}
+{evidence}
       {event_cards}
     </article>""".format(
         status=html.escape(trace.status.value),
@@ -656,8 +861,25 @@ def _render_trace(trace: ObservatoryTraceProjection) -> str:
         environment_run_id=html.escape(trace.environment_run_id),
         failure=failure,
         operation_graph=operation_graph,
+        evidence=evidence,
         event_cards=event_cards,
     )
+
+
+def _render_evidence(views: tuple[EvidenceView, ...]) -> str:
+    if not views:
+        return ""
+    rows = "".join(
+        "<details><summary>{status}</summary><p>Source events: {events}</p>"
+        "<p>Artifact references: {refs}</p><pre>{payload}</pre></details>".format(
+            status=html.escape(str(view.data["status"])),
+            events=html.escape(", ".join(view.source_event_ids)),
+            refs=html.escape(", ".join(view.artifact_refs)),
+            payload=html.escape(view.payload_json),
+        )
+        for view in views
+    )
+    return f'<section class="event"><h3>Owner evidence and refusals</h3>{rows}</section>'
 
 
 def _render_operation_graph(events: tuple[TraceEvent, ...]) -> str:
