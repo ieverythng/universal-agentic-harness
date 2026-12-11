@@ -75,6 +75,7 @@ from ab_harness.observatory import ObservatoryDocument
 from ab_harness.observatory import ObservatoryProjection
 from ab_harness.observatory import ObservatoryTraceProjection
 from ab_harness.observatory import ObservatoryTraceStatus
+from ab_harness.observatory_frame import inspect_actor_task_activity, inspect_frame_object
 from ab_harness.observatory import project_observatory
 from ab_harness.observatory import render_observatory
 from ab_harness.operation_edges import OperationEdge
@@ -242,6 +243,8 @@ __all__ = [
     "WorkbenchProtocolDescriptor",
     "WorkbenchProtocolMismatch",
     "WorkbenchRequest",
+    "inspect_actor_task_activity",
+    "inspect_frame_object",
     "project_observatory",
     "render_observatory",
 ]

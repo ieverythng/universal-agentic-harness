@@ -491,3 +491,63 @@ def test_committed_o1_example_matches_recorded_nao_canary():
     assert "Accepted: 1 · Rejected: 1 · Open: 1" in rendered
     assert "semantic_admission" in rendered
     assert "task_acceptance" in rendered
+
+
+def test_host_bound_activity_exposes_only_explicit_actor_task_metadata(tmp_path):
+    from ab_harness import inspect_actor_task_activity
+    from tests.test_model_invocation import _authority, _invocation_fixture, _RecordedProvider
+
+    ledger, _, lease, prompt = _invocation_fixture(tmp_path)
+    task = ledger._test_prompt_source_owner.resolve(
+        prompt.compiled_task_id, lease.agent_id, prompt.frame_id
+    ).compiled_task
+    _authority(
+        ledger, _RecordedProvider(ledger), clock=lambda: "2026-10-04T10:00:02Z"
+    ).invoke(lease, prompt, invocation_id="invocation:o2")
+    result = inspect_actor_task_activity(task=task, ledger=ledger, agent_run_id=lease.agent_run_id)
+    assert [e["event_type"] for e in result["events"]] == [
+        "model_invocation_started", "model_invocation_completed"
+    ]
+    assert all(set(e) == {"event_id", "event_type", "recorded_at"} for e in result["events"])
+    assert inspect_actor_task_activity(task=task, ledger=ledger, agent_run_id="another-actor")["events"] == []
+    with pytest.raises(ValueError, match="does not record"):
+        inspect_actor_task_activity(task=task, ledger=LifecycleLedger(), agent_run_id=lease.agent_run_id)
+
+
+def test_recorded_actor_uses_frame_and_history_to_make_its_next_proposal(tmp_path):
+    from ab_harness import inspect_actor_task_activity, inspect_frame_object
+    from ab_harness.model_invocation import RawModelOutput
+    from tests.test_model_invocation import _authority, _invocation_fixture, _RecordedProvider
+
+    ledger, _, lease, prompt, task = _invocation_fixture(tmp_path, return_compiled=True)
+
+    def now():
+        return "2026-10-04T10:00:02Z"
+
+    _authority(ledger, _RecordedProvider(ledger), clock=now).invoke(
+        lease, prompt, invocation_id="o2:first"
+    )
+    first_completed = ledger.events()[-1]
+    assert first_completed.event_type == "model_invocation_completed"
+
+    class RecordedHistorySelector:
+        def invoke(self, request):
+            assert request.compiled_task_id == task.compiled_task_id
+            frame = inspect_frame_object(task, "write_note")
+            history = inspect_actor_task_activity(
+                task=task, ledger=ledger, agent_run_id=lease.agent_run_id
+            )
+            completed = [e for e in history["events"] if e["event_type"] == "model_invocation_completed"]
+            return {
+                "output_type": "operation",
+                "object_id": frame["object"]["object_id"],
+                "arguments": {"text": completed[-1]["event_id"]},
+            }
+
+    answer = _authority(ledger, RecordedHistorySelector(), clock=now).invoke(
+        lease, prompt, invocation_id="o2:second"
+    )
+    assert answer.output["arguments"] == {"text": first_completed.event_id}
+    reopened = LifecycleLedger(ledger.path)
+    assert RawModelOutput.from_dict(reopened.validated_events()[-1].data) == answer
+    assert not any(e.event_type == "execution_started" for e in reopened.events())

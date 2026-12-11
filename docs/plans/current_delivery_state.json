@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-11-17T16:01:15Z",
+  "asOf": "2026-12-10T23:29:50Z",
   "owner": "GRILL",
   "items": [
     {
@@ -33,22 +33,22 @@
         "stagedPaths": 14
       },
       "committed": {
-        "state": "no",
+        "state": "yes",
         "citation": "docs/coordination/dsh/planning/sprints.md",
-        "owner": "Git observer",
-        "asOf": "2026-11-17T16:01:15Z"
+        "owner": "GitHub pull request record",
+        "asOf": "2026-12-07T21:01:00Z"
       },
       "pushed": {
-        "state": "unknown",
+        "state": "yes",
         "citation": "docs/coordination/dsh/planning/sprints.md",
-        "owner": "publication owner",
-        "asOf": "2026-11-17T16:01:15Z"
+        "owner": "GitHub pull request record",
+        "asOf": "2026-12-07T21:01:00Z"
       },
       "merged": {
-        "state": "unknown",
+        "state": "yes",
         "citation": "docs/coordination/dsh/planning/sprints.md",
-        "owner": "publication owner",
-        "asOf": "2026-11-17T16:01:15Z"
+        "owner": "GitHub pull request record",
+        "asOf": "2026-12-07T21:01:00Z"
       },
       "gateQualification": {
         "state": "no",
@@ -89,22 +89,22 @@
         "stagedPaths": 17
       },
       "committed": {
-        "state": "no",
+        "state": "yes",
         "citation": "docs/coordination/dsh/planning/sprints.md",
-        "owner": "Git observer",
-        "asOf": "2026-11-17T16:01:15Z"
+        "owner": "GitHub pull request record",
+        "asOf": "2026-12-07T21:01:00Z"
       },
       "pushed": {
-        "state": "unknown",
+        "state": "yes",
         "citation": "docs/coordination/dsh/planning/sprints.md",
-        "owner": "publication owner",
-        "asOf": "2026-11-17T16:01:15Z"
+        "owner": "GitHub pull request record",
+        "asOf": "2026-12-07T21:01:00Z"
       },
       "merged": {
-        "state": "unknown",
+        "state": "yes",
         "citation": "docs/coordination/dsh/planning/sprints.md",
-        "owner": "publication owner",
-        "asOf": "2026-11-17T16:01:15Z"
+        "owner": "GitHub pull request record",
+        "asOf": "2026-12-07T21:01:00Z"
       },
       "gateQualification": {
         "state": "no",
@@ -145,22 +145,22 @@
         "stagedPaths": 26
       },
       "committed": {
-        "state": "no",
-        "citation": "docs/coordination/dsh/archive/continuation-20261111-evening/README.md",
+        "state": "yes",
+        "citation": "docs/coordination/dsh/planning/sprints.md",
         "owner": "Git observer",
-        "asOf": "2026-11-17T16:01:15Z"
+        "asOf": "2026-12-10T23:29:50Z"
       },
       "pushed": {
-        "state": "unknown",
-        "citation": "docs/coordination/dsh/archive/continuation-20261111-evening/README.md",
+        "state": "yes",
+        "citation": "docs/coordination/dsh/planning/sprints.md",
         "owner": "publication owner",
-        "asOf": "2026-11-17T16:01:15Z"
+        "asOf": "2026-12-10T23:29:50Z"
       },
       "merged": {
-        "state": "unknown",
-        "citation": "docs/coordination/dsh/archive/continuation-20261111-evening/README.md",
+        "state": "yes",
+        "citation": "docs/coordination/dsh/planning/sprints.md",
         "owner": "publication owner",
-        "asOf": "2026-11-17T16:01:15Z"
+        "asOf": "2026-12-10T23:29:50Z"
       },
       "gateQualification": {
         "state": "no",

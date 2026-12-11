@@ -21,7 +21,8 @@ generated HTML companions; regenerate them after canonical edits.
 - [Neural Workbench integration](architecture/neural_workbench_adaptive_ab_harness.md):
   H3+ adaptive search and quarantined promotion.
 - [Observatory contract](architecture/observatory_contract.md): O1 read-only
-  projection and O2 interaction boundary.
+  projection and the host contract for scoped agent history.
+- [Observatory O2 Atlas](research/o2-nao-atlas/index.html) and [terminal inspection guide](research/o2-nao-atlas/README.md) for the NAO study and portable catalog exports.
 - [Watson inference seams](architecture/watson_inference_seams.md): local
   inference integration constraints.
 - [Semantic object and binding decision](architecture/decisions/0001-semantic-objects-and-shadow-first-bindings.md).

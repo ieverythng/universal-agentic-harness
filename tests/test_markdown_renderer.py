@@ -153,7 +153,7 @@ def test_uah_tracker_rejects_duplicate_ids_unsupported_states_and_untrusted_urls
         )
 
 
-def test_masterplan_has_pr_cards_ten_sprints_crosswalk_and_scoped_assets():
+def test_masterplan_has_pr_cards_sprints_crosswalk_and_scoped_assets():
     import json
 
     from scripts.render_markdown_html import render_markdown
@@ -165,27 +165,25 @@ def test_masterplan_has_pr_cards_ten_sprints_crosswalk_and_scoped_assets():
     data = json.loads(block)
     records = data["items"]
 
-    assert [record["id"] for record in records] == [
-        "PR #1",
-        "PR2 branch",
-        *[f"SPR-{number:02d}" for number in range(1, 11)],
+    by_id = {record["id"]: record for record in records}
+    assert list(by_id)[:1] == ["O2 Atlas"]
+    assert [r["id"] for r in records if r["kind"] == "sprint"] == [
+        f"SPR-{number:02d}" for number in (*range(1, 11), 12)
     ]
-    assert records[0]["state"] == "Closed"
-    assert records[0]["url"].endswith("/pull/1")
-    assert records[1]["state"] == "Open"
-    assert any(
-        detail["label"] == "GitHub PR state"
-        and detail["value"] == "No PR opened"
-        for detail in records[1]["details"]
-    )
-    sprints = records[2:]
-    assert all(record["state"] == "Draft" for record in sprints)
-    assert "blocked on predecessors" in data["snapshot_note"]
-    assert "unauthorized for execution" in data["snapshot_note"]
+    for key, number in (("PR #1", 1), ("PR #2", 2), ("PR #3", 3), ("PR #4", 4),
+                        ("SPR-01", 5), ("SPR-02", 6), ("SPR-03", 7)):
+        assert by_id[key]["state"] == "Closed"
+        assert by_id[key]["url"].endswith(f"/pull/{number}")
+    atlas = by_id["O2 Atlas"]
+    assert atlas["state"] == "Open"
+    assert "/commit/" in atlas["url"]
+    assert "No pull request observed" in str(atlas["details"])
 
-    spr08 = next(record for record in sprints if record["id"] == "SPR-08")
+    assert "codex/sprint-12-observatory-export" in str(by_id["SPR-12"]["details"])
+
+    spr08 = by_id["SPR-08"]
     assert "adfcb269" in str(spr08["details"])
-    spr10 = next(record for record in sprints if record["id"] == "SPR-10")
+    spr10 = by_id["SPR-10"]
     assert "separate planning repository" in str(spr10["details"])
     assert "ae4a0eef" in str(spr10["details"])
     assert "Neural-Wokbench" in str(spr10["details"])
@@ -209,13 +207,13 @@ def test_masterplan_has_pr_cards_ten_sprints_crosswalk_and_scoped_assets():
         assert workpackage in markdown
 
     _, body = render_markdown(markdown)
-    assert body.count('class="tracker-card"') == 12
-    assert '12 records</p>' in body
+    assert body.count('class="tracker-card"') == len(records)
+    assert f'{len(records)} records</p>' in body
     assert '12 delivery records</p>' not in body
     assert '<label>Delivery status<select' in body
     assert 'Observed GitHub PR state and H-gate qualification are separate facts.' in body
     assert "PR #1" in body
-    assert "No PR opened" in body
+    assert "No pull request observed" in body
 
     rendered = render_agentic_harness_docs.rendered_html(
         Path("plans/universal_agentic_harness_masterplan")

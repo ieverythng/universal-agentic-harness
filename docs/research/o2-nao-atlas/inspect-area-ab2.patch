@@ -1,0 +1,22 @@
+--- a/src/skill_common/skill_common/defaults/ab_registry.json
++++ b/src/skill_common/skill_common/defaults/ab_registry.json
+@@ -1994,7 +1994,7 @@
+     },
+     {
+       "object_id": "inspect_area",
+-      "ab_level": 1,
++      "ab_level": 2,
+       "kind": "skill",
+       "category": "perception",
+       "aliases": [
+@@ -2055,8 +2055,8 @@
+         "runtime_callable": true,
+         "decomposition": {
+           "max_depth": -1,
+-          "policy": "ab1_composite_skill",
+-          "notes": "Composite fake-skill experiment: area inspection combines navigation, fresh scan, target evidence, and grounded report."
++          "policy": "ab2_composite_skill",
++          "notes": "Composite fake-skill experiment: area inspection composes the declared AB1 skills for navigation, fresh scan, target evidence, and grounded report."
+         },
+         "uncertainty_terms": [
+           "area_ambiguity",

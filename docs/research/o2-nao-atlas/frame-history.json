@@ -1,0 +1,42 @@
+{
+  "study_sha256": "30247904305d2d2b6e5df12a1f82de410f55410fdf4f5923ae00f054e84b6f6d",
+  "revisions": [
+    {
+      "id": "ab_nao_frame_v1.0",
+      "parent": null,
+      "registry_sha256": "d281dca5f52c15859622edcffc94e807a489491a1227f46236eaba3ce7430460",
+      "status": "pinned",
+      "changes": []
+    },
+    {
+      "id": "ab_nao_frame_v1.1",
+      "parent": "ab_nao_frame_v1.0",
+      "registry_sha256": "640fb85861f9e03eb2e52d7d94bda9580641fa3a3b65498c975d452597f1c2fa",
+      "status": "preview",
+      "changes": [
+        {
+          "object_id": "bring_object",
+          "from_level": 1,
+          "to_level": 2,
+          "reason": "Represent the existing delivery composition one level above its four declared AB1 skill members; preserve its AB0 evidence dependency.",
+          "patch": "bring-object-ab2.patch"
+        }
+      ]
+    },
+    {
+      "id": "ab_nao_frame_v1.2",
+      "parent": "ab_nao_frame_v1.1",
+      "registry_sha256": "0b0ae7d06defb869e5a2e1795e85b4e0008e2e4834655443fe68b6b9d48846df",
+      "status": "preview",
+      "changes": [
+        {
+          "object_id": "inspect_area",
+          "from_level": 1,
+          "to_level": 2,
+          "reason": "Represent area inspection as a composition of its declared AB1 navigation, scan, find, and reporting members; preserve its direct AB0 navigation-goal dependency.",
+          "patch": "inspect-area-ab2.patch"
+        }
+      ]
+    }
+  ]
+}

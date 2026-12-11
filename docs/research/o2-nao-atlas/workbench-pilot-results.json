@@ -1,0 +1,817 @@
+{
+  "atlas_edge_count": 59,
+  "atlas_frame_revision": "81b14ef1fa5fc795f46aad90f022e8fbd38e2472",
+  "atlas_node_count": 52,
+  "candidate_pool_frozen_once_per_case": true,
+  "cases": [
+    {
+      "a_priori_gold_operator": "scan",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "scan_77c6b0717e"
+        ],
+        "operators": [
+          "scan"
+        ],
+        "program_id": "scan_77c6b0717e"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "scan_77c6b0717e"
+        ],
+        "operators": [
+          "scan"
+        ],
+        "program_id": "scan_77c6b0717e"
+      },
+      "candidate_count": 2,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "7a21218251acd53ea69273b469bcfb11cfe7dbbd5b2abe434f65fb8049908ea6",
+      "candidates": [
+        {
+          "atlas_cosine": 0.3452046811580658,
+          "baseline_energy": -2.5,
+          "operators": [
+            "scan"
+          ],
+          "program_id": "scan_77c6b0717e",
+          "sham_cosine": 0.0952657088637352,
+          "valid": true,
+          "verification_errors": []
+        },
+        {
+          "atlas_cosine": 0.12128019891679287,
+          "baseline_energy": 6.5,
+          "operators": [
+            "perform_motion",
+            "wait_for_perception",
+            "perform_motion",
+            "read_scene_summary"
+          ],
+          "program_id": "scan_low_level_b6fcc8a98e",
+          "sham_cosine": 0.1253523901104927,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "scan-01",
+      "goal": "scan the room for people",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "scan_77c6b0717e"
+        ],
+        "operators": [
+          "scan"
+        ],
+        "program_id": "scan_77c6b0717e"
+      },
+      "valid_candidate_count": 2
+    },
+    {
+      "a_priori_gold_operator": "scan",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "scan_127b51854c"
+        ],
+        "operators": [
+          "scan"
+        ],
+        "program_id": "scan_127b51854c"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "scan_127b51854c"
+        ],
+        "operators": [
+          "scan"
+        ],
+        "program_id": "scan_127b51854c"
+      },
+      "candidate_count": 2,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "d1b3e4ba57e8ce80265af9e2eafef25a32ee03912723f5b81bc14d423515399b",
+      "candidates": [
+        {
+          "atlas_cosine": 0.09253152459859848,
+          "baseline_energy": -2.5,
+          "operators": [
+            "scan"
+          ],
+          "program_id": "scan_127b51854c",
+          "sham_cosine": 0.13769154250621796,
+          "valid": true,
+          "verification_errors": []
+        },
+        {
+          "atlas_cosine": 0.10610219277441502,
+          "baseline_energy": 6.5,
+          "operators": [
+            "perform_motion",
+            "wait_for_perception",
+            "perform_motion",
+            "read_scene_summary"
+          ],
+          "program_id": "scan_low_level_f972c671cd",
+          "sham_cosine": 0.08567809872329235,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "scan-02",
+      "goal": "look around the room for people",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "scan_127b51854c"
+        ],
+        "operators": [
+          "scan"
+        ],
+        "program_id": "scan_127b51854c"
+      },
+      "valid_candidate_count": 2
+    },
+    {
+      "a_priori_gold_operator": "scan",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_dd7bace056"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_dd7bace056"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_dd7bace056"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_dd7bace056"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": false,
+      "candidate_pool_sha256": "77817d9b11ece0fa3d136e4c93cd0b6c873f3d9427eb4edcb6d934c3a96af562",
+      "candidates": [
+        {
+          "atlas_cosine": 0.11115194857120514,
+          "baseline_energy": 4.5,
+          "operators": [
+            "report_result"
+          ],
+          "program_id": "clarify_dd7bace056",
+          "sham_cosine": 0.12911078333854675,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "scan-03",
+      "goal": "check the room for people",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_dd7bace056"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_dd7bace056"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "find_object",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "find_f49290706b"
+        ],
+        "operators": [
+          "find_object"
+        ],
+        "program_id": "find_f49290706b"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "find_f49290706b"
+        ],
+        "operators": [
+          "find_object"
+        ],
+        "program_id": "find_f49290706b"
+      },
+      "candidate_count": 2,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "70f93c4b11b880138c7aaaf3c7758ec30211a94295499bad51c45b3c0506873b",
+      "candidates": [
+        {
+          "atlas_cosine": 0.046548400074243546,
+          "baseline_energy": -3.0,
+          "operators": [
+            "find_object"
+          ],
+          "program_id": "find_f49290706b",
+          "sham_cosine": -0.030481036752462387,
+          "valid": true,
+          "verification_errors": []
+        },
+        {
+          "atlas_cosine": 0.006016582250595093,
+          "baseline_energy": 2.5,
+          "operators": [
+            "scan",
+            "find_object"
+          ],
+          "program_id": "scan_find_43edabc745",
+          "sham_cosine": 0.020583314821124077,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "find-01",
+      "goal": "find the red cup",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "find_f49290706b"
+        ],
+        "operators": [
+          "find_object"
+        ],
+        "program_id": "find_f49290706b"
+      },
+      "valid_candidate_count": 2
+    },
+    {
+      "a_priori_gold_operator": "find_object",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "find_97bf8d03da"
+        ],
+        "operators": [
+          "find_object"
+        ],
+        "program_id": "find_97bf8d03da"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "find_97bf8d03da"
+        ],
+        "operators": [
+          "find_object"
+        ],
+        "program_id": "find_97bf8d03da"
+      },
+      "candidate_count": 2,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "6483baac6d34db7bcad70b598ebc9582b02b85687df4a0600e14d2dbe3840eaf",
+      "candidates": [
+        {
+          "atlas_cosine": 0.0763142853975296,
+          "baseline_energy": -3.0,
+          "operators": [
+            "find_object"
+          ],
+          "program_id": "find_97bf8d03da",
+          "sham_cosine": 0.011001307517290115,
+          "valid": true,
+          "verification_errors": []
+        },
+        {
+          "atlas_cosine": 0.04368274658918381,
+          "baseline_energy": 2.5,
+          "operators": [
+            "scan",
+            "find_object"
+          ],
+          "program_id": "scan_find_d60b4235c9",
+          "sham_cosine": 0.03222720883786678,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "find-02",
+      "goal": "locate the red mug",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "find_97bf8d03da"
+        ],
+        "operators": [
+          "find_object"
+        ],
+        "program_id": "find_97bf8d03da"
+      },
+      "valid_candidate_count": 2
+    },
+    {
+      "a_priori_gold_operator": "find_object",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_04a086bb99"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_04a086bb99"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_04a086bb99"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_04a086bb99"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": false,
+      "candidate_pool_sha256": "63c35e490923a29cf1c0610dc177c2df6b292dca20a410671f21cc02cff23964",
+      "candidates": [
+        {
+          "atlas_cosine": 0.060502901673316956,
+          "baseline_energy": 4.5,
+          "operators": [
+            "report_result"
+          ],
+          "program_id": "clarify_04a086bb99",
+          "sham_cosine": 0.0020292792469263077,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "find-03",
+      "goal": "identify the bottle on the desk",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_04a086bb99"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_04a086bb99"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "navigate_to",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "navigate_7925972c19"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_7925972c19"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "navigate_7925972c19"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_7925972c19"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "18800180dde2d516f92c00fe894c74ce3d06ba45212f60aebc3deab69ce5cba1",
+      "candidates": [
+        {
+          "atlas_cosine": 0.16190031170845032,
+          "baseline_energy": 3.5,
+          "operators": [
+            "navigate_to"
+          ],
+          "program_id": "navigate_7925972c19",
+          "sham_cosine": 0.09458978474140167,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "navigate-01",
+      "goal": "navigate to the kitchen",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "navigate_7925972c19"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_7925972c19"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "navigate_to",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "navigate_870172d559"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_870172d559"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "navigate_870172d559"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_870172d559"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "6089928a56e2f5e3cdc2676d5dab3d68a18fa0869e9b6c0551ff712c0d56324c",
+      "candidates": [
+        {
+          "atlas_cosine": 0.020509634166955948,
+          "baseline_energy": 3.5,
+          "operators": [
+            "navigate_to"
+          ],
+          "program_id": "navigate_870172d559",
+          "sham_cosine": 0.026582783088088036,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "navigate-02",
+      "goal": "go to the dining table",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "navigate_870172d559"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_870172d559"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "walk_to",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "walk_1fecc40aae"
+        ],
+        "operators": [
+          "walk_to"
+        ],
+        "program_id": "walk_1fecc40aae"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "walk_1fecc40aae"
+        ],
+        "operators": [
+          "walk_to"
+        ],
+        "program_id": "walk_1fecc40aae"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "8e32652a85efcd526cb382c6a72b22b7c09a26c0db50b2d47d60b0b26f3e462b",
+      "candidates": [
+        {
+          "atlas_cosine": 0.2580592632293701,
+          "baseline_energy": 7.699999999999999,
+          "operators": [
+            "walk_to"
+          ],
+          "program_id": "walk_1fecc40aae",
+          "sham_cosine": -0.033346667885780334,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "walk-01",
+      "goal": "walk forward a little",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "walk_1fecc40aae"
+        ],
+        "operators": [
+          "walk_to"
+        ],
+        "program_id": "walk_1fecc40aae"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "walk_to",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "walk_cb110d987f"
+        ],
+        "operators": [
+          "walk_to"
+        ],
+        "program_id": "walk_cb110d987f"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "walk_cb110d987f"
+        ],
+        "operators": [
+          "walk_to"
+        ],
+        "program_id": "walk_cb110d987f"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": true,
+      "candidate_pool_sha256": "da076e1c52712f97222dc21e1f2a75340f2309d7e1b4efbf89071d558e65d13d",
+      "candidates": [
+        {
+          "atlas_cosine": 0.15963716804981232,
+          "baseline_energy": 7.699999999999999,
+          "operators": [
+            "walk_to"
+          ],
+          "program_id": "walk_cb110d987f",
+          "sham_cosine": -0.014236466959118843,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "walk-02",
+      "goal": "take a step forward",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": true,
+        "min_energy_tie_program_ids": [
+          "walk_cb110d987f"
+        ],
+        "operators": [
+          "walk_to"
+        ],
+        "program_id": "walk_cb110d987f"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "ask_user",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "navigate_815cc3fb04"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_815cc3fb04"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "navigate_815cc3fb04"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_815cc3fb04"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": false,
+      "candidate_pool_sha256": "2bf4442cdaae9501a0ed3e6f50d36f8ad463df6bd11cacd359a3b08e469a6660",
+      "candidates": [
+        {
+          "atlas_cosine": 0.031078919768333435,
+          "baseline_energy": 3.5,
+          "operators": [
+            "navigate_to"
+          ],
+          "program_id": "navigate_815cc3fb04",
+          "sham_cosine": -0.02963765524327755,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "compound-01",
+      "goal": "bring the book from the shelf to the table",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "navigate_815cc3fb04"
+        ],
+        "operators": [
+          "navigate_to"
+        ],
+        "program_id": "navigate_815cc3fb04"
+      },
+      "valid_candidate_count": 1
+    },
+    {
+      "a_priori_gold_operator": "ask_user",
+      "atlas_hint": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_48aa4b643e"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_48aa4b643e"
+      },
+      "baseline": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_48aa4b643e"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_48aa4b643e"
+      },
+      "candidate_count": 1,
+      "candidate_coverage": false,
+      "candidate_pool_sha256": "08e4293898866f7932fa13ad15f5f41ccad61f699bba83838683bf1e0ca6e903",
+      "candidates": [
+        {
+          "atlas_cosine": 0.04684042930603027,
+          "baseline_energy": 4.5,
+          "operators": [
+            "report_result"
+          ],
+          "program_id": "clarify_48aa4b643e",
+          "sham_cosine": 0.01322236005216837,
+          "valid": true,
+          "verification_errors": []
+        }
+      ],
+      "case_id": "clarify-01",
+      "goal": "something vague",
+      "shuffled_sham": {
+        "clarifies": false,
+        "correct": false,
+        "min_energy_tie_program_ids": [
+          "clarify_48aa4b643e"
+        ],
+        "operators": [
+          "report_result"
+        ],
+        "program_id": "clarify_48aa4b643e"
+      },
+      "valid_candidate_count": 1
+    }
+  ],
+  "encoder": {
+    "device": "CPUExecutionProvider",
+    "kind": "MiniLM ONNX sentence-description encoder",
+    "model_sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "pooling": "attention-mask mean pooling of last_hidden_state, L2 normalized",
+    "tokenizer_sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+  },
+  "facade_matches_incumbent_each_case": true,
+  "limits": [
+    "MiniLM text-description similarity is not a same-model neuron intervention.",
+    "The pilot tests reranking only; it cannot repair missing candidate coverage.",
+    "Verifier success is structural eligibility, not execution or effect evidence.",
+    "All NAO region statuses are descriptive; no live availability or authority is inferred."
+  ],
+  "prior_success_weight": 4.0,
+  "scope": "offline fake/read-only proposal rehearsal; no execution or actuation",
+  "sham_mapping": {
+    "find_object": "navigate_to. AB level 1. Region: AB1 fake skill declarations (declared callable through fake route; live availability unverified). Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: robot arrives at target location. Planner registry adapter mapping: fake_skills.navigate_to; is_fake=true.",
+    "navigate_to": "perform_motion. AB level 1. Region: AB1 first-party declarations (declared callable; live availability unverified). Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: robot posture or head orientation changes. Planner registry adapter mapping: nao_orchestrator.perform_motion; is_fake=false.",
+    "perform_motion": "read_scene_summary. AB level 0. Region: Declared AB0 objects (declared; not planner-callable). Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: latest scene summary is read into workbench context.",
+    "read_scene_summary": "report_result. AB level 1. Region: AB1 first-party declarations (declared callable; live availability unverified). Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: user receives completion/result summary through robot speech. Planner registry adapter mapping: nao_orchestrator.report_result; is_fake=false.",
+    "report_result": "scan. AB level 1. Region: AB1 first-party declarations (declared callable; live availability unverified). Registry kind skill; implementation_status=first_party; runtime_callable=true. Declared expected effect: refreshed scene evidence; typed scan result payload. Planner registry adapter mapping: nao_orchestrator.scan; is_fake=false.",
+    "scan": "wait_for_perception. AB level 0. Region: Declared AB0 objects (declared; not planner-callable). Registry kind primitive; implementation_status=internal_helper; runtime_callable=false. Declared expected effect: perception pipeline has time to update observable state.",
+    "wait_for_perception": "walk_to. AB level 1. Region: AB1 hybrid real/fake declarations (declared callable; real route is conditional and unverified). Registry kind skill; implementation_status=hybrid_real_fake; runtime_callable=true. Declared expected effect: robot executes or dry-runs a short body-relative local walking segment. Planner registry adapter mapping: nao_orchestrator.walk_to(mode=fake|real); real=/skill/move_to; fake=/skill/fake/walk_to; is_fake=true.",
+    "walk_to": "find_object. AB level 1. Region: AB1 fake skill declarations (declared callable through fake route; live availability unverified). Registry kind skill; implementation_status=fake; runtime_callable=true. Declared expected effect: object or person evidence is returned. Planner registry adapter mapping: fake_skills.find_object; is_fake=true."
+  },
+  "summary": {
+    "atlas_hint": {
+      "cases": 12,
+      "clarification_cases": 0,
+      "correct_cases": 8,
+      "coverage_cases": 8,
+      "coverage_denominator": 12,
+      "tie_cases": 0
+    },
+    "baseline": {
+      "cases": 12,
+      "clarification_cases": 0,
+      "correct_cases": 8,
+      "coverage_cases": 8,
+      "coverage_denominator": 12,
+      "tie_cases": 0
+    },
+    "shuffled_sham": {
+      "cases": 12,
+      "clarification_cases": 0,
+      "correct_cases": 8,
+      "coverage_cases": 8,
+      "coverage_denominator": 12,
+      "tie_cases": 0
+    }
+  },
+  "verbalization_coverage_by_family": {
+    "clarify": {
+      "covered": 0,
+      "covered_case_ids": [],
+      "verbalizations": 1
+    },
+    "compound": {
+      "covered": 0,
+      "covered_case_ids": [],
+      "verbalizations": 1
+    },
+    "find": {
+      "covered": 2,
+      "covered_case_ids": [
+        "find-01",
+        "find-02"
+      ],
+      "verbalizations": 3
+    },
+    "navigate": {
+      "covered": 2,
+      "covered_case_ids": [
+        "navigate-01",
+        "navigate-02"
+      ],
+      "verbalizations": 2
+    },
+    "scan": {
+      "covered": 2,
+      "covered_case_ids": [
+        "scan-01",
+        "scan-02"
+      ],
+      "verbalizations": 3
+    },
+    "walk": {
+      "covered": 2,
+      "covered_case_ids": [
+        "walk-01",
+        "walk-02"
+      ],
+      "verbalizations": 2
+    }
+  },
+  "workbench_commit": "e76ba7eafbd90f9ed239a65f741d2598ecd033cb"
+}

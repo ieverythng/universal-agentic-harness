@@ -1,0 +1,542 @@
+{
+  "schema_version": "uah.observatory_projection/v1",
+  "data_label": "synthetic",
+  "provenance": "synthetic fixture projected through verified-main Observatory O1 public API; no ledger or owner packet",
+  "environment_runs": [
+    {
+      "environment_run_id": "environment-run:fixture:quiet-room",
+      "tasks": [
+        {
+          "task_id": "task:fixture:locate-card",
+          "traces": [
+            {
+              "trace_id": "trace:fixture:locate-card",
+              "status": "accepted",
+              "data_label": "synthetic",
+              "failure_stages": [],
+              "events": [
+                {
+                  "event_id": "trace-event:sha256:3b01678ea406a9c4ccfd9352dc979eeba8db9cf0540183cac83b75fc28141e7e",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 3,
+                  "commit_id": "commit:fixture:003",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:03Z",
+                  "event_type": "task_started",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:locate-card",
+                  "trace_id": "trace:fixture:locate-card",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/003"
+                  ],
+                  "data_json": "{\"request\":\"locate a paper card on a demo table\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:planner"
+                },
+                {
+                  "event_id": "trace-event:sha256:a471bcd332be7303fb3e36e6230aaa9d80745e97115b90eb7aa82fc7d67dea73",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 4,
+                  "commit_id": "commit:fixture:004",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:04Z",
+                  "event_type": "task_compiled",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:locate-card",
+                  "trace_id": "trace:fixture:locate-card",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/004"
+                  ],
+                  "data_json": "{\"compiled_task_id\":\"fixture:compiled:1\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:planner"
+                },
+                {
+                  "event_id": "trace-event:sha256:bc1a93654176c7257ca6e57c7693a5f172a08820593982b50a51cfcd1e5fed6d",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 5,
+                  "commit_id": "commit:fixture:005",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:05Z",
+                  "event_type": "semantic_admission_accepted",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:locate-card",
+                  "trace_id": "trace:fixture:locate-card",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/005"
+                  ],
+                  "data_json": "{\"admission_id\":\"fixture:admission:1\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:planner"
+                },
+                {
+                  "event_id": "trace-event:sha256:e8a55232ceeb61abcdbc561f9d6b95b31204af7f8e6f33a1114f3c147ee839be",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 6,
+                  "commit_id": "commit:fixture:006",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:06Z",
+                  "event_type": "execution_started",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:locate-card",
+                  "trace_id": "trace:fixture:locate-card",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/006"
+                  ],
+                  "data_json": "{\"operation_id\":\"fixture:operation:1\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:worker"
+                },
+                {
+                  "event_id": "trace-event:sha256:7844295c67521f6811b2ddbd206f764c0527ce6a43e5bf041ab00ae7d290d86b",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 7,
+                  "commit_id": "commit:fixture:007",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:07Z",
+                  "event_type": "terminal_task_accepted",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:locate-card",
+                  "trace_id": "trace:fixture:locate-card",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/007"
+                  ],
+                  "data_json": "{\"acceptance_id\":\"fixture:acceptance:1\",\"status\":\"accepted\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:worker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "task:fixture:blocked-request",
+          "traces": [
+            {
+              "trace_id": "trace:fixture:blocked-request",
+              "status": "open",
+              "data_label": "synthetic",
+              "failure_stages": [
+                "semantic_admission"
+              ],
+              "events": [
+                {
+                  "event_id": "trace-event:sha256:b8e44afc992e72e82158326fcf55bfc2937d12a386ef1e7d3df0fde0e9167c08",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 8,
+                  "commit_id": "commit:fixture:008",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:08Z",
+                  "event_type": "task_started",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:blocked-request",
+                  "trace_id": "trace:fixture:blocked-request",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/008"
+                  ],
+                  "data_json": "{\"request\":\"inspect an unspecified demo object\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:planner"
+                },
+                {
+                  "event_id": "trace-event:sha256:8f9d99359e904823748cd78947a2e91d724d994a8590dd5221bc695129f930f9",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 9,
+                  "commit_id": "commit:fixture:009",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:09Z",
+                  "event_type": "semantic_admission_rejected",
+                  "environment_run_id": "environment-run:fixture:quiet-room",
+                  "task_id": "task:fixture:blocked-request",
+                  "trace_id": "trace:fixture:blocked-request",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/009"
+                  ],
+                  "data_json": "{\"reason_code\":\"fixture.unspecified_target\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:planner"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "agent_runs": [
+        {
+          "agent_run_id": "agent-run:fixture:planner",
+          "events": [
+            {
+              "event_id": "trace-event:sha256:2e8115f95548580e4a32910b25d54dec99db55d54951d44003bccfc9a96174ed",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 1,
+              "commit_id": "commit:fixture:001",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:01Z",
+              "event_type": "agent_run_ready",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": null,
+              "trace_id": null,
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/001"
+              ],
+              "data_json": "{\"note\":\"synthetic fixture only\",\"role\":\"planner\"}",
+              "event_scope": "agent",
+              "agent_run_id": "agent-run:fixture:planner"
+            },
+            {
+              "event_id": "trace-event:sha256:3b01678ea406a9c4ccfd9352dc979eeba8db9cf0540183cac83b75fc28141e7e",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 3,
+              "commit_id": "commit:fixture:003",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:03Z",
+              "event_type": "task_started",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:locate-card",
+              "trace_id": "trace:fixture:locate-card",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/003"
+              ],
+              "data_json": "{\"request\":\"locate a paper card on a demo table\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:planner"
+            },
+            {
+              "event_id": "trace-event:sha256:a471bcd332be7303fb3e36e6230aaa9d80745e97115b90eb7aa82fc7d67dea73",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 4,
+              "commit_id": "commit:fixture:004",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:04Z",
+              "event_type": "task_compiled",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:locate-card",
+              "trace_id": "trace:fixture:locate-card",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/004"
+              ],
+              "data_json": "{\"compiled_task_id\":\"fixture:compiled:1\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:planner"
+            },
+            {
+              "event_id": "trace-event:sha256:bc1a93654176c7257ca6e57c7693a5f172a08820593982b50a51cfcd1e5fed6d",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 5,
+              "commit_id": "commit:fixture:005",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:05Z",
+              "event_type": "semantic_admission_accepted",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:locate-card",
+              "trace_id": "trace:fixture:locate-card",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/005"
+              ],
+              "data_json": "{\"admission_id\":\"fixture:admission:1\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:planner"
+            },
+            {
+              "event_id": "trace-event:sha256:b8e44afc992e72e82158326fcf55bfc2937d12a386ef1e7d3df0fde0e9167c08",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 8,
+              "commit_id": "commit:fixture:008",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:08Z",
+              "event_type": "task_started",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:blocked-request",
+              "trace_id": "trace:fixture:blocked-request",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/008"
+              ],
+              "data_json": "{\"request\":\"inspect an unspecified demo object\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:planner"
+            },
+            {
+              "event_id": "trace-event:sha256:8f9d99359e904823748cd78947a2e91d724d994a8590dd5221bc695129f930f9",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 9,
+              "commit_id": "commit:fixture:009",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:09Z",
+              "event_type": "semantic_admission_rejected",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:blocked-request",
+              "trace_id": "trace:fixture:blocked-request",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/009"
+              ],
+              "data_json": "{\"reason_code\":\"fixture.unspecified_target\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:planner"
+            }
+          ]
+        },
+        {
+          "agent_run_id": "agent-run:fixture:worker",
+          "events": [
+            {
+              "event_id": "trace-event:sha256:868f0a33d9896971bdc5f88e14259175e2eded24108c5f4a82bf66cee520170c",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 2,
+              "commit_id": "commit:fixture:002",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:02Z",
+              "event_type": "agent_run_ready",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": null,
+              "trace_id": null,
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/002"
+              ],
+              "data_json": "{\"note\":\"synthetic fixture only\",\"role\":\"worker\"}",
+              "event_scope": "agent",
+              "agent_run_id": "agent-run:fixture:worker"
+            },
+            {
+              "event_id": "trace-event:sha256:e8a55232ceeb61abcdbc561f9d6b95b31204af7f8e6f33a1114f3c147ee839be",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 6,
+              "commit_id": "commit:fixture:006",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:06Z",
+              "event_type": "execution_started",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:locate-card",
+              "trace_id": "trace:fixture:locate-card",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/006"
+              ],
+              "data_json": "{\"operation_id\":\"fixture:operation:1\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:worker"
+            },
+            {
+              "event_id": "trace-event:sha256:7844295c67521f6811b2ddbd206f764c0527ce6a43e5bf041ab00ae7d290d86b",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 7,
+              "commit_id": "commit:fixture:007",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:07Z",
+              "event_type": "terminal_task_accepted",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": "task:fixture:locate-card",
+              "trace_id": "trace:fixture:locate-card",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/007"
+              ],
+              "data_json": "{\"acceptance_id\":\"fixture:acceptance:1\",\"status\":\"accepted\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:worker"
+            }
+          ]
+        },
+        {
+          "agent_run_id": "agent-run:fixture:observer",
+          "events": [
+            {
+              "event_id": "trace-event:sha256:16a3dacbea8baa787bdc05e66418d282d9692c7e5aad928b99764ca773b36804",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 10,
+              "commit_id": "commit:fixture:010",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:10Z",
+              "event_type": "agent_run_ready",
+              "environment_run_id": "environment-run:fixture:quiet-room",
+              "task_id": null,
+              "trace_id": null,
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/010"
+              ],
+              "data_json": "{\"note\":\"actor-only event; no task identity\",\"role\":\"observer\"}",
+              "event_scope": "agent",
+              "agent_run_id": "agent-run:fixture:observer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "environment_run_id": "environment-run:fixture:workshop",
+      "tasks": [
+        {
+          "task_id": "task:fixture:alternate-view",
+          "traces": [
+            {
+              "trace_id": "trace:fixture:alternate-view",
+              "status": "open",
+              "data_label": "synthetic",
+              "failure_stages": [],
+              "events": [
+                {
+                  "event_id": "trace-event:sha256:b1e26896db965ecf1cab607ce2d3ddf3825115174c0af8537f831760385d7a88",
+                  "schema_version": "uah.trace_event/v2",
+                  "sequence": 12,
+                  "commit_id": "commit:fixture:012",
+                  "commit_index": 1,
+                  "commit_size": 1,
+                  "recorded_at": "2026-12-04T20:00:12Z",
+                  "event_type": "task_started",
+                  "environment_run_id": "environment-run:fixture:workshop",
+                  "task_id": "task:fixture:alternate-view",
+                  "trace_id": "trace:fixture:alternate-view",
+                  "operation_id": null,
+                  "parent_event_id": null,
+                  "artifact_refs": [
+                    "fixture://artifact/012"
+                  ],
+                  "data_json": "{\"request\":\"list labels in an alternate demo room\"}",
+                  "event_scope": "task",
+                  "agent_run_id": "agent-run:fixture:alternate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "agent_runs": [
+        {
+          "agent_run_id": "agent-run:fixture:alternate",
+          "events": [
+            {
+              "event_id": "trace-event:sha256:9dc86dd3e049a306b1ff5105f229c92c8ca8b8b7f23d70ee1af618cd81351eb1",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 11,
+              "commit_id": "commit:fixture:011",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:11Z",
+              "event_type": "agent_run_ready",
+              "environment_run_id": "environment-run:fixture:workshop",
+              "task_id": null,
+              "trace_id": null,
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/011"
+              ],
+              "data_json": "{\"note\":\"alternate synthetic frame fixture\",\"role\":\"viewer\"}",
+              "event_scope": "agent",
+              "agent_run_id": "agent-run:fixture:alternate"
+            },
+            {
+              "event_id": "trace-event:sha256:b1e26896db965ecf1cab607ce2d3ddf3825115174c0af8537f831760385d7a88",
+              "schema_version": "uah.trace_event/v2",
+              "sequence": 12,
+              "commit_id": "commit:fixture:012",
+              "commit_index": 1,
+              "commit_size": 1,
+              "recorded_at": "2026-12-04T20:00:12Z",
+              "event_type": "task_started",
+              "environment_run_id": "environment-run:fixture:workshop",
+              "task_id": "task:fixture:alternate-view",
+              "trace_id": "trace:fixture:alternate-view",
+              "operation_id": null,
+              "parent_event_id": null,
+              "artifact_refs": [
+                "fixture://artifact/012"
+              ],
+              "data_json": "{\"request\":\"list labels in an alternate demo room\"}",
+              "event_scope": "task",
+              "agent_run_id": "agent-run:fixture:alternate"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "environment_contexts": [
+    {
+      "environment_run_id": "environment-run:fixture:quiet-room",
+      "label": "Quiet room example",
+      "source": "synthetic fixture",
+      "frame_id": "fixture.frame:quiet-room-v1",
+      "registry_version": "fixture.registry:quiet-room-v1",
+      "objects": [
+        {
+          "object_id": "fixture:paper-card",
+          "label": "paper card",
+          "source": "synthetic"
+        },
+        {
+          "object_id": "fixture:demo-table",
+          "label": "demo table",
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "environment_run_id": "environment-run:fixture:workshop",
+      "label": "Workshop example, alternate frame",
+      "source": "synthetic fixture (no owner packet supplied)",
+      "frame_id": "fixture.frame:workshop-v2",
+      "registry_version": "fixture.registry:workshop-v2",
+      "objects": [
+        {
+          "object_id": "fixture:bench",
+          "label": "workbench",
+          "source": "synthetic"
+        },
+        {
+          "object_id": "fixture:label-board",
+          "label": "label board",
+          "source": "synthetic"
+        }
+      ]
+    }
+  ]
+}

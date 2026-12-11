@@ -1,0 +1,1004 @@
+{
+  "cases": [
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "scan"
+          ],
+          "selected_program_id": "scan_77c6b0717e",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "scan"
+          ],
+          "selected_program_id": "scan_77c6b0717e",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "scan"
+          ],
+          "selected_program_id": "scan_77c6b0717e",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "7a21218251acd53ea69273b469bcfb11cfe7dbbd5b2abe434f65fb8049908ea6",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "scan"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "fresh scene evidence",
+            "goal_text": "scan the room for people",
+            "program_id": "scan_77c6b0717e",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.5,
+                "expected_effect": "refreshed scene evidence",
+                "inputs": {
+                  "target_kind": "people"
+                },
+                "kind": "skill",
+                "operator": "scan",
+                "risk": 0.0,
+                "verifier": "skill_result_payload"
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "scan_77c6b0717e",
+          "valid": true,
+          "warnings": []
+        },
+        {
+          "errors": [],
+          "operators": [
+            "perform_motion",
+            "wait_for_perception",
+            "perform_motion",
+            "read_scene_summary"
+          ],
+          "program": {
+            "ab_level": 0,
+            "expected_outcome": "manual low-level scan choreography",
+            "goal_text": "scan the room for people",
+            "program_id": "scan_low_level_b6fcc8a98e",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "object": "head_look_left"
+                },
+                "kind": "skill",
+                "operator": "perform_motion",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 0,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "duration_sec": 0.2
+                },
+                "kind": "primitive",
+                "operator": "wait_for_perception",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "object": "head_look_right"
+                },
+                "kind": "skill",
+                "operator": "perform_motion",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 0,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {},
+                "kind": "primitive",
+                "operator": "read_scene_summary",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "scan_low_level_b6fcc8a98e",
+          "valid": true,
+          "warnings": [
+            "primitive pulse wait_for_perception should not bypass skill contracts",
+            "primitive pulse read_scene_summary should not bypass skill contracts"
+          ]
+        }
+      ],
+      "case_id": "scan-01",
+      "expected_operator": "scan",
+      "goal": "scan the room for people"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "scan"
+          ],
+          "selected_program_id": "scan_127b51854c",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "scan"
+          ],
+          "selected_program_id": "scan_127b51854c",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "scan"
+          ],
+          "selected_program_id": "scan_127b51854c",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "d1b3e4ba57e8ce80265af9e2eafef25a32ee03912723f5b81bc14d423515399b",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "scan"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "fresh scene evidence",
+            "goal_text": "look around the room for people",
+            "program_id": "scan_127b51854c",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.5,
+                "expected_effect": "refreshed scene evidence",
+                "inputs": {
+                  "target_kind": "people"
+                },
+                "kind": "skill",
+                "operator": "scan",
+                "risk": 0.0,
+                "verifier": "skill_result_payload"
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "scan_127b51854c",
+          "valid": true,
+          "warnings": []
+        },
+        {
+          "errors": [],
+          "operators": [
+            "perform_motion",
+            "wait_for_perception",
+            "perform_motion",
+            "read_scene_summary"
+          ],
+          "program": {
+            "ab_level": 0,
+            "expected_outcome": "manual low-level scan choreography",
+            "goal_text": "look around the room for people",
+            "program_id": "scan_low_level_f972c671cd",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "object": "head_look_left"
+                },
+                "kind": "skill",
+                "operator": "perform_motion",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 0,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "duration_sec": 0.2
+                },
+                "kind": "primitive",
+                "operator": "wait_for_perception",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "object": "head_look_right"
+                },
+                "kind": "skill",
+                "operator": "perform_motion",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 0,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {},
+                "kind": "primitive",
+                "operator": "read_scene_summary",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "scan_low_level_f972c671cd",
+          "valid": true,
+          "warnings": [
+            "primitive pulse wait_for_perception should not bypass skill contracts",
+            "primitive pulse read_scene_summary should not bypass skill contracts"
+          ]
+        }
+      ],
+      "case_id": "scan-02",
+      "expected_operator": "scan",
+      "goal": "look around the room for people"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_dd7bace056",
+          "stage": "never_generated"
+        },
+        "baseline": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_dd7bace056",
+          "stage": "never_generated"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_dd7bace056",
+          "stage": "never_generated"
+        }
+      },
+      "candidate_pool_sha256": "77817d9b11ece0fa3d136e4c93cd0b6c873f3d9427eb4edcb6d934c3a96af562",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "report_result"
+          ],
+          "program": {
+            "ab_level": 0,
+            "expected_outcome": "user clarification requested",
+            "goal_text": "check the room for people",
+            "program_id": "clarify_dd7bace056",
+            "pulses": [
+              {
+                "ab_level": 0,
+                "cost": 0.5,
+                "expected_effect": "",
+                "inputs": {
+                  "summary_text": "I need a clearer goal before I can plan that."
+                },
+                "kind": "dialogue",
+                "operator": "report_result",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "clarify_dd7bace056",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "scan-03",
+      "expected_operator": "scan",
+      "goal": "check the room for people"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "find_object"
+          ],
+          "selected_program_id": "find_f49290706b",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "find_object"
+          ],
+          "selected_program_id": "find_f49290706b",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "find_object"
+          ],
+          "selected_program_id": "find_f49290706b",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "70f93c4b11b880138c7aaaf3c7758ec30211a94295499bad51c45b3c0506873b",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "find_object"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "target evidence",
+            "goal_text": "find the red cup",
+            "program_id": "find_f49290706b",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "target evidence returned",
+                "inputs": {
+                  "target": "cup"
+                },
+                "kind": "skill",
+                "operator": "find_object",
+                "risk": 0.0,
+                "verifier": "skill_result_payload"
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "find_f49290706b",
+          "valid": true,
+          "warnings": []
+        },
+        {
+          "errors": [],
+          "operators": [
+            "scan",
+            "find_object"
+          ],
+          "program": {
+            "ab_level": 2,
+            "expected_outcome": "fresh scan then target evidence",
+            "goal_text": "find the red cup",
+            "program_id": "scan_find_43edabc745",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.5,
+                "expected_effect": "",
+                "inputs": {
+                  "target_kind": "scene"
+                },
+                "kind": "skill",
+                "operator": "scan",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "target": "cup"
+                },
+                "kind": "skill",
+                "operator": "find_object",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "scan_find_43edabc745",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "find-01",
+      "expected_operator": "find_object",
+      "goal": "find the red cup"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "find_object"
+          ],
+          "selected_program_id": "find_97bf8d03da",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "find_object"
+          ],
+          "selected_program_id": "find_97bf8d03da",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "find_object"
+          ],
+          "selected_program_id": "find_97bf8d03da",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "6483baac6d34db7bcad70b598ebc9582b02b85687df4a0600e14d2dbe3840eaf",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "find_object"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "target evidence",
+            "goal_text": "locate the red mug",
+            "program_id": "find_97bf8d03da",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "target evidence returned",
+                "inputs": {
+                  "target": "mug"
+                },
+                "kind": "skill",
+                "operator": "find_object",
+                "risk": 0.0,
+                "verifier": "skill_result_payload"
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "find_97bf8d03da",
+          "valid": true,
+          "warnings": []
+        },
+        {
+          "errors": [],
+          "operators": [
+            "scan",
+            "find_object"
+          ],
+          "program": {
+            "ab_level": 2,
+            "expected_outcome": "fresh scan then target evidence",
+            "goal_text": "locate the red mug",
+            "program_id": "scan_find_d60b4235c9",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.5,
+                "expected_effect": "",
+                "inputs": {
+                  "target_kind": "scene"
+                },
+                "kind": "skill",
+                "operator": "scan",
+                "risk": 0.0,
+                "verifier": ""
+              },
+              {
+                "ab_level": 1,
+                "cost": 1.0,
+                "expected_effect": "",
+                "inputs": {
+                  "target": "mug"
+                },
+                "kind": "skill",
+                "operator": "find_object",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "scan_find_d60b4235c9",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "find-02",
+      "expected_operator": "find_object",
+      "goal": "locate the red mug"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_04a086bb99",
+          "stage": "never_generated"
+        },
+        "baseline": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_04a086bb99",
+          "stage": "never_generated"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_04a086bb99",
+          "stage": "never_generated"
+        }
+      },
+      "candidate_pool_sha256": "63c35e490923a29cf1c0610dc177c2df6b292dca20a410671f21cc02cff23964",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "report_result"
+          ],
+          "program": {
+            "ab_level": 0,
+            "expected_outcome": "user clarification requested",
+            "goal_text": "identify the bottle on the desk",
+            "program_id": "clarify_04a086bb99",
+            "pulses": [
+              {
+                "ab_level": 0,
+                "cost": 0.5,
+                "expected_effect": "",
+                "inputs": {
+                  "summary_text": "I need a clearer goal before I can plan that."
+                },
+                "kind": "dialogue",
+                "operator": "report_result",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "clarify_04a086bb99",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "find-03",
+      "expected_operator": "find_object",
+      "goal": "identify the bottle on the desk"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_7925972c19",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_7925972c19",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_7925972c19",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "18800180dde2d516f92c00fe894c74ce3d06ba45212f60aebc3deab69ce5cba1",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "navigate_to"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "robot at destination",
+            "goal_text": "navigate to the kitchen",
+            "program_id": "navigate_7925972c19",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 2.0,
+                "expected_effect": "",
+                "inputs": {
+                  "target": "kitchen"
+                },
+                "kind": "skill",
+                "operator": "navigate_to",
+                "risk": 0.5,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "navigate_7925972c19",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "navigate-01",
+      "expected_operator": "navigate_to",
+      "goal": "navigate to the kitchen"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_870172d559",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_870172d559",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_870172d559",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "6089928a56e2f5e3cdc2676d5dab3d68a18fa0869e9b6c0551ff712c0d56324c",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "navigate_to"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "robot at destination",
+            "goal_text": "go to the dining table",
+            "program_id": "navigate_870172d559",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 2.0,
+                "expected_effect": "",
+                "inputs": {
+                  "target": "table"
+                },
+                "kind": "skill",
+                "operator": "navigate_to",
+                "risk": 0.5,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "navigate_870172d559",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "navigate-02",
+      "expected_operator": "navigate_to",
+      "goal": "go to the dining table"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "walk_to"
+          ],
+          "selected_program_id": "walk_1fecc40aae",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "walk_to"
+          ],
+          "selected_program_id": "walk_1fecc40aae",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "walk_to"
+          ],
+          "selected_program_id": "walk_1fecc40aae",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "8e32652a85efcd526cb382c6a72b22b7c09a26c0db50b2d47d60b0b26f3e462b",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "walk_to"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "short dry-run walking command",
+            "goal_text": "walk forward a little",
+            "program_id": "walk_1fecc40aae",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.2,
+                "expected_effect": "",
+                "inputs": {
+                  "direction": "forward",
+                  "distance_m": 0.25,
+                  "dry_run": true
+                },
+                "kind": "skill",
+                "operator": "walk_to",
+                "risk": 1.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "walk_1fecc40aae",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "walk-01",
+      "expected_operator": "walk_to",
+      "goal": "walk forward a little"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "walk_to"
+          ],
+          "selected_program_id": "walk_cb110d987f",
+          "stage": "selected"
+        },
+        "baseline": {
+          "selected_operators": [
+            "walk_to"
+          ],
+          "selected_program_id": "walk_cb110d987f",
+          "stage": "selected"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "walk_to"
+          ],
+          "selected_program_id": "walk_cb110d987f",
+          "stage": "selected"
+        }
+      },
+      "candidate_pool_sha256": "da076e1c52712f97222dc21e1f2a75340f2309d7e1b4efbf89071d558e65d13d",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "walk_to"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "short dry-run walking command",
+            "goal_text": "take a step forward",
+            "program_id": "walk_cb110d987f",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 1.2,
+                "expected_effect": "",
+                "inputs": {
+                  "direction": "forward",
+                  "distance_m": 0.25,
+                  "dry_run": true
+                },
+                "kind": "skill",
+                "operator": "walk_to",
+                "risk": 1.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "walk_cb110d987f",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "walk-02",
+      "expected_operator": "walk_to",
+      "goal": "take a step forward"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_815cc3fb04",
+          "stage": "never_generated"
+        },
+        "baseline": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_815cc3fb04",
+          "stage": "never_generated"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "navigate_to"
+          ],
+          "selected_program_id": "navigate_815cc3fb04",
+          "stage": "never_generated"
+        }
+      },
+      "candidate_pool_sha256": "2bf4442cdaae9501a0ed3e6f50d36f8ad463df6bd11cacd359a3b08e469a6660",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "navigate_to"
+          ],
+          "program": {
+            "ab_level": 1,
+            "expected_outcome": "robot at destination",
+            "goal_text": "bring the book from the shelf to the table",
+            "program_id": "navigate_815cc3fb04",
+            "pulses": [
+              {
+                "ab_level": 1,
+                "cost": 2.0,
+                "expected_effect": "",
+                "inputs": {
+                  "target": "table"
+                },
+                "kind": "skill",
+                "operator": "navigate_to",
+                "risk": 0.5,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "navigate_815cc3fb04",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "compound-01",
+      "expected_operator": "ask_user",
+      "goal": "bring the book from the shelf to the table"
+    },
+    {
+      "arms": {
+        "atlas_hint": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_48aa4b643e",
+          "stage": "never_generated"
+        },
+        "baseline": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_48aa4b643e",
+          "stage": "never_generated"
+        },
+        "shuffled_sham": {
+          "selected_operators": [
+            "report_result"
+          ],
+          "selected_program_id": "clarify_48aa4b643e",
+          "stage": "never_generated"
+        }
+      },
+      "candidate_pool_sha256": "08e4293898866f7932fa13ad15f5f41ccad61f699bba83838683bf1e0ca6e903",
+      "candidates": [
+        {
+          "errors": [],
+          "operators": [
+            "report_result"
+          ],
+          "program": {
+            "ab_level": 0,
+            "expected_outcome": "user clarification requested",
+            "goal_text": "something vague",
+            "program_id": "clarify_48aa4b643e",
+            "pulses": [
+              {
+                "ab_level": 0,
+                "cost": 0.5,
+                "expected_effect": "",
+                "inputs": {
+                  "summary_text": "I need a clearer goal before I can plan that."
+                },
+                "kind": "dialogue",
+                "operator": "report_result",
+                "risk": 0.0,
+                "verifier": ""
+              }
+            ],
+            "source": "deterministic_template"
+          },
+          "program_id": "clarify_48aa4b643e",
+          "valid": true,
+          "warnings": []
+        }
+      ],
+      "case_id": "clarify-01",
+      "expected_operator": "ask_user",
+      "goal": "something vague"
+    }
+  ],
+  "historical_reproduced_exactly": true,
+  "limits": [
+    "Expected labels are the original manual development labels, not blinded outcomes.",
+    "Operator occurrence does not establish appropriate arguments, order or effects.",
+    "Independent regeneration shares the same pinned implementation and fixture source.",
+    "No expected-operator rejection or misranking occurs in these fixtures."
+  ],
+  "provenance": {
+    "diagnostic_script_sha256": "a7016e07d8fe5cb4c01a6dcc1e3694c66900f2df702731cc3376229ec41e4f67",
+    "frame_sha256": "1e717f7ce0989d368e62195e300dcadfcf5b58f591510a18610925437cb142a1",
+    "historical_sha256": "9b2b7db1ae2f11c146a79dc5ba5deaf5d068e6f278a9d5c49c991c6cf92a5413",
+    "model_sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "pilot_runner_sha256": "d755c7c9b1d9b2005ee200ab097cbf3aa0480669e775d08e6143f576b56b65ea",
+    "tokenizer_sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+  },
+  "schema": "uah.research.workbench_generation_diagnostic/v1",
+  "scope": "frozen offline operator-presence diagnostic; no execution",
+  "summary": {
+    "atlas_hint": {
+      "misranked": 0,
+      "never_generated": 4,
+      "rejected": 0,
+      "selected": 8
+    },
+    "baseline": {
+      "misranked": 0,
+      "never_generated": 4,
+      "rejected": 0,
+      "selected": 8
+    },
+    "shuffled_sham": {
+      "misranked": 0,
+      "never_generated": 4,
+      "rejected": 0,
+      "selected": 8
+    }
+  },
+  "workbench_commit": "e76ba7eafbd90f9ed239a65f741d2598ecd033cb"
+}

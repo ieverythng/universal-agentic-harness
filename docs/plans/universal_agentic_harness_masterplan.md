@@ -9,17 +9,44 @@
 ## Delivery board snapshot
 
 For the owner-maintained, dated current projection, see
-[current delivery state](current_delivery_state.json). The snapshot below remains historical.
+[current delivery state](current_delivery_state.json). The cards identify the observation date for earlier planning records.
 
 The shared **Delivery status** describes work, not GitHub publication: **Draft** is proposed or unstarted work; **Open** is work underway; **Ready for review** is an exact candidate with its stated checks and independent review complete; **Closed** is an ended scope with an explicit outcome. The actual GitHub PR state is a separate card fact. An Open delivery may have no remote PR, and a Closed delivery may be merged or closed without merge. A draft plan, pushed branch, or merged PR does not establish an H-gate result.
 
-This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filter applies the same workflow meaning to delivery and sprint records. Snapshot dates preserve when publication, local scaffold and readiness facts were observed.
+The [NAO Atlas](../research/o2-nao-atlas/index.html) opens the O2 viewer directly. This static view includes the O2 branch, merged PRs and the tracked delivery sprints. The filter applies the same workflow meaning to delivery and sprint records. Snapshot dates preserve when publication, local scaffold and readiness facts were observed.
 
 ```uah-tracker
 {
-  "snapshot_date": "2026-11-03",
-  "snapshot_note": "Static snapshot observed before the final independent review on 2026-11-03 at 18:43 UTC. GitHub lists PR #1 as merged and no PR2 as of this check; the codex/uah-pr2-docs branch is pushed at d97fadd. All ten sprint plans remain planning-only, blocked on predecessors, and unauthorized for execution. The local UAH, NAO, and Workbench observations are not implementation or qualification evidence. No live polling occurs. H0, H1, O1, and H2 remain open.",
+  "snapshot_date": "2026-12-11",
+  "snapshot_note": "Publication checked on 11 December Madrid time. PRs #1 through #7 merged. O2 is a pushed branch with an offline viewer. Milestone qualification has its own acceptance criteria.",
   "items": [
+    {
+      "id": "O2 Atlas",
+      "title": "Observatory O2 · NAO frame Atlas",
+      "kind": "pull_request",
+      "repo": "UAH",
+      "state": "Open",
+      "url": "https://github.com/ieverythng/universal-agentic-harness/commit/ff8fd1f9834eab9cebc98b52525cb738d1f459ed",
+      "summary": "Interactive NAO geometry, MiniLM measurements and offline inspection of O1 traces.",
+      "details": [
+        {
+          "label": "Pushed baseline",
+          "value": "ff8fd1f · includes merged SPR-03"
+        },
+        {
+          "label": "GitHub PR state",
+          "value": "Branch pushed. No pull request observed on 11 December Madrid time."
+        },
+        {
+          "label": "Next gate",
+          "value": "SPR-12 installed read-only export, followed by SPR-04 host qualification"
+        },
+        {
+          "label": "Related work",
+          "value": "SPR-04 evidence projection and SPR-06 Workbench research"
+        }
+      ]
+    },
     {
       "id": "PR #1",
       "title": "PR1, portable UAH kernel and recorded NAO baseline",
@@ -48,40 +75,71 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       ]
     },
     {
-      "id": "PR2 branch",
-      "title": "PR2 documentation candidate branch",
+      "id": "PR #2",
       "kind": "pull_request",
+      "title": "docs: reconcile delivery guidance and add the static masterplan tracker",
       "repo": "UAH",
-      "state": "Open",
-      "summary": "Documentation/viewer work is underway on the pushed branch; no GitHub PR2 exists at this snapshot.",
+      "summary": "docs: reconcile delivery guidance and add the static masterplan tracker",
+      "state": "Closed",
+      "url": "https://github.com/ieverythng/universal-agentic-harness/pull/2",
       "details": [
         {
-          "label": "Branch state",
-          "value": "Pushed"
+          "label": "GitHub PR state",
+          "value": "Merged #2 on 2026-11-11"
         },
+        {
+          "label": "Merge commit",
+          "value": "5e6734173f2f755430f85e2fbe7d937bfbaa8b7d"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/uah-pr2-docs"
+        }
+      ]
+    },
+    {
+      "id": "PR #3",
+      "kind": "pull_request",
+      "title": "feat(coordination): portable DSH bootstrap, native workflows and Git fixture isolation",
+      "repo": "UAH",
+      "summary": "feat(coordination): portable DSH bootstrap, native workflows and Git fixture isolation",
+      "state": "Closed",
+      "url": "https://github.com/ieverythng/universal-agentic-harness/pull/3",
+      "details": [
         {
           "label": "GitHub PR state",
-          "value": "No PR opened"
+          "value": "Merged #3 on 2026-11-17"
         },
         {
-          "label": "Branch head",
-          "value": "d97fadd4b84f1dee1d5b2434eb88030ec6146e31"
+          "label": "Merge commit",
+          "value": "5e87f05cf44520429692e24e6ab6d791899f9d37"
         },
         {
-          "label": "Main base",
-          "value": "d9eb84a04099431d774f459792bcd16524ab54ce"
+          "label": "Branch",
+          "value": "refactor/coordination-dsh-codex"
+        }
+      ]
+    },
+    {
+      "id": "PR #4",
+      "kind": "pull_request",
+      "title": "feat(workflow): make GRILL and owner boards the project coordination path",
+      "repo": "UAH",
+      "summary": "feat(workflow): make GRILL and owner boards the project coordination path",
+      "state": "Closed",
+      "url": "https://github.com/ieverythng/universal-agentic-harness/pull/4",
+      "details": [
+        {
+          "label": "GitHub PR state",
+          "value": "Merged #4 on 2026-11-26"
         },
         {
-          "label": "Local worktree",
-          "value": "Observed clean before viewer handoff; human uv.lock retains requires-python >=3.14"
+          "label": "Merge commit",
+          "value": "4e58f894b4d116f728d3690c78c2ced659fe854c"
         },
         {
-          "label": "Viewer candidate",
-          "value": "Under final exact-byte review at this snapshot; consult the delivery receipt for its verdict"
-        },
-        {
-          "label": "H-gate effect",
-          "value": "None"
+          "label": "Branch",
+          "value": "docs/bendek-board-workflow"
         }
       ]
     },
@@ -90,9 +148,21 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "title": "Historical replay and authority-bound ingress",
       "kind": "sprint",
       "repo": "UAH",
-      "state": "Draft",
+      "state": "Closed",
       "summary": "Preserve lifecycle history and require authorized task ingress across restart and duplicate delivery.",
       "details": [
+        {
+          "label": "GitHub PR state",
+          "value": "Merged #5 on 2026-11-26"
+        },
+        {
+          "label": "Merge commit",
+          "value": "5e8aef9d7ab08bccbc6359eec999ddf34b1b5775"
+        },
+        {
+          "label": "Branch",
+          "value": "dsh/night-20261111-spr01"
+        },
         {
           "label": "Planning gate",
           "value": "H0-H1"
@@ -104,33 +174,30 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
         {
           "label": "Dependencies",
           "value": "None"
-        },
-        {
-          "label": "Proposed branch",
-          "value": "codex/sprint-01-replay-ingress"
-        },
-        {
-          "label": "Local scaffold",
-          "value": "Worktree on stale base eddfa6d; three untracked planning files only"
-        },
-        {
-          "label": "Remote branch",
-          "value": "No proposed sprint ref observed"
-        },
-        {
-          "label": "Execution authority",
-          "value": "Not authorized"
         }
-      ]
+      ],
+      "url": "https://github.com/ieverythng/universal-agentic-harness/pull/5"
     },
     {
       "id": "SPR-02",
       "title": "Canonical contracts and exact-budget coverage",
       "kind": "sprint",
       "repo": "UAH",
-      "state": "Draft",
+      "state": "Closed",
       "summary": "Close typed contract and budget-control cases before runtime or environment dispatch.",
       "details": [
+        {
+          "label": "GitHub PR state",
+          "value": "Merged #6 on 2026-11-27"
+        },
+        {
+          "label": "Merge commit",
+          "value": "49c729bdd57486f9da0ed451b01567b2f18776a4"
+        },
+        {
+          "label": "Branch",
+          "value": "dsh/night-20261111-spr02"
+        },
         {
           "label": "Planning gate",
           "value": "H0-H1"
@@ -142,31 +209,16 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
         {
           "label": "Dependencies",
           "value": "SPR-01"
-        },
-        {
-          "label": "Proposed branch",
-          "value": "codex/sprint-02-contract-budgets"
-        },
-        {
-          "label": "Local scaffold",
-          "value": "Worktree on stale base eddfa6d; three untracked planning files only"
-        },
-        {
-          "label": "Remote branch",
-          "value": "No proposed sprint ref observed"
-        },
-        {
-          "label": "Execution authority",
-          "value": "Not authorized"
         }
-      ]
+      ],
+      "url": "https://github.com/ieverythng/universal-agentic-harness/pull/6"
     },
     {
       "id": "SPR-03",
       "title": "Task-local history and compiler-owned context",
       "kind": "sprint",
       "repo": "UAH",
-      "state": "Draft",
+      "state": "Closed",
       "summary": "Keep task context attributable to verified originals and compiler policy.",
       "details": [
         {
@@ -182,29 +234,22 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
           "value": "SPR-01, SPR-02"
         },
         {
-          "label": "Proposed branch",
-          "value": "codex/sprint-03-task-history"
+          "label": "Delivery",
+          "value": "Published head c8c217a; merge 93e5cd0"
         },
         {
-          "label": "Local scaffold",
-          "value": "Worktree on stale base eddfa6d; three untracked planning files only"
-        },
-        {
-          "label": "Remote branch",
-          "value": "No proposed sprint ref observed"
-        },
-        {
-          "label": "Execution authority",
-          "value": "Not authorized"
+          "label": "GitHub PR state",
+          "value": "Merged #7 on 10 December UTC"
         }
-      ]
+      ],
+      "url": "https://github.com/ieverythng/universal-agentic-harness/pull/7"
     },
     {
       "id": "SPR-04",
       "title": "Owner-evidence closure and advisory Observatory",
       "kind": "sprint",
       "repo": "UAH",
-      "state": "Draft",
+      "state": "Open",
       "summary": "Project owner-issued evidence and replay state without adding write authority.",
       "details": [
         {
@@ -220,20 +265,12 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
           "value": "SPR-02, SPR-03"
         },
         {
-          "label": "Proposed branch",
-          "value": "codex/sprint-04-evidence-observatory"
+          "label": "Delivery",
+          "value": "Private evidence projection still requires owner review. The integration checkout contains planning records."
         },
         {
-          "label": "Local scaffold",
-          "value": "Worktree on stale base eddfa6d; three untracked planning files only"
-        },
-        {
-          "label": "Remote branch",
-          "value": "No proposed sprint ref observed"
-        },
-        {
-          "label": "Execution authority",
-          "value": "Not authorized"
+          "label": "GitHub PR state",
+          "value": "No open PR observed on 7 December"
         }
       ]
     },
@@ -245,6 +282,10 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "state": "Draft",
       "summary": "Bound activation recovery and attributable usage accounting under explicit owner policy.",
       "details": [
+        {
+          "label": "Planning snapshot",
+          "value": "3 November 2026"
+        },
         {
           "label": "Planning gate",
           "value": "H1; H3 foundation"
@@ -284,6 +325,10 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "summary": "Prepare controlled conformance and ablation evidence without claiming H2 closure.",
       "details": [
         {
+          "label": "Planning snapshot",
+          "value": "3 November 2026"
+        },
+        {
           "label": "Planning gate",
           "value": "H1/O1 toward H2"
         },
@@ -321,6 +366,10 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "state": "Draft",
       "summary": "Qualify the Python planner path through projection, gate, fake owner, and replay.",
       "details": [
+        {
+          "label": "Planning snapshot",
+          "value": "3 November 2026"
+        },
         {
           "label": "Planning gate",
           "value": "H2"
@@ -360,6 +409,10 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "summary": "Validate the native ROS path after Python parity, with effects controlled by a fake owner.",
       "details": [
         {
+          "label": "Planning snapshot",
+          "value": "3 November 2026"
+        },
+        {
           "label": "Planning gate",
           "value": "H2.1"
         },
@@ -397,6 +450,10 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "state": "Draft",
       "summary": "Attach the pinned Workbench protocol through the UAH host boundary.",
       "details": [
+        {
+          "label": "Planning snapshot",
+          "value": "3 November 2026"
+        },
         {
           "label": "Planning gate",
           "value": "H3 BASE attachment"
@@ -436,6 +493,10 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
       "summary": "Develop the bounded companion engine after its contract and predecessor gates.",
       "details": [
         {
+          "label": "Planning snapshot",
+          "value": "3 November 2026"
+        },
+        {
           "label": "Planning gate",
           "value": "H3 BASE companion"
         },
@@ -468,6 +529,28 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
           "value": "Neural-Wokbench repository; codex/sprint-10-wb-base branch; observed revision ae4a0eef (2026-11-03 planning snapshot)"
         }
       ]
+    },
+    {
+      "id": "SPR-12",
+      "title": "Installed read-only Observatory export",
+      "kind": "sprint",
+      "repo": "UAH",
+      "state": "Open",
+      "summary": "Ship generic frame and O1 snapshot export from an installed UAH wheel.",
+      "details": [
+        {
+          "label": "Dependency",
+          "value": "Offline O2 Atlas merge"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/sprint-12-observatory-export"
+        },
+        {
+          "label": "Delivery",
+          "value": "Planning staged; wheel implementation pending"
+        }
+      ]
     }
   ]
 }
@@ -475,7 +558,7 @@ This static view includes PR1, the PR2 delivery branch and SPR-01..10. The filte
 
 ### H0-H2 workpackage crosswalk
 
-The evidence column refers to reviewed main at d9eb84a. The PR2 branch is based on that main and adds a documentation candidate; it is not merged. These rows summarize remaining work and do not change any acceptance gate.
+The evidence column records the PR2 planning snapshot at `d9eb84a`, before the documentation branch merged. The delivery board above records subsequent merges. Each row gives the remaining gate identified at that snapshot.
 
 | Work package | Existing sprint | Reviewed main evidence at d9eb84a | Remaining gate |
 | --- | --- | --- | --- |
@@ -1801,6 +1884,15 @@ Workbench learning  -> consumes traces and registry snapshots, never executor in
 
 ### Observatory O1 and O2
 
+The **offline O2 increment** provides an interactive view for humans and a [Node terminal inspector](../research/o2-nao-atlas/inspect.mjs) for the same pinned catalog. O1 remains the source of recorded trace projections. The [integration contract](../architecture/observatory_contract.md) covers the trace projection and the tools a session host can expose.
+
+| Deliverable | Acceptance evidence |
+| --- | --- |
+| Snapshot inspection (O2 branch) | An owner-supplied ledger produces the canonical O1 report and O2 filters from the same projection. A scripted actor reads its previous completion and the next proposal survives replay. |
+| Installed offline export (SPR-12) | Run from a clean wheel installation outside the checkout. Export two versioned frames and a separately validated O1 snapshot, preserving source bytes. The browser and Node inspector reject inconsistent catalog links. |
+| Register Observatory alongside the agent’s task frame (after offline export) | The host binds the verified compiled task, ledger and authorized actor when it creates the session. Two simultaneous actors can inspect only their host-bound frame and retrieve only their own events. Replay identifies the actual query and the subsequent choice for each actor. |
+| Live human view and configuration comparison (open) | New validated events appear in the correct environment, task and actor view. Reopening the ledger yields the same terminal states. Configuration differences cite the source revisions. |
+
 Observatory is the canonical trace visualization surface. O1 freezes a read-only
 API and static HTML renderer for H1 lifecycle and H2 parity review. O2 is the
 proper interactive implementation developed through H4 and polished at H5.
@@ -1809,6 +1901,12 @@ energy, entropy, retrieval, and crystallization graphs, but it never authorizes
 execution or issues evidence. Conceptual and synthetic graphs are labeled and
 cannot masquerade as measured traces. See
 `../architecture/observatory_contract.md`.
+
+The [Observatory O2 Atlas](../research/o2-nao-atlas/index.html) combines frame-relative geometry and MiniLM alignment in a revision-aware NAO viewer. The portable catalog exporter and O1 ledger renderer support inspection of other supplied environments. Agent-facing queries require host-bound scope. SPR-04 owns the advisory Observatory boundary, SPR-06 the controlled comparison, and SPR-07/08 the NAO parity gates. See [coverage and remaining work](../research/o2-nao-atlas/OBSERVATORY-COVERAGE.md) and the [FPV owner intake](../research/o2-nao-atlas/FPV-OBSERVATION-HANDOFF.md).
+
+A recorded two-turn notes actor uses the task declaration and its previous completion event to construct a proposal that survives ledger replay. SPR-04 still needs a real host-bound model session. The [FPV archive catalog](../research/o2-nao-atlas/fpv-archive-preview/index.html) is an offline proposal based on P1b. A behavioral test through an inference gateway and an instrumented acting-checkpoint experiment supply different evidence for SPR-06.
+
+The [NAO frame history](../research/o2-nao-atlas/frame-history.json) preserves the original study and two proposed catalog corrections. O2 associates each residual with its measured revision. For SPR-06, the [Atlas refinement protocol](../research/o2-nao-atlas/ATLAS-FRAME-REFINEMENT.md) proposes a pre-decision activation comparison on owner-labeled target resolution. Test a candidate distinction on an unseen task family, then give it to the trace-only Workbench and repeat the comparison at matched cost. A reusable program in an existing frame and an owner-approved revision of the frame have separate evidence requirements.
 
 The kernel always emits lifecycle events. Agent-visible observability is a
 separate, explicit frame projection and is normally read-only and task-scoped.
