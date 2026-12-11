@@ -307,6 +307,14 @@ events with no projection marker remain readable under their narrower existing
 checks. Replay does not synthesize missing receipt data or use historical
 metadata to grant fresh execution authority. A marked projection that is
 partial or inconsistent is rejected.
+
+The read-only O1 trace report separates issued owner results, recorded refusals,
+and incomplete receipt families. It displays receipt bodies only after validating
+owner identity and matching the versioned execution and evidence events. Genuine
+unmarked historical evidence can be listed without receipt bodies. These rows
+cite source event IDs and artifact references; freshness and obligation evaluation are
+not inferred from them.
+
 Terminal acceptance must reference the complete recorded evidence set rather
 than a caller-selected subset.
 Accepted, best-effort-deficit, and required-effect-rejected traces replay into
